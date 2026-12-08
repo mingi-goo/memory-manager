@@ -1,4 +1,4 @@
-name: Deploy Memory Manager to GitHub Pages
+name: Test and build Memory Manager
 
 on:
   push:
@@ -8,10 +8,7 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: github-pages
-  cancel-in-progress: false
-
+# GitHub Pages publishes the built files directly from the gh-pages branch.
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -28,17 +25,3 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
-
-  deploy:
-    if: github.ref == 'refs/heads/main'
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
