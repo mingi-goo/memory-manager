@@ -1,0 +1,5 @@
+{
+  "name":"memory-manager","version":"0.6.0","private":true,"type":"module",
+  "engines":{"node":">=24.0.0"},
+  "scripts":{"build":"node scripts/build.mjs","start":"node scripts/serve.mjs","test":"node --test tests/*.test.mjs","simulate":"node tests/autoplay.mjs"}
+}

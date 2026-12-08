@@ -1,0 +1,63 @@
+:root {
+  --ink: #332d41;
+  --line: #d6cfc5;
+  --blue: #55458a;
+  --muted: #665e71;
+  background: #f4f0e4;
+}
+body,.workspace { background: #f4f0e4; color: var(--ink); }
+.sidebar { background: #332e43; border-right: 3px solid #242132; color: #f8f1e3; }
+.wordmark small { font: 600 .68rem Memory, sans-serif; letter-spacing: .01em; color: #c9e5cf; }
+.company { background: #454052; border: 1px solid #696274; border-radius: 2px; }
+.company-logo { color: #333046; background: #b5dec5; border-radius: 1px; }
+.company small,.campaign-label,.side-label { color: #d4cadb; }
+.nav-group button { border-radius: 2px; color: #ece3f0; }
+.nav-group button[aria-current=page] { background: #c0e6cc; color: #302b3b; box-shadow: inset 0 -2px #87b6a3; }
+.nav-group button:hover:not([aria-current=page]) { background: #464052; }
+.campaign-track,.nav-group .side-count { background: #5d536a; }
+.campaign-track i { background: #afdaba; }
+.side-foot .guide-button { color: #e5dcec; }
+.topbar { background: #fffbf1; border-bottom: 2px solid #bcb0bf; }
+.top-quarter { font-size: .84rem; font-weight: 700; color: #4a405a; white-space: nowrap; }
+.crumb b,.crumb { color: #4a405a; }
+.primary,.bar-actions .outline,dialog .outline,.mm-btn--primary { border-radius: 3px; }
+.bar-actions .primary,.dialog-foot .primary {
+  border: 2px solid #393343; background: #badfc8; color: #262233; box-shadow: 2px 2px #51495b;
+}
+.bar-actions .primary:hover,.dialog-foot .primary:hover { background: #a4d3ba; color: #262233; }
+.bar-actions .outline { background: #fffaf0; border-color: #c0b7be; }
+.mm-box,.mm-card,.mm-section,.panel,dialog,.guide-strip { border-radius: 4px; }
+dialog { background:#fffdf7; border: 2px solid #4b4055; }
+dialog::backdrop { background: #2423348c; }
+dialog .dialog-head { border-bottom: 2px solid #ccc0d0; }
+#campus-inspector { scroll-margin-top:12px; }
+.office-memo { margin: 12px 0; border: 1px solid #c4b4c8; border-left: 4px solid #76618a; padding: 12px 14px; background: #f6f0f8; }
+.office-memo strong { color: #4b3859; }
+.office-memo p { margin: 5px 0; }
+.office-memo .office-counter { color: #364b40; }
+.office-annual { display:grid; gap:6px; }
+.office-annual button { justify-self:start; }
+@media(max-width:680px) {
+  .top-quarter { font-size: .73rem; }
+  .topbar { gap:5px; }
+  .topbar .crumb { min-width:0; gap:4px; }
+  .topbar .crumb b { text-overflow:ellipsis; white-space:nowrap; overflow:hidden; }
+}
+@media(max-width:380px) { .topbar .top-quarter {display:none} }
+
+.camp-mobile-brief {display:none}
+@media(max-width:800px) {
+  .camp-mobile-brief {display:block;margin:0 0 9px}
+  .camp-mobile-brief button {box-sizing:border-box;width:100%;min-height:54px;padding:7px 9px;display:grid;grid-template-columns:38px minmax(0,1fr);column-gap:9px;row-gap:2px;align-items:center;text-align:left;color:#304c41;background:#eef3df;border:1px solid #879c85;border-inline-start:3px solid #597a5e;border-radius:3px;cursor:pointer}
+  .camp-mobile-brief button:focus-visible {outline:3px solid #51457a;outline-offset:2px}
+  .camp-mobile-brief img {grid-row:span 2;image-rendering:pixelated;object-fit:contain}
+  .camp-mobile-brief-head {display:flex;align-items:center;justify-content:space-between;gap:5px;line-height:1.3}
+  #camp-mobile-speaker {font-size:.78rem}
+  #camp-mobile-action {display:inline-flex;align-items:center;gap:2px;font-size:.72rem;font-weight:700;color:#385646}
+  #camp-mobile-message {font-size:.78rem;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+}
+@media(max-width:800px) and (prefers-color-scheme:dark) {
+  .camp-mobile-brief button {color:#e5efdd;background:#34463b;border-color:#889e86}
+  #camp-mobile-action {color:#c8e7c1}
+  .camp-mobile-brief button:focus-visible {outline-color:#e6c8fa}
+}

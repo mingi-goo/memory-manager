@@ -1,0 +1,70 @@
+:root {
+  --op-surface: #fffdf7;
+  --op-ink: #293c32;
+  --op-muted: #495d50;
+  --op-accent: #205d48;
+  --op-head: #e7ecdf;
+  --op-stock: #f0f4e9;
+  --op-line: #b6c4b5;
+}
+
+/* The standalone production ledger uses light panels in either system appearance. */
+@media (prefers-color-scheme: dark) {
+  .camp-dashboard {
+    --op-surface: #2f3a35;
+    --op-ink: #eef3e8;
+    --op-muted: #c2cfc2;
+    --op-accent: #a0e5c3;
+    --op-head: #405148;
+    --op-stock: #36493f;
+    --op-line: #718476;
+  }
+}
+
+.op-forecast, .op-package {
+  min-width: 0;
+  margin: 12px 0;
+  container-type: inline-size;
+  font-variant-numeric: tabular-nums;
+  color: var(--op-ink);
+  background: var(--op-surface);
+}
+.op-section-title { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.op-forecast h3, .op-package h3 { margin: 0; color: var(--op-ink); font-size: .95rem; line-height: 1.45; }
+.op-section-title > span { color: var(--op-muted); font-size: .8125rem; white-space: nowrap; }
+.op-arrival { margin: 5px 0 8px; font-size: .84rem; line-height: 1.55; }
+.op-arrival strong, .op-table-wrap [data-field=proposal] b { color: var(--op-accent); }
+.op-scenario { margin: 4px 0 6px; font-size: .84rem; font-weight: 600; }
+
+.op-table-wrap { max-width: 100%; overflow-x: auto; }
+.op-table-wrap table { width: 100%; border-collapse: collapse; font-size: .875rem; line-height: 1.4; }
+.op-table-wrap th, .op-table-wrap td {
+  padding: 6px 5px;
+  border-bottom: 1px solid var(--op-line);
+  text-align: right;
+  vertical-align: top;
+}
+.op-table-wrap th:first-child { text-align: left; }
+.op-table-wrap thead th { color: var(--op-ink); background: var(--op-head); font-size: .8125rem; word-break: keep-all; }
+.op-table-wrap tbody th { font-size: .8125rem; white-space: nowrap; }
+.op-table-wrap b { font-weight: 600; white-space: nowrap; }
+.op-table-wrap td small { display: block; color: var(--op-muted); font-size: .75rem; line-height: 1.4; margin-top: 2px; }
+.op-table-wrap td[data-field=stock] { background: var(--op-stock); }
+
+.op-note, .op-assumptions p, .op-package p { margin: 6px 0; color: var(--op-muted); font-size: .8125rem; line-height: 1.55; }
+.op-assumptions summary { padding: 4px 0; color: var(--op-accent); font-size: .8125rem; font-weight: 650; cursor: pointer; }
+.op-assumptions dl { margin: 0; font-size: .8125rem; }
+.op-assumptions dl > div { display: flex; gap: 9px; padding: 4px 0; border-bottom: 1px solid var(--op-line); }
+.op-assumptions dt { flex: none; }
+.op-assumptions dd { margin: 0; }
+
+.op-package { padding: 9px 11px; border: 1px solid var(--op-line); border-radius: 4px; }
+.op-package dl { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; margin: 6px 0 0; }
+.op-package dt { color: var(--op-muted); font-size: .8125rem; }
+.op-package dd { margin: 2px 0; font-size: .88rem; font-weight: 700; }
+
+@container (max-width: 390px) {
+  .op-table-wrap th, .op-table-wrap td { padding: 6px 3px; }
+  .op-table-wrap tbody th { white-space: normal; word-break: keep-all; }
+  .op-table-wrap td small { word-break: keep-all; overflow-wrap: anywhere; max-width: 76px; }
+}

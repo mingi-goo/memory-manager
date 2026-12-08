@@ -1,0 +1,8682 @@
+[
+  {
+    "seed": 42,
+    "variant": "original",
+    "status": "complete",
+    "reason": "8년, 32분기의 경영을 마쳤습니다.",
+    "quarters": 32,
+    "dropped": [
+      {
+        "q": 13,
+        "id": "sasung-12-researchFocus"
+      },
+      {
+        "q": 19,
+        "id": "sasung-16-research"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-researchFocus"
+      },
+      {
+        "q": 30,
+        "id": "sasung-30-package"
+      }
+    ],
+    "unanswered": [
+      {
+        "q": 0,
+        "id": "sasung-0-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 0,
+        "id": "sasung-0-package",
+        "kind": "package"
+      },
+      {
+        "q": 3,
+        "id": "sasung-3-bonusCap",
+        "kind": "bonusCap"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 6,
+        "id": "sasung-6-wageCap",
+        "kind": "wageCap"
+      },
+      {
+        "q": 7,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 7,
+        "id": "sasung-6-wageCap",
+        "kind": "wageCap"
+      },
+      {
+        "q": 8,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 9,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 9,
+        "id": "sasung-9-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 10,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 10,
+        "id": "sasung-9-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 11,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 11,
+        "id": "sasung-9-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 12,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 12,
+        "id": "sasung-12-package",
+        "kind": "package"
+      },
+      {
+        "q": 13,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 13,
+        "id": "sasung-12-package",
+        "kind": "package"
+      },
+      {
+        "q": 14,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 14,
+        "id": "sasung-12-package",
+        "kind": "package"
+      },
+      {
+        "q": 15,
+        "id": "sasung-12-package",
+        "kind": "package"
+      },
+      {
+        "q": 16,
+        "id": "sasung-12-package",
+        "kind": "package"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 17,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 18,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 19,
+        "id": "sasung-19-bonusCap",
+        "kind": "bonusCap"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 21,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 23,
+        "id": "sasung-23-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 24,
+        "id": "sasung-23-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 24,
+        "id": "sasung-24-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 25,
+        "id": "sasung-23-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 26,
+        "id": "sasung-26-transfer",
+        "kind": "transfer"
+      },
+      {
+        "q": 27,
+        "id": "sasung-26-transfer",
+        "kind": "transfer"
+      },
+      {
+        "q": 28,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 29,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 29,
+        "id": "sasung-29-transfer",
+        "kind": "transfer"
+      },
+      {
+        "q": 30,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 30,
+        "id": "sasung-29-transfer",
+        "kind": "transfer"
+      },
+      {
+        "q": 31,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      }
+    ],
+    "numericDiffs": 0,
+    "minCash": 4979.5208256329315,
+    "maxCashDrawdown": 1352.456258676404,
+    "profitGapToBestRival": 4821.2989430608795,
+    "companies": {
+      "sasung": {
+        "profit": 11096.098866680422,
+        "cash": 13107.453309671524,
+        "debt": 0,
+        "active": true,
+        "revenue": 68929.90634002919,
+        "opCash": 17001.853309671525,
+        "capex": 8480,
+        "research": 1869.9999999999998,
+        "inventory": {
+          "DRAM": 168.89157996608185,
+          "HBM": 53.9897428084564,
+          "NAND": 0
+        }
+      },
+      "kynix": {
+        "profit": 6274.799923619543,
+        "cash": 5925.989852666705,
+        "debt": 0,
+        "active": true,
+        "revenue": 39482.96509117109,
+        "opCash": 8470.68985266671,
+        "capex": 5120,
+        "research": 1880.0338966823651,
+        "inventory": {
+          "DRAM": 19.118578491692077,
+          "HBM": 48.57269354158112,
+          "NAND": 24.128693664020503
+        }
+      },
+      "nanocron": {
+        "profit": 1710.3155130096611,
+        "cash": 2589.857218122299,
+        "debt": 0,
+        "active": true,
+        "revenue": 26043.030741125087,
+        "opCash": 3927.9572181222975,
+        "capex": 4480,
+        "research": 1934.25093706083,
+        "inventory": {
+          "DRAM": 0.9149587922245743,
+          "HBM": 19.41445907692625,
+          "NAND": 15.701091026398586
+        }
+      },
+      "hioxia": {
+        "profit": -110.01645680551795,
+        "cash": 1035.8581446450796,
+        "debt": 0,
+        "active": true,
+        "revenue": 12117.89351943296,
+        "opCash": 1700.5381446450795,
+        "capex": 3200,
+        "research": 1150,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 0
+        }
+      },
+      "hmtc": {
+        "profit": -3043.6882051943776,
+        "cash": 1667.9787539847468,
+        "debt": 0,
+        "active": true,
+        "revenue": 2540.1633485020025,
+        "opCash": -1632.021246015253,
+        "capex": 3200,
+        "research": 1150.0000000000002,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 2.0112011156577267
+        }
+      },
+      "gxmt": {
+        "profit": -1779.1534952412244,
+        "cash": 1638.3144439679047,
+        "debt": 0,
+        "active": true,
+        "revenue": 780.1755240422926,
+        "opCash": -1661.6855560320957,
+        "capex": 3200,
+        "research": 934.7461979314529,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 0
+        }
+      }
+    }
+  },
+  {
+    "seed": 42,
+    "variant": "dram_cap_minus10",
+    "status": "complete",
+    "reason": "8년, 32분기의 경영을 마쳤습니다.",
+    "quarters": 32,
+    "dropped": [
+      {
+        "q": 13,
+        "id": "sasung-12-researchFocus"
+      },
+      {
+        "q": 19,
+        "id": "sasung-16-research"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-researchFocus"
+      },
+      {
+        "q": 30,
+        "id": "sasung-30-package"
+      }
+    ],
+    "unanswered": [
+      {
+        "q": 0,
+        "id": "sasung-0-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 0,
+        "id": "sasung-0-package",
+        "kind": "package"
+      },
+      {
+        "q": 3,
+        "id": "sasung-3-bonusCap",
+        "kind": "bonusCap"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 6,
+        "id": "sasung-6-wageCap",
+        "kind": "wageCap"
+      },
+      {
+        "q": 7,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 7,
+        "id": "sasung-6-wageCap",
+        "kind": "wageCap"
+      },
+      {
+        "q": 8,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 9,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 9,
+        "id": "sasung-9-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 10,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 10,
+        "id": "sasung-9-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 11,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 11,
+        "id": "sasung-9-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 12,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 12,
+        "id": "sasung-12-stockSale",
+        "kind": "stockSale"
+      },
+      {
+        "q": 13,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 14,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 15,
+        "id": "sasung-15-bonusCap",
+        "kind": "bonusCap"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 17,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 18,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 19,
+        "id": "sasung-19-wageCap",
+        "kind": "wageCap"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 21,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 23,
+        "id": "sasung-23-stockSale",
+        "kind": "stockSale"
+      },
+      {
+        "q": 24,
+        "id": "sasung-24-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 26,
+        "id": "sasung-26-transfer",
+        "kind": "transfer"
+      },
+      {
+        "q": 27,
+        "id": "sasung-26-transfer",
+        "kind": "transfer"
+      },
+      {
+        "q": 28,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 29,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 29,
+        "id": "sasung-29-transfer",
+        "kind": "transfer"
+      },
+      {
+        "q": 30,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 30,
+        "id": "sasung-29-transfer",
+        "kind": "transfer"
+      },
+      {
+        "q": 31,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      }
+    ],
+    "numericDiffs": 0,
+    "minCash": 4817.748575492263,
+    "maxCashDrawdown": 1588.9519447028415,
+    "profitGapToBestRival": 6898.630648737316,
+    "companies": {
+      "sasung": {
+        "profit": 12798.798039812422,
+        "cash": 13993.359389336141,
+        "debt": 0,
+        "active": true,
+        "revenue": 69996.14310267354,
+        "opCash": 17887.759389336137,
+        "capex": 8480,
+        "research": 1869.9999999999998,
+        "inventory": {
+          "DRAM": 276.94110994395646,
+          "HBM": 64.08521678788784,
+          "NAND": 0
+        }
+      },
+      "kynix": {
+        "profit": 5900.167391075106,
+        "cash": 5829.425197478974,
+        "debt": 0,
+        "active": true,
+        "revenue": 39607.059153051414,
+        "opCash": 8348.125197478977,
+        "capex": 5120,
+        "research": 1879.4317172859182,
+        "inventory": {
+          "DRAM": 2.545607299550973,
+          "HBM": 48.51718755211523,
+          "NAND": 18.112714774286395
+        }
+      },
+      "nanocron": {
+        "profit": 1351.6718521569312,
+        "cash": 2363.1852112771385,
+        "debt": 0,
+        "active": true,
+        "revenue": 25812.149065209516,
+        "opCash": 3701.285211277138,
+        "capex": 4480,
+        "research": 1930.7274670010408,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 22.88961465945922,
+          "NAND": 9.812715746838705
+        }
+      },
+      "hioxia": {
+        "profit": -14.005843736583273,
+        "cash": 1080.4305871570464,
+        "debt": 0,
+        "active": true,
+        "revenue": 11853.102519761878,
+        "opCash": 1745.1105871570462,
+        "capex": 3200,
+        "research": 1149.9999999999998,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 0
+        }
+      },
+      "hmtc": {
+        "profit": -3005.474302272666,
+        "cash": 1580.8450665490634,
+        "debt": 0,
+        "active": true,
+        "revenue": 2471.4212782134064,
+        "opCash": -1719.154933450937,
+        "capex": 3200,
+        "research": 1150,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 13.174137655992666
+        }
+      },
+      "gxmt": {
+        "profit": -1886.8217666731484,
+        "cash": 1506.2654565358678,
+        "debt": 0,
+        "active": true,
+        "revenue": 599.6763806664659,
+        "opCash": -1793.734543464132,
+        "capex": 3200,
+        "research": 935.637057607894,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 0
+        }
+      }
+    }
+  },
+  {
+    "seed": 42,
+    "variant": "dram_zero",
+    "status": "complete",
+    "reason": "8년, 32분기의 경영을 마쳤습니다.",
+    "quarters": 32,
+    "dropped": [
+      {
+        "q": 13,
+        "id": "sasung-12-researchFocus"
+      },
+      {
+        "q": 19,
+        "id": "sasung-16-research"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-researchFocus"
+      },
+      {
+        "q": 30,
+        "id": "sasung-30-package"
+      }
+    ],
+    "unanswered": [
+      {
+        "q": 0,
+        "id": "sasung-0-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 0,
+        "id": "sasung-0-package",
+        "kind": "package"
+      },
+      {
+        "q": 3,
+        "id": "sasung-3-bonusCap",
+        "kind": "bonusCap"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 6,
+        "id": "sasung-6-wageCap",
+        "kind": "wageCap"
+      },
+      {
+        "q": 7,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 7,
+        "id": "sasung-6-wageCap",
+        "kind": "wageCap"
+      },
+      {
+        "q": 8,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 9,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 9,
+        "id": "sasung-9-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 10,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 10,
+        "id": "sasung-9-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 11,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 11,
+        "id": "sasung-9-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 12,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 12,
+        "id": "sasung-12-stockSale",
+        "kind": "stockSale"
+      },
+      {
+        "q": 13,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 14,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 15,
+        "id": "sasung-15-bonusCap",
+        "kind": "bonusCap"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 17,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 18,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 19,
+        "id": "sasung-19-wageCap",
+        "kind": "wageCap"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 21,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 23,
+        "id": "sasung-23-stockSale",
+        "kind": "stockSale"
+      },
+      {
+        "q": 24,
+        "id": "sasung-24-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 26,
+        "id": "sasung-26-transfer",
+        "kind": "transfer"
+      },
+      {
+        "q": 27,
+        "id": "sasung-26-transfer",
+        "kind": "transfer"
+      },
+      {
+        "q": 28,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 29,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 29,
+        "id": "sasung-29-transfer",
+        "kind": "transfer"
+      },
+      {
+        "q": 30,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 30,
+        "id": "sasung-29-transfer",
+        "kind": "transfer"
+      },
+      {
+        "q": 31,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      }
+    ],
+    "numericDiffs": 0,
+    "minCash": 3935.8505082581637,
+    "maxCashDrawdown": 2073.251078083902,
+    "profitGapToBestRival": 5831.824355703087,
+    "companies": {
+      "sasung": {
+        "profit": 11450.780635955207,
+        "cash": 11984.297092325301,
+        "debt": 0,
+        "active": true,
+        "revenue": 67844.18675531373,
+        "opCash": 15878.697092325301,
+        "capex": 8480,
+        "research": 1870,
+        "inventory": {
+          "DRAM": 372.1426011262665,
+          "HBM": 69.11154806699057,
+          "NAND": 0
+        }
+      },
+      "kynix": {
+        "profit": 5618.9562802521195,
+        "cash": 5625.2291843967305,
+        "debt": 0,
+        "active": true,
+        "revenue": 39346.47665218973,
+        "opCash": 8136.929184396728,
+        "capex": 5120,
+        "research": 1879.3468066063328,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 45.00488847447599,
+          "NAND": 23.551949285725456
+        }
+      },
+      "nanocron": {
+        "profit": 1293.2706270328206,
+        "cash": 2304.193946628909,
+        "debt": 0,
+        "active": true,
+        "revenue": 25749.298575540888,
+        "opCash": 3642.2939466289095,
+        "capex": 4480,
+        "research": 1931.786148951809,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 22.00106329746777,
+          "NAND": 15.055794891153234
+        }
+      },
+      "hioxia": {
+        "profit": -45.05934071814377,
+        "cash": 1026.3875884322756,
+        "debt": 0,
+        "active": true,
+        "revenue": 11862.420051415487,
+        "opCash": 1691.0675884322745,
+        "capex": 3200,
+        "research": 1149.9999999999998,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 0
+        }
+      },
+      "hmtc": {
+        "profit": -2956.516937107301,
+        "cash": 1631.5516362800176,
+        "debt": 0,
+        "active": true,
+        "revenue": 2571.4325171390155,
+        "opCash": -1668.448363719983,
+        "capex": 3200,
+        "research": 1149.9999999999998,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 11.075882247079825
+        }
+      },
+      "gxmt": {
+        "profit": -1863.6256215621097,
+        "cash": 1536.8389865152353,
+        "debt": 0,
+        "active": true,
+        "revenue": 663.6857033471916,
+        "opCash": -1763.1610134847651,
+        "capex": 3200,
+        "research": 936.5279172843349,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 0
+        }
+      }
+    }
+  },
+  {
+    "seed": 42,
+    "variant": "hbm_always_plus50",
+    "status": "insolvent",
+    "reason": "이자 차감 후 영업현금 적자와 기말 현금 소진이 4분기 지속되어 추가 차입 중단 · 필수 지출 부족액 14억 원",
+    "quarters": 25,
+    "dropped": [
+      {
+        "q": 13,
+        "id": "sasung-12-researchFocus"
+      },
+      {
+        "q": 19,
+        "id": "sasung-16-research"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-researchFocus"
+      }
+    ],
+    "unanswered": [
+      {
+        "q": 0,
+        "id": "sasung-0-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 0,
+        "id": "sasung-0-package",
+        "kind": "package"
+      },
+      {
+        "q": 3,
+        "id": "sasung-3-bonusCap",
+        "kind": "bonusCap"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 6,
+        "id": "sasung-6-wageCap",
+        "kind": "wageCap"
+      },
+      {
+        "q": 7,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 7,
+        "id": "sasung-6-wageCap",
+        "kind": "wageCap"
+      },
+      {
+        "q": 8,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 9,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 9,
+        "id": "sasung-9-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 10,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 10,
+        "id": "sasung-9-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 11,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 11,
+        "id": "sasung-9-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 12,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 12,
+        "id": "sasung-12-package",
+        "kind": "package"
+      },
+      {
+        "q": 13,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 13,
+        "id": "sasung-12-package",
+        "kind": "package"
+      },
+      {
+        "q": 14,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 14,
+        "id": "sasung-12-package",
+        "kind": "package"
+      },
+      {
+        "q": 15,
+        "id": "sasung-12-package",
+        "kind": "package"
+      },
+      {
+        "q": 16,
+        "id": "sasung-12-package",
+        "kind": "package"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 17,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 18,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 18,
+        "id": "sasung-18-support",
+        "kind": "support"
+      },
+      {
+        "q": 19,
+        "id": "sasung-18-support",
+        "kind": "support"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 21,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 21,
+        "id": "sasung-21-support",
+        "kind": "support"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 22,
+        "id": "sasung-21-support",
+        "kind": "support"
+      },
+      {
+        "q": 24,
+        "id": "sasung-24-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 24,
+        "id": "sasung-24-support",
+        "kind": "support"
+      }
+    ],
+    "numericDiffs": 0,
+    "minCash": -13.108623245283546,
+    "maxCashDrawdown": 5413.1086232452835,
+    "profitGapToBestRival": -16890.206443149316,
+    "companies": {
+      "sasung": {
+        "profit": 1912.571146036213,
+        "cash": -13.108623245283546,
+        "debt": 728.2568469601907,
+        "active": true,
+        "revenue": 33443.96737086239,
+        "opCash": -1759.131378156495,
+        "capex": 3552,
+        "research": 1118.2501430601972,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 528.0195340830356,
+          "NAND": 0
+        }
+      },
+      "kynix": {
+        "profit": 18802.77758918553,
+        "cash": 18496.434569577643,
+        "debt": 0,
+        "active": true,
+        "revenue": 45945.499201016115,
+        "opCash": 20409.13456957764,
+        "capex": 4480,
+        "research": 1509.1367892576318,
+        "inventory": {
+          "DRAM": 38.86310865810475,
+          "HBM": 44.539280294635375,
+          "NAND": 16.92041202971663
+        }
+      },
+      "nanocron": {
+        "profit": 8733.923531046137,
+        "cash": 8926.873696519213,
+        "debt": 0,
+        "active": true,
+        "revenue": 28476.812544996683,
+        "opCash": 10264.973696519215,
+        "capex": 4480,
+        "research": 1522.3904484561074,
+        "inventory": {
+          "DRAM": 38.24142925465264,
+          "HBM": 20.2877033598631,
+          "NAND": 17.13584170095143
+        }
+      },
+      "hioxia": {
+        "profit": -301.1831262517826,
+        "cash": 217.18902280714957,
+        "debt": 0,
+        "active": true,
+        "revenue": 8574.290187586996,
+        "opCash": 561.8690228071493,
+        "capex": 2880,
+        "research": 1150,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 34.89557619240575
+        }
+      },
+      "hmtc": {
+        "profit": -1906.6169427349228,
+        "cash": 1664.1938409331215,
+        "debt": 0,
+        "active": true,
+        "revenue": 1213.619320853077,
+        "opCash": -1635.806159066878,
+        "capex": 3200,
+        "research": 1047.0305938746903,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 8.790475364613073
+        }
+      },
+      "gxmt": {
+        "profit": -778.8519484280359,
+        "cash": 3011.1470002288797,
+        "debt": 0,
+        "active": true,
+        "revenue": 590.8127341114716,
+        "opCash": -888.8529997711207,
+        "capex": 1600,
+        "research": 611.7312770628873,
+        "inventory": {
+          "DRAM": 2.2000762959037545,
+          "HBM": 0,
+          "NAND": 0
+        }
+      }
+    }
+  },
+  {
+    "seed": 7,
+    "variant": "original",
+    "status": "complete",
+    "reason": "8년, 32분기의 경영을 마쳤습니다.",
+    "quarters": 32,
+    "dropped": [
+      {
+        "q": 13,
+        "id": "sasung-12-researchFocus"
+      },
+      {
+        "q": 19,
+        "id": "sasung-16-research"
+      },
+      {
+        "q": 30,
+        "id": "sasung-30-package"
+      }
+    ],
+    "unanswered": [
+      {
+        "q": 0,
+        "id": "sasung-0-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 0,
+        "id": "sasung-0-package",
+        "kind": "package"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 7,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 8,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 8,
+        "id": "sasung-8-package",
+        "kind": "package"
+      },
+      {
+        "q": 9,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 9,
+        "id": "sasung-8-package",
+        "kind": "package"
+      },
+      {
+        "q": 10,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 10,
+        "id": "sasung-8-package",
+        "kind": "package"
+      },
+      {
+        "q": 11,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 11,
+        "id": "sasung-8-package",
+        "kind": "package"
+      },
+      {
+        "q": 12,
+        "id": "sasung-8-package",
+        "kind": "package"
+      },
+      {
+        "q": 12,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 13,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 14,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-stockSale",
+        "kind": "stockSale"
+      },
+      {
+        "q": 17,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 18,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 21,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 21,
+        "id": "sasung-20-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 23,
+        "id": "sasung-23-stockSale",
+        "kind": "stockSale"
+      },
+      {
+        "q": 24,
+        "id": "sasung-24-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 27,
+        "id": "sasung-27-wageCap",
+        "kind": "wageCap"
+      },
+      {
+        "q": 28,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 29,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 30,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 31,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      }
+    ],
+    "numericDiffs": 0,
+    "minCash": 1597.893329340209,
+    "maxCashDrawdown": 4667.231390033791,
+    "profitGapToBestRival": 1436.9699178552628,
+    "companies": {
+      "sasung": {
+        "profit": 6506.007136652681,
+        "cash": 4146.54069400702,
+        "debt": 0,
+        "active": true,
+        "revenue": 69313.93042923829,
+        "opCash": 11880.94069400702,
+        "capex": 12320,
+        "research": 1870,
+        "inventory": {
+          "DRAM": 235.60393636274833,
+          "HBM": 170.3435076630595,
+          "NAND": 0
+        }
+      },
+      "kynix": {
+        "profit": 5069.037218797418,
+        "cash": 8428.993812765742,
+        "debt": 0,
+        "active": true,
+        "revenue": 34584.35793085607,
+        "opCash": 6670.69381276574,
+        "capex": 1280,
+        "research": 1948.5813386951183,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 46.62371638933473,
+          "NAND": 9.770910124473836
+        }
+      },
+      "nanocron": {
+        "profit": 1475.3764467942271,
+        "cash": 4077.5423376031945,
+        "debt": 0,
+        "active": true,
+        "revenue": 24005.887518316307,
+        "opCash": 2855.642337603193,
+        "capex": 1920,
+        "research": 1878.3504427015362,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 32.979487507868335,
+          "NAND": 14.212832533223636
+        }
+      },
+      "hioxia": {
+        "profit": -1454.781328571454,
+        "cash": 926.759032095191,
+        "debt": 0,
+        "active": true,
+        "revenue": 11428.436212992945,
+        "opCash": 1591.43903209519,
+        "capex": 3200,
+        "research": 728.6694838909833,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 7.680990334807326
+        }
+      },
+      "hmtc": {
+        "profit": -2980.490847381324,
+        "cash": 1601.0784022346713,
+        "debt": 0,
+        "active": true,
+        "revenue": 2559.8662679504673,
+        "opCash": -1698.9215977653294,
+        "capex": 3200,
+        "research": 1150.0000000000002,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 13.394563370444837
+        }
+      },
+      "gxmt": {
+        "profit": -2051.5493373861204,
+        "cash": 1366.5419475131234,
+        "debt": 0,
+        "active": true,
+        "revenue": 559.8473709567588,
+        "opCash": -1933.4580524868766,
+        "capex": 3200,
+        "research": 999.6682007084389,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 0
+        }
+      }
+    }
+  },
+  {
+    "seed": 7,
+    "variant": "dram_cap_minus10",
+    "status": "complete",
+    "reason": "8년, 32분기의 경영을 마쳤습니다.",
+    "quarters": 32,
+    "dropped": [
+      {
+        "q": 13,
+        "id": "sasung-12-researchFocus"
+      },
+      {
+        "q": 19,
+        "id": "sasung-16-research"
+      },
+      {
+        "q": 30,
+        "id": "sasung-30-package"
+      }
+    ],
+    "unanswered": [
+      {
+        "q": 0,
+        "id": "sasung-0-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 0,
+        "id": "sasung-0-package",
+        "kind": "package"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 7,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 8,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 8,
+        "id": "sasung-8-package",
+        "kind": "package"
+      },
+      {
+        "q": 9,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 9,
+        "id": "sasung-8-package",
+        "kind": "package"
+      },
+      {
+        "q": 10,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 10,
+        "id": "sasung-8-package",
+        "kind": "package"
+      },
+      {
+        "q": 11,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 11,
+        "id": "sasung-8-package",
+        "kind": "package"
+      },
+      {
+        "q": 12,
+        "id": "sasung-8-package",
+        "kind": "package"
+      },
+      {
+        "q": 12,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 13,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 14,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-stockSale",
+        "kind": "stockSale"
+      },
+      {
+        "q": 17,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 18,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 21,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 21,
+        "id": "sasung-20-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 23,
+        "id": "sasung-23-stockSale",
+        "kind": "stockSale"
+      },
+      {
+        "q": 24,
+        "id": "sasung-24-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 27,
+        "id": "sasung-27-wageCap",
+        "kind": "wageCap"
+      },
+      {
+        "q": 28,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 29,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 30,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 31,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      }
+    ],
+    "numericDiffs": 0,
+    "minCash": 2041.3205826357623,
+    "maxCashDrawdown": 3493.078115338749,
+    "profitGapToBestRival": 2310.0782322940104,
+    "companies": {
+      "sasung": {
+        "profit": 8061.853003522776,
+        "cash": 4767.53654819871,
+        "debt": 0,
+        "active": true,
+        "revenue": 69978.44825139885,
+        "opCash": 12501.936548198706,
+        "capex": 12320,
+        "research": 1869.9999999999995,
+        "inventory": {
+          "DRAM": 356.27960809515093,
+          "HBM": 175.97608160723664,
+          "NAND": 0
+        }
+      },
+      "kynix": {
+        "profit": 5751.7747712287655,
+        "cash": 7082.095837601026,
+        "debt": 0,
+        "active": true,
+        "revenue": 35676.86925801385,
+        "opCash": 7403.795837601027,
+        "capex": 3360,
+        "research": 1948.7057835897476,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 44.28290946667672,
+          "NAND": 9.814999611256425
+        }
+      },
+      "nanocron": {
+        "profit": 1903.6066741469501,
+        "cash": 3076.094117516494,
+        "debt": 0,
+        "active": true,
+        "revenue": 24716.517237746993,
+        "opCash": 3294.1941175164934,
+        "capex": 3360,
+        "research": 1878.383176192768,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 33.05910163202638,
+          "NAND": 14.229093574915266
+        }
+      },
+      "hioxia": {
+        "profit": -1455.1465583285833,
+        "cash": 927.7057845120872,
+        "debt": 0,
+        "active": true,
+        "revenue": 11423.297986114005,
+        "opCash": 1592.3857845120863,
+        "capex": 3200,
+        "research": 728.6328360266904,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 7.630475915343332
+        }
+      },
+      "hmtc": {
+        "profit": -2993.3656095553265,
+        "cash": 1580.103705798205,
+        "debt": 0,
+        "active": true,
+        "revenue": 2555.169780200349,
+        "opCash": -1719.896294201795,
+        "capex": 3200,
+        "research": 1150.0000000000002,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 13.715866326675705
+        }
+      },
+      "gxmt": {
+        "profit": -2036.675735230887,
+        "cash": 1379.9761558345692,
+        "debt": 0,
+        "active": true,
+        "revenue": 569.0116626045261,
+        "opCash": -1920.0238441654308,
+        "capex": 3200,
+        "research": 1000.6241183658217,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 0
+        }
+      }
+    }
+  },
+  {
+    "seed": 7,
+    "variant": "dram_zero",
+    "status": "complete",
+    "reason": "8년, 32분기의 경영을 마쳤습니다.",
+    "quarters": 32,
+    "dropped": [
+      {
+        "q": 13,
+        "id": "sasung-12-researchFocus"
+      },
+      {
+        "q": 19,
+        "id": "sasung-16-research"
+      },
+      {
+        "q": 30,
+        "id": "sasung-30-package"
+      }
+    ],
+    "unanswered": [
+      {
+        "q": 0,
+        "id": "sasung-0-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 0,
+        "id": "sasung-0-package",
+        "kind": "package"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 7,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 8,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 8,
+        "id": "sasung-8-package",
+        "kind": "package"
+      },
+      {
+        "q": 9,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 9,
+        "id": "sasung-8-package",
+        "kind": "package"
+      },
+      {
+        "q": 10,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 10,
+        "id": "sasung-8-package",
+        "kind": "package"
+      },
+      {
+        "q": 11,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 11,
+        "id": "sasung-8-package",
+        "kind": "package"
+      },
+      {
+        "q": 12,
+        "id": "sasung-8-package",
+        "kind": "package"
+      },
+      {
+        "q": 12,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 13,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 14,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-stockSale",
+        "kind": "stockSale"
+      },
+      {
+        "q": 17,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 18,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 21,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 21,
+        "id": "sasung-20-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 23,
+        "id": "sasung-23-stockSale",
+        "kind": "stockSale"
+      },
+      {
+        "q": 24,
+        "id": "sasung-24-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 27,
+        "id": "sasung-27-wageCap",
+        "kind": "wageCap"
+      },
+      {
+        "q": 28,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 29,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 30,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 31,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      }
+    ],
+    "numericDiffs": 0,
+    "minCash": 1311.7334627930559,
+    "maxCashDrawdown": 4088.266537206944,
+    "profitGapToBestRival": 2826.818614631866,
+    "companies": {
+      "sasung": {
+        "profit": 8366.282656760903,
+        "cash": 4030.6014466992274,
+        "debt": 0,
+        "active": true,
+        "revenue": 69259.35101151097,
+        "opCash": 11765.001446699227,
+        "capex": 12320,
+        "research": 1869.9999999999998,
+        "inventory": {
+          "DRAM": 513.8845248045799,
+          "HBM": 175.30773988406986,
+          "NAND": 0
+        }
+      },
+      "kynix": {
+        "profit": 5539.464042129037,
+        "cash": 6833.03987324796,
+        "debt": 0,
+        "active": true,
+        "revenue": 35289.60130789354,
+        "opCash": 7154.739873247956,
+        "capex": 3360,
+        "research": 1948.506601806779,
+        "inventory": {
+          "DRAM": 6.680845912690501,
+          "HBM": 44.633915691839434,
+          "NAND": 7.120110562354707
+        }
+      },
+      "nanocron": {
+        "profit": 2025.89650001533,
+        "cash": 3247.3151683334486,
+        "debt": 0,
+        "active": true,
+        "revenue": 24878.66074984427,
+        "opCash": 3465.4151683334458,
+        "capex": 3360,
+        "research": 1878.2370635159018,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 33.170185524818194,
+          "NAND": 9.150001192521348
+        }
+      },
+      "hioxia": {
+        "profit": -1521.257653114503,
+        "cash": 772.5962266906373,
+        "debt": 0,
+        "active": true,
+        "revenue": 11288.312652895607,
+        "opCash": 1437.2762266906373,
+        "capex": 3200,
+        "research": 728.754167078568,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 20.04549875016707
+        }
+      },
+      "hmtc": {
+        "profit": -2959.6729984643944,
+        "cash": 1632.3833023840182,
+        "debt": 0,
+        "active": true,
+        "revenue": 2615.7353405220892,
+        "opCash": -1667.6166976159814,
+        "capex": 3200,
+        "research": 1150.0000000000005,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 11.735567748752203
+        }
+      },
+      "gxmt": {
+        "profit": -2074.6506672029195,
+        "cash": 1361.619738975157,
+        "debt": 0,
+        "active": true,
+        "revenue": 508.39442843426775,
+        "opCash": -1938.3802610248442,
+        "capex": 3200,
+        "research": 1000.6241183658217,
+        "inventory": {
+          "DRAM": 1.7542141318487916,
+          "HBM": 0,
+          "NAND": 0
+        }
+      }
+    }
+  },
+  {
+    "seed": 7,
+    "variant": "hbm_always_plus50",
+    "status": "insolvent",
+    "reason": "이자 차감 후 영업현금 적자와 기말 현금 소진이 4분기 지속되어 추가 차입 중단 · 필수 지출 부족액 13억 원",
+    "quarters": 28,
+    "dropped": [
+      {
+        "q": 13,
+        "id": "sasung-12-researchFocus"
+      },
+      {
+        "q": 19,
+        "id": "sasung-16-research"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-researchFocus"
+      }
+    ],
+    "unanswered": [
+      {
+        "q": 0,
+        "id": "sasung-0-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 0,
+        "id": "sasung-0-package",
+        "kind": "package"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 7,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 8,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 8,
+        "id": "sasung-8-package",
+        "kind": "package"
+      },
+      {
+        "q": 9,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 9,
+        "id": "sasung-8-package",
+        "kind": "package"
+      },
+      {
+        "q": 10,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 10,
+        "id": "sasung-8-package",
+        "kind": "package"
+      },
+      {
+        "q": 11,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 11,
+        "id": "sasung-8-package",
+        "kind": "package"
+      },
+      {
+        "q": 12,
+        "id": "sasung-8-package",
+        "kind": "package"
+      },
+      {
+        "q": 12,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 13,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 13,
+        "id": "sasung-13-support",
+        "kind": "support"
+      },
+      {
+        "q": 14,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 14,
+        "id": "sasung-13-support",
+        "kind": "support"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-support",
+        "kind": "support"
+      },
+      {
+        "q": 17,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 17,
+        "id": "sasung-16-support",
+        "kind": "support"
+      },
+      {
+        "q": 18,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 19,
+        "id": "sasung-19-support",
+        "kind": "support"
+      },
+      {
+        "q": 20,
+        "id": "sasung-19-support",
+        "kind": "support"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 21,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 22,
+        "id": "sasung-22-support",
+        "kind": "support"
+      },
+      {
+        "q": 23,
+        "id": "sasung-22-support",
+        "kind": "support"
+      },
+      {
+        "q": 24,
+        "id": "sasung-24-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 25,
+        "id": "sasung-25-support",
+        "kind": "support"
+      },
+      {
+        "q": 26,
+        "id": "sasung-25-support",
+        "kind": "support"
+      }
+    ],
+    "numericDiffs": 0,
+    "minCash": -12.388397723267374,
+    "maxCashDrawdown": 5412.388397723267,
+    "profitGapToBestRival": -20086.61226864736,
+    "companies": {
+      "sasung": {
+        "profit": 1738.484237918898,
+        "cash": -12.388397723267374,
+        "debt": 688.2443179593065,
+        "active": true,
+        "revenue": 33950.599095897895,
+        "opCash": -613.1447039796523,
+        "capex": 4640,
+        "research": 643.3301127972245,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 400.05342882116395,
+          "NAND": 0
+        }
+      },
+      "kynix": {
+        "profit": 21825.09650656626,
+        "cash": 22873.64008289788,
+        "debt": 0,
+        "active": true,
+        "revenue": 52114.67746239665,
+        "opCash": 24135.340082897874,
+        "capex": 4800,
+        "research": 1738.5061451297363,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 29.805840989576545
+        }
+      },
+      "nanocron": {
+        "profit": 12022.501304139618,
+        "cash": 13590.81898514562,
+        "debt": 0,
+        "active": true,
+        "revenue": 34079.153128589394,
+        "opCash": 13808.91898514562,
+        "capex": 3360,
+        "research": 1660.3615301693123,
+        "inventory": {
+          "DRAM": 1.1474109161599308,
+          "HBM": 0,
+          "NAND": 31.518266917625688
+        }
+      },
+      "hioxia": {
+        "profit": -226.70815382585408,
+        "cash": 1345.3051787807087,
+        "debt": 0,
+        "active": true,
+        "revenue": 10861.77322496504,
+        "opCash": 2009.9851787807083,
+        "capex": 3200,
+        "research": 851.3532081443077,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 32.89744817982012
+        }
+      },
+      "hmtc": {
+        "profit": -2198.41588454552,
+        "cash": 1299.6786436818788,
+        "debt": 0,
+        "active": true,
+        "revenue": 2142.0705975552714,
+        "opCash": -1360.3213563181214,
+        "capex": 3840,
+        "research": 1150.0000000000002,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 0
+        }
+      },
+      "gxmt": {
+        "profit": -807.1269825557218,
+        "cash": 1730.579815763606,
+        "debt": 0,
+        "active": true,
+        "revenue": 1027.3572619071692,
+        "opCash": -889.4201842363943,
+        "capex": 2880,
+        "research": 797.0692396071729,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 0
+        }
+      }
+    }
+  },
+  {
+    "seed": 11,
+    "variant": "original",
+    "status": "complete",
+    "reason": "8년, 32분기의 경영을 마쳤습니다.",
+    "quarters": 32,
+    "dropped": [
+      {
+        "q": 13,
+        "id": "sasung-12-researchFocus"
+      },
+      {
+        "q": 19,
+        "id": "sasung-16-research"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-researchFocus"
+      },
+      {
+        "q": 30,
+        "id": "sasung-30-package"
+      }
+    ],
+    "unanswered": [
+      {
+        "q": 0,
+        "id": "sasung-0-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 0,
+        "id": "sasung-0-package",
+        "kind": "package"
+      },
+      {
+        "q": 3,
+        "id": "sasung-3-wageCap",
+        "kind": "wageCap"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 6,
+        "id": "sasung-6-bonusCap",
+        "kind": "bonusCap"
+      },
+      {
+        "q": 7,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 7,
+        "id": "sasung-6-bonusCap",
+        "kind": "bonusCap"
+      },
+      {
+        "q": 8,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 9,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 10,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 11,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 11,
+        "id": "sasung-11-wageCap",
+        "kind": "wageCap"
+      },
+      {
+        "q": 12,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 13,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 14,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 14,
+        "id": "sasung-14-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 15,
+        "id": "sasung-14-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 16,
+        "id": "sasung-14-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 17,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 18,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-package",
+        "kind": "package"
+      },
+      {
+        "q": 21,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 21,
+        "id": "sasung-20-package",
+        "kind": "package"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-package",
+        "kind": "package"
+      },
+      {
+        "q": 23,
+        "id": "sasung-20-package",
+        "kind": "package"
+      },
+      {
+        "q": 24,
+        "id": "sasung-20-package",
+        "kind": "package"
+      },
+      {
+        "q": 24,
+        "id": "sasung-24-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 28,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 28,
+        "id": "sasung-28-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 29,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 29,
+        "id": "sasung-28-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 30,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 30,
+        "id": "sasung-28-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 31,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      }
+    ],
+    "numericDiffs": 0,
+    "minCash": 3645.361845874081,
+    "maxCashDrawdown": 3575.570609905125,
+    "profitGapToBestRival": 3088.3172515423616,
+    "companies": {
+      "sasung": {
+        "profit": 6901.355987977779,
+        "cash": 3645.361845874081,
+        "debt": 0,
+        "active": true,
+        "revenue": 68571.1566958867,
+        "opCash": 11059.761845874082,
+        "capex": 12000,
+        "research": 1869.9999999999998,
+        "inventory": {
+          "DRAM": 377.4655339898129,
+          "HBM": 176.24407006811856,
+          "NAND": 0
+        }
+      },
+      "kynix": {
+        "profit": 3813.038736435417,
+        "cash": 5812.20445941427,
+        "debt": 0,
+        "active": true,
+        "revenue": 36789.58575695226,
+        "opCash": 7253.904459414271,
+        "capex": 4480,
+        "research": 1878.5112415196909,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 28.855099595801583,
+          "NAND": 25.377522365481674
+        }
+      },
+      "nanocron": {
+        "profit": -494.7588805337815,
+        "cash": 1458.8458720449773,
+        "debt": 0,
+        "active": true,
+        "revenue": 25193.607844544822,
+        "opCash": 2796.9458720449766,
+        "capex": 4480,
+        "research": 1870.8644503494188,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 17.962956051096825,
+          "NAND": 21.294480020549713
+        }
+      },
+      "hioxia": {
+        "profit": -49.675544802327984,
+        "cash": 878.8461824130941,
+        "debt": 0,
+        "active": true,
+        "revenue": 12964.018608793063,
+        "opCash": 1543.5261824130935,
+        "capex": 3200,
+        "research": 1150,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 67.82132417725327
+        }
+      },
+      "hmtc": {
+        "profit": -3303.438421119993,
+        "cash": 1526.2880188107138,
+        "debt": 0,
+        "active": true,
+        "revenue": 2389.936974104782,
+        "opCash": -1773.7119811892858,
+        "capex": 3200,
+        "research": 1150,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 2.0131735253604006
+        }
+      },
+      "gxmt": {
+        "profit": -2135.701633067679,
+        "cash": 1392.245434791572,
+        "debt": 0,
+        "active": true,
+        "revenue": 481.0417914399794,
+        "opCash": -1907.7545652084277,
+        "capex": 3200,
+        "research": 990.6913994344957,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 0
+        }
+      }
+    }
+  },
+  {
+    "seed": 11,
+    "variant": "dram_cap_minus10",
+    "status": "complete",
+    "reason": "8년, 32분기의 경영을 마쳤습니다.",
+    "quarters": 32,
+    "dropped": [
+      {
+        "q": 13,
+        "id": "sasung-12-researchFocus"
+      },
+      {
+        "q": 19,
+        "id": "sasung-16-research"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-researchFocus"
+      },
+      {
+        "q": 30,
+        "id": "sasung-30-package"
+      }
+    ],
+    "unanswered": [
+      {
+        "q": 0,
+        "id": "sasung-0-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 0,
+        "id": "sasung-0-package",
+        "kind": "package"
+      },
+      {
+        "q": 3,
+        "id": "sasung-3-wageCap",
+        "kind": "wageCap"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 6,
+        "id": "sasung-6-bonusCap",
+        "kind": "bonusCap"
+      },
+      {
+        "q": 7,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 7,
+        "id": "sasung-6-bonusCap",
+        "kind": "bonusCap"
+      },
+      {
+        "q": 8,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 9,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 10,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 11,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 11,
+        "id": "sasung-11-wageCap",
+        "kind": "wageCap"
+      },
+      {
+        "q": 12,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 13,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 14,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 14,
+        "id": "sasung-14-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 15,
+        "id": "sasung-14-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 16,
+        "id": "sasung-14-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 17,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 18,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-package",
+        "kind": "package"
+      },
+      {
+        "q": 21,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 21,
+        "id": "sasung-20-package",
+        "kind": "package"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-package",
+        "kind": "package"
+      },
+      {
+        "q": 23,
+        "id": "sasung-20-package",
+        "kind": "package"
+      },
+      {
+        "q": 24,
+        "id": "sasung-20-package",
+        "kind": "package"
+      },
+      {
+        "q": 24,
+        "id": "sasung-24-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 28,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 28,
+        "id": "sasung-28-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 29,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 29,
+        "id": "sasung-28-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 30,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 30,
+        "id": "sasung-28-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 31,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      }
+    ],
+    "numericDiffs": 0,
+    "minCash": 3038.0547530633585,
+    "maxCashDrawdown": 2750.3293549928308,
+    "profitGapToBestRival": 4239.1456052111,
+    "companies": {
+      "sasung": {
+        "profit": 8584.473327066555,
+        "cash": 3972.0927975488685,
+        "debt": 0,
+        "active": true,
+        "revenue": 68984.81549841435,
+        "opCash": 11386.492797548868,
+        "capex": 12000,
+        "research": 1869.9999999999998,
+        "inventory": {
+          "DRAM": 563.5200281019213,
+          "HBM": 181.71223765356623,
+          "NAND": 0.25453675403947784
+        }
+      },
+      "kynix": {
+        "profit": 4345.327721855455,
+        "cash": 5948.737725566028,
+        "debt": 0,
+        "active": true,
+        "revenue": 37749.483656543605,
+        "opCash": 7847.4377255660265,
+        "capex": 4480,
+        "research": 1878.8501838061063,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 27.513215400280778,
+          "NAND": 27.29960523999708
+        }
+      },
+      "nanocron": {
+        "profit": -95.55415084193871,
+        "cash": 1895.0773856546477,
+        "debt": 0,
+        "active": true,
+        "revenue": 26019.242475986815,
+        "opCash": 3233.1773856546474,
+        "capex": 4480,
+        "research": 1872.851189631793,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 20.526729814355363,
+          "NAND": 23.254727276489362
+        }
+      },
+      "hioxia": {
+        "profit": -19.46300035287699,
+        "cash": 1041.0864403693395,
+        "debt": 0,
+        "active": true,
+        "revenue": 12935.386134891822,
+        "opCash": 1705.7664403693389,
+        "capex": 3200,
+        "research": 1150,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 57.76950640473921
+        }
+      },
+      "hmtc": {
+        "profit": -3243.381489927253,
+        "cash": 1537.6405352636648,
+        "debt": 0,
+        "active": true,
+        "revenue": 2446.990004636001,
+        "opCash": -1762.3594647363357,
+        "capex": 3200,
+        "research": 1150,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 0.24857779545897074
+        }
+      },
+      "gxmt": {
+        "profit": -2125.673098761214,
+        "cash": 1400.1598594046604,
+        "debt": 0,
+        "active": true,
+        "revenue": 493.31241852389854,
+        "opCash": -1899.840140595339,
+        "capex": 3200,
+        "research": 992.0486301928412,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 0
+        }
+      }
+    }
+  },
+  {
+    "seed": 11,
+    "variant": "dram_zero",
+    "status": "complete",
+    "reason": "8년, 32분기의 경영을 마쳤습니다.",
+    "quarters": 32,
+    "dropped": [
+      {
+        "q": 13,
+        "id": "sasung-12-researchFocus"
+      },
+      {
+        "q": 19,
+        "id": "sasung-16-research"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-researchFocus"
+      },
+      {
+        "q": 30,
+        "id": "sasung-30-package"
+      }
+    ],
+    "unanswered": [
+      {
+        "q": 0,
+        "id": "sasung-0-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 0,
+        "id": "sasung-0-package",
+        "kind": "package"
+      },
+      {
+        "q": 3,
+        "id": "sasung-3-wageCap",
+        "kind": "wageCap"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 6,
+        "id": "sasung-6-bonusCap",
+        "kind": "bonusCap"
+      },
+      {
+        "q": 7,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 7,
+        "id": "sasung-6-bonusCap",
+        "kind": "bonusCap"
+      },
+      {
+        "q": 8,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 9,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 10,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 11,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 11,
+        "id": "sasung-11-wageCap",
+        "kind": "wageCap"
+      },
+      {
+        "q": 12,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 13,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 14,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 14,
+        "id": "sasung-14-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 15,
+        "id": "sasung-14-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 16,
+        "id": "sasung-14-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 17,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 18,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-package",
+        "kind": "package"
+      },
+      {
+        "q": 21,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 21,
+        "id": "sasung-20-package",
+        "kind": "package"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-package",
+        "kind": "package"
+      },
+      {
+        "q": 23,
+        "id": "sasung-20-package",
+        "kind": "package"
+      },
+      {
+        "q": 24,
+        "id": "sasung-20-package",
+        "kind": "package"
+      },
+      {
+        "q": 24,
+        "id": "sasung-24-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 28,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 28,
+        "id": "sasung-28-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 29,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 29,
+        "id": "sasung-28-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 30,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 30,
+        "id": "sasung-28-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 31,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      }
+    ],
+    "numericDiffs": 0,
+    "minCash": 1771.86622281906,
+    "maxCashDrawdown": 3628.13377718094,
+    "profitGapToBestRival": 4440.682820316914,
+    "companies": {
+      "sasung": {
+        "profit": 9450.88149226676,
+        "cash": 4901.0285349444775,
+        "debt": 0,
+        "active": true,
+        "revenue": 69885.88188216461,
+        "opCash": 12315.428534944476,
+        "capex": 12000,
+        "research": 1870,
+        "inventory": {
+          "DRAM": 539.1814832377877,
+          "HBM": 187.0120375680625,
+          "NAND": 1.045144149957153
+        }
+      },
+      "kynix": {
+        "profit": 5010.198671949846,
+        "cash": 5512.1452238211405,
+        "debt": 0,
+        "active": true,
+        "revenue": 38080.48969711498,
+        "opCash": 8070.845223821142,
+        "capex": 5120,
+        "research": 1878.0021630010472,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 40.599652024055395,
+          "NAND": 24.82292983779827
+        }
+      },
+      "nanocron": {
+        "profit": 2061.2850663823615,
+        "cash": 3275.2559112596578,
+        "debt": 0,
+        "active": true,
+        "revenue": 24706.008352823046,
+        "opCash": 3493.3559112596568,
+        "capex": 3360,
+        "research": 1877.1184882147045,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 35.41217436960308,
+          "NAND": 24.257032212401114
+        }
+      },
+      "hioxia": {
+        "profit": -176.56494324039295,
+        "cash": 1004.3559160324504,
+        "debt": 0,
+        "active": true,
+        "revenue": 12929.432390271822,
+        "opCash": 1669.03591603245,
+        "capex": 3200,
+        "research": 1150,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 54.68217547075035
+        }
+      },
+      "hmtc": {
+        "profit": -3327.7542538523176,
+        "cash": 1494.0519206443262,
+        "debt": 0,
+        "active": true,
+        "revenue": 2394.6677309218676,
+        "opCash": -1805.9480793556734,
+        "capex": 3200,
+        "research": 1149.9999999999998,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 0
+        }
+      },
+      "gxmt": {
+        "profit": -2041.8762676542112,
+        "cash": 1449.5671977908291,
+        "debt": 0,
+        "active": true,
+        "revenue": 564.5217409920089,
+        "opCash": -1850.4328022091704,
+        "capex": 3200,
+        "research": 992.727245572014,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 0
+        }
+      }
+    }
+  },
+  {
+    "seed": 11,
+    "variant": "hbm_always_plus50",
+    "status": "insolvent",
+    "reason": "이자 차감 후 영업현금 적자와 기말 현금 소진이 4분기 지속되어 추가 차입 중단 · 필수 지출 부족액 37억 원",
+    "quarters": 30,
+    "dropped": [
+      {
+        "q": 13,
+        "id": "sasung-12-researchFocus"
+      },
+      {
+        "q": 19,
+        "id": "sasung-16-research"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-researchFocus"
+      }
+    ],
+    "unanswered": [
+      {
+        "q": 0,
+        "id": "sasung-0-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 0,
+        "id": "sasung-0-package",
+        "kind": "package"
+      },
+      {
+        "q": 3,
+        "id": "sasung-3-wageCap",
+        "kind": "wageCap"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 6,
+        "id": "sasung-6-bonusCap",
+        "kind": "bonusCap"
+      },
+      {
+        "q": 7,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 7,
+        "id": "sasung-6-bonusCap",
+        "kind": "bonusCap"
+      },
+      {
+        "q": 8,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 9,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 10,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 11,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 11,
+        "id": "sasung-11-support",
+        "kind": "support"
+      },
+      {
+        "q": 12,
+        "id": "sasung-11-support",
+        "kind": "support"
+      },
+      {
+        "q": 12,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 13,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 14,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 14,
+        "id": "sasung-14-support",
+        "kind": "support"
+      },
+      {
+        "q": 15,
+        "id": "sasung-14-support",
+        "kind": "support"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 17,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 17,
+        "id": "sasung-17-support",
+        "kind": "support"
+      },
+      {
+        "q": 18,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 18,
+        "id": "sasung-17-support",
+        "kind": "support"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-support",
+        "kind": "support"
+      },
+      {
+        "q": 21,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 21,
+        "id": "sasung-20-support",
+        "kind": "support"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 23,
+        "id": "sasung-23-support",
+        "kind": "support"
+      },
+      {
+        "q": 24,
+        "id": "sasung-23-support",
+        "kind": "support"
+      },
+      {
+        "q": 24,
+        "id": "sasung-24-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 28,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 28,
+        "id": "sasung-28-stockSale",
+        "kind": "stockSale"
+      },
+      {
+        "q": 29,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      }
+    ],
+    "numericDiffs": 0,
+    "minCash": -36.6733165044688,
+    "maxCashDrawdown": 5436.673316504469,
+    "profitGapToBestRival": -27280.474171799306,
+    "companies": {
+      "sasung": {
+        "profit": -261.3297211455213,
+        "cash": -36.6733165044688,
+        "debt": 2037.4064724704924,
+        "active": true,
+        "revenue": 37224.486053529625,
+        "opCash": -815.5815676835584,
+        "capex": 5600,
+        "research": 640,
+        "inventory": {
+          "DRAM": 11.771541281991666,
+          "HBM": 475.6170000473433,
+          "NAND": 0
+        }
+      },
+      "kynix": {
+        "profit": 27019.144450653785,
+        "cash": 26075.74871757004,
+        "debt": 0,
+        "active": true,
+        "revenue": 60434.29538432023,
+        "opCash": 29157.44871757004,
+        "capex": 5120,
+        "research": 1812,
+        "inventory": {
+          "DRAM": 111.16517243082997,
+          "HBM": 4.178275280361284,
+          "NAND": 16.968308371392396
+        }
+      },
+      "nanocron": {
+        "profit": 14777.22453688251,
+        "cash": 12976.922971796856,
+        "debt": 0,
+        "active": true,
+        "revenue": 40941.548376858125,
+        "opCash": 17035.02297179685,
+        "capex": 7200,
+        "research": 1740,
+        "inventory": {
+          "DRAM": 143.49287904102988,
+          "HBM": 0,
+          "NAND": 19.708559385429922
+        }
+      },
+      "hioxia": {
+        "profit": 2298.7846736683905,
+        "cash": 2811.365807542346,
+        "debt": 0,
+        "active": true,
+        "revenue": 14904.55294683355,
+        "opCash": 3796.0458075423458,
+        "capex": 3520,
+        "research": 1150,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 29.25260916654682
+        }
+      },
+      "hmtc": {
+        "profit": -2772.362132417369,
+        "cash": 1485.1943381708675,
+        "debt": 0,
+        "active": true,
+        "revenue": 2268.7406613611965,
+        "opCash": -1494.8056618291334,
+        "capex": 3520,
+        "research": 1149.9999999999998,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 0
+        }
+      },
+      "gxmt": {
+        "profit": -1083.9765678951576,
+        "cash": 2316.255415992311,
+        "debt": 0,
+        "active": true,
+        "revenue": 1139.5621858570119,
+        "opCash": -983.74458400769,
+        "capex": 3200,
+        "research": 840,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 0
+        }
+      }
+    }
+  },
+  {
+    "seed": 19,
+    "variant": "original",
+    "status": "complete",
+    "reason": "8년, 32분기의 경영을 마쳤습니다.",
+    "quarters": 32,
+    "dropped": [
+      {
+        "q": 13,
+        "id": "sasung-12-researchFocus"
+      },
+      {
+        "q": 19,
+        "id": "sasung-16-research"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-researchFocus"
+      },
+      {
+        "q": 30,
+        "id": "sasung-30-package"
+      }
+    ],
+    "unanswered": [
+      {
+        "q": 0,
+        "id": "sasung-0-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 0,
+        "id": "sasung-0-package",
+        "kind": "package"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 7,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 8,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 8,
+        "id": "sasung-8-package",
+        "kind": "package"
+      },
+      {
+        "q": 9,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 9,
+        "id": "sasung-8-package",
+        "kind": "package"
+      },
+      {
+        "q": 10,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 10,
+        "id": "sasung-8-package",
+        "kind": "package"
+      },
+      {
+        "q": 11,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 11,
+        "id": "sasung-8-package",
+        "kind": "package"
+      },
+      {
+        "q": 12,
+        "id": "sasung-8-package",
+        "kind": "package"
+      },
+      {
+        "q": 12,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 13,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 14,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 14,
+        "id": "sasung-14-wageCap",
+        "kind": "wageCap"
+      },
+      {
+        "q": 15,
+        "id": "sasung-14-wageCap",
+        "kind": "wageCap"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 17,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 18,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 19,
+        "id": "sasung-19-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 20,
+        "id": "sasung-19-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 21,
+        "id": "sasung-19-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 21,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 24,
+        "id": "sasung-24-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 24,
+        "id": "sasung-24-stockSale",
+        "kind": "stockSale"
+      },
+      {
+        "q": 28,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 28,
+        "id": "sasung-28-research",
+        "kind": "research"
+      },
+      {
+        "q": 29,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 29,
+        "id": "sasung-28-research",
+        "kind": "research"
+      },
+      {
+        "q": 30,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 30,
+        "id": "sasung-28-research",
+        "kind": "research"
+      },
+      {
+        "q": 31,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 31,
+        "id": "sasung-28-research",
+        "kind": "research"
+      }
+    ],
+    "numericDiffs": 0,
+    "minCash": 1569.6842628046188,
+    "maxCashDrawdown": 4233.619020438623,
+    "profitGapToBestRival": -1262.0125540879435,
+    "companies": {
+      "sasung": {
+        "profit": 6947.301175281278,
+        "cash": 3002.954383852556,
+        "debt": 0,
+        "active": true,
+        "revenue": 68324.13392941638,
+        "opCash": 10737.354383852553,
+        "capex": 12320,
+        "research": 1869.9999999999998,
+        "inventory": {
+          "DRAM": 256.19075327458944,
+          "HBM": 224.6873820234577,
+          "NAND": 32.96029642758474
+        }
+      },
+      "kynix": {
+        "profit": 8209.313729369222,
+        "cash": 10124.501388320747,
+        "debt": 0,
+        "active": true,
+        "revenue": 38015.7743624744,
+        "opCash": 9975.201388320746,
+        "capex": 1920,
+        "research": 1884.0000000000002,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 49.66005198513467,
+          "NAND": 13.76367534229756
+        }
+      },
+      "nanocron": {
+        "profit": 3875.5280526470665,
+        "cash": 6487.2739832893885,
+        "debt": 0,
+        "active": true,
+        "revenue": 27078.159815515308,
+        "opCash": 5265.373983289389,
+        "capex": 1920,
+        "research": 1875.8619559387566,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 35.70605028264859,
+          "NAND": 20.483806985719472
+        }
+      },
+      "hioxia": {
+        "profit": 1091.9186724163822,
+        "cash": 2061.1829797008063,
+        "debt": 0,
+        "active": true,
+        "revenue": 12651.504672743853,
+        "opCash": 2085.862979700807,
+        "capex": 2560,
+        "research": 1150,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 43.72576858453819
+        }
+      },
+      "hmtc": {
+        "profit": -3490.837509078943,
+        "cash": 1430.2397273995414,
+        "debt": 0,
+        "active": true,
+        "revenue": 2117.6527704475225,
+        "opCash": -1869.7602726004586,
+        "capex": 3200,
+        "research": 1150,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 0
+        }
+      },
+      "gxmt": {
+        "profit": -1845.9859665532463,
+        "cash": 1592.6633009209668,
+        "debt": 0,
+        "active": true,
+        "revenue": 624.5887075418568,
+        "opCash": -1707.3366990790325,
+        "capex": 3200,
+        "research": 884.2801604578124,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 0
+        }
+      }
+    }
+  },
+  {
+    "seed": 19,
+    "variant": "dram_cap_minus10",
+    "status": "complete",
+    "reason": "8년, 32분기의 경영을 마쳤습니다.",
+    "quarters": 32,
+    "dropped": [
+      {
+        "q": 13,
+        "id": "sasung-12-researchFocus"
+      },
+      {
+        "q": 19,
+        "id": "sasung-16-research"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-researchFocus"
+      },
+      {
+        "q": 30,
+        "id": "sasung-30-package"
+      }
+    ],
+    "unanswered": [
+      {
+        "q": 0,
+        "id": "sasung-0-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 0,
+        "id": "sasung-0-package",
+        "kind": "package"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 7,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 8,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 8,
+        "id": "sasung-8-package",
+        "kind": "package"
+      },
+      {
+        "q": 9,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 9,
+        "id": "sasung-8-package",
+        "kind": "package"
+      },
+      {
+        "q": 10,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 10,
+        "id": "sasung-8-package",
+        "kind": "package"
+      },
+      {
+        "q": 11,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 11,
+        "id": "sasung-8-package",
+        "kind": "package"
+      },
+      {
+        "q": 12,
+        "id": "sasung-8-package",
+        "kind": "package"
+      },
+      {
+        "q": 12,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 13,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 14,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 14,
+        "id": "sasung-14-wageCap",
+        "kind": "wageCap"
+      },
+      {
+        "q": 15,
+        "id": "sasung-14-wageCap",
+        "kind": "wageCap"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 17,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 18,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 18,
+        "id": "sasung-18-transfer",
+        "kind": "transfer"
+      },
+      {
+        "q": 19,
+        "id": "sasung-18-transfer",
+        "kind": "transfer"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 21,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 24,
+        "id": "sasung-24-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 24,
+        "id": "sasung-24-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 25,
+        "id": "sasung-24-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 26,
+        "id": "sasung-24-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 28,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 28,
+        "id": "sasung-28-stockSale",
+        "kind": "stockSale"
+      },
+      {
+        "q": 29,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 30,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 31,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      }
+    ],
+    "numericDiffs": 0,
+    "minCash": 2780.027633721746,
+    "maxCashDrawdown": 3371.7121434032592,
+    "profitGapToBestRival": 1241.0512664217786,
+    "companies": {
+      "sasung": {
+        "profit": 9587.505996860807,
+        "cash": 4878.452135360966,
+        "debt": 0,
+        "active": true,
+        "revenue": 70337.47593171983,
+        "opCash": 12612.85213536097,
+        "capex": 12320,
+        "research": 1870.0000000000005,
+        "inventory": {
+          "DRAM": 383.7030902931316,
+          "HBM": 221.10575675281206,
+          "NAND": 32.95351573744463
+        }
+      },
+      "kynix": {
+        "profit": 8346.454730439029,
+        "cash": 8793.204110609826,
+        "debt": 0,
+        "active": true,
+        "revenue": 38426.71928122256,
+        "opCash": 10088.904110609827,
+        "capex": 3360,
+        "research": 1883.9999999999998,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 49.8870973667644,
+          "NAND": 13.868636595445992
+        }
+      },
+      "nanocron": {
+        "profit": 4095.800347795824,
+        "cash": 5273.857790593245,
+        "debt": 0,
+        "active": true,
+        "revenue": 27507.48298776752,
+        "opCash": 5491.957790593246,
+        "capex": 3360,
+        "research": 1875.764713176145,
+        "inventory": {
+          "DRAM": 1.0250258606083626,
+          "HBM": 36.189369257399164,
+          "NAND": 21.584011589074183
+        }
+      },
+      "hioxia": {
+        "profit": 1103.3165825750336,
+        "cash": 2074.67917390221,
+        "debt": 0,
+        "active": true,
+        "revenue": 12665.18454636465,
+        "opCash": 2099.3591739022086,
+        "capex": 2560,
+        "research": 1149.9999999999998,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 42.689547637014726
+        }
+      },
+      "hmtc": {
+        "profit": -3488.2359102805963,
+        "cash": 1432.2066242634226,
+        "debt": 0,
+        "active": true,
+        "revenue": 2113.722787171449,
+        "opCash": -1867.793375736577,
+        "capex": 3200,
+        "research": 1149.9999999999998,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 0
+        }
+      },
+      "gxmt": {
+        "profit": -1849.77925674997,
+        "cash": 1597.647049565198,
+        "debt": 0,
+        "active": true,
+        "revenue": 590.0614652785574,
+        "opCash": -1702.3529504348016,
+        "capex": 3200,
+        "research": 884.0669457986504,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 0
+        }
+      }
+    }
+  },
+  {
+    "seed": 19,
+    "variant": "dram_zero",
+    "status": "complete",
+    "reason": "8년, 32분기의 경영을 마쳤습니다.",
+    "quarters": 32,
+    "dropped": [
+      {
+        "q": 13,
+        "id": "sasung-12-researchFocus"
+      },
+      {
+        "q": 19,
+        "id": "sasung-16-research"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-researchFocus"
+      },
+      {
+        "q": 30,
+        "id": "sasung-30-package"
+      }
+    ],
+    "unanswered": [
+      {
+        "q": 0,
+        "id": "sasung-0-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 0,
+        "id": "sasung-0-package",
+        "kind": "package"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 7,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 8,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 8,
+        "id": "sasung-8-package",
+        "kind": "package"
+      },
+      {
+        "q": 9,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 9,
+        "id": "sasung-8-package",
+        "kind": "package"
+      },
+      {
+        "q": 10,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 10,
+        "id": "sasung-8-package",
+        "kind": "package"
+      },
+      {
+        "q": 11,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 11,
+        "id": "sasung-8-package",
+        "kind": "package"
+      },
+      {
+        "q": 12,
+        "id": "sasung-8-package",
+        "kind": "package"
+      },
+      {
+        "q": 12,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 13,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 14,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 14,
+        "id": "sasung-14-wageCap",
+        "kind": "wageCap"
+      },
+      {
+        "q": 15,
+        "id": "sasung-14-wageCap",
+        "kind": "wageCap"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 17,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 18,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 19,
+        "id": "sasung-19-bonusCap",
+        "kind": "bonusCap"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 21,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 24,
+        "id": "sasung-24-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 24,
+        "id": "sasung-24-stockSale",
+        "kind": "stockSale"
+      },
+      {
+        "q": 28,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 28,
+        "id": "sasung-28-research",
+        "kind": "research"
+      },
+      {
+        "q": 29,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 29,
+        "id": "sasung-28-research",
+        "kind": "research"
+      },
+      {
+        "q": 30,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 30,
+        "id": "sasung-28-research",
+        "kind": "research"
+      },
+      {
+        "q": 31,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 31,
+        "id": "sasung-28-research",
+        "kind": "research"
+      }
+    ],
+    "numericDiffs": 0,
+    "minCash": 1557.0079351635497,
+    "maxCashDrawdown": 3842.9920648364505,
+    "profitGapToBestRival": 1260.6289131143803,
+    "companies": {
+      "sasung": {
+        "profit": 9118.838326175823,
+        "cash": 3396.0534636646844,
+        "debt": 0,
+        "active": true,
+        "revenue": 68806.56278308407,
+        "opCash": 11130.453463664684,
+        "capex": 12320,
+        "research": 1869.9999999999998,
+        "inventory": {
+          "DRAM": 541.8049955100379,
+          "HBM": 218.85420318450352,
+          "NAND": 32.912203200793435
+        }
+      },
+      "kynix": {
+        "profit": 7858.209413061442,
+        "cash": 8298.489885177269,
+        "debt": 0,
+        "active": true,
+        "revenue": 37796.40923982654,
+        "opCash": 9601.18988517727,
+        "capex": 3360,
+        "research": 1884.0000000000002,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 49.792534970826566,
+          "NAND": 14.83591336551768
+        }
+      },
+      "nanocron": {
+        "profit": 3653.023551584307,
+        "cash": 4860.776927389346,
+        "debt": 0,
+        "active": true,
+        "revenue": 27065.44947979474,
+        "opCash": 5078.876927389347,
+        "capex": 3360,
+        "research": 1875.5142380848147,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 35.60409635916629,
+          "NAND": 20.01499461125067
+        }
+      },
+      "hioxia": {
+        "profit": 1096.2732177757593,
+        "cash": 2066.4098709484324,
+        "debt": 0,
+        "active": true,
+        "revenue": 12681.941900610274,
+        "opCash": 2091.0898709484327,
+        "capex": 2560,
+        "research": 1150.0000000000002,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 42.77214493487544
+        }
+      },
+      "hmtc": {
+        "profit": -3476.9198148913456,
+        "cash": 1437.4516576708334,
+        "debt": 0,
+        "active": true,
+        "revenue": 2147.5797577533895,
+        "opCash": -1862.548342329167,
+        "capex": 3200,
+        "research": 1150,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 0
+        }
+      },
+      "gxmt": {
+        "profit": -1922.0823144458416,
+        "cash": 1578.0420035890643,
+        "debt": 0,
+        "active": true,
+        "revenue": 538.7842590992009,
+        "opCash": -1721.9579964109353,
+        "capex": 3200,
+        "research": 884.7065897761358,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 0
+        }
+      }
+    }
+  },
+  {
+    "seed": 19,
+    "variant": "hbm_always_plus50",
+    "status": "insolvent",
+    "reason": "이자 차감 후 영업현금 적자와 기말 현금 소진이 4분기 지속되어 추가 차입 중단 · 필수 지출 부족액 689억 원",
+    "quarters": 25,
+    "dropped": [
+      {
+        "q": 13,
+        "id": "sasung-12-researchFocus"
+      },
+      {
+        "q": 19,
+        "id": "sasung-16-research"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-researchFocus"
+      }
+    ],
+    "unanswered": [
+      {
+        "q": 0,
+        "id": "sasung-0-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 0,
+        "id": "sasung-0-package",
+        "kind": "package"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 7,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 8,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 8,
+        "id": "sasung-8-package",
+        "kind": "package"
+      },
+      {
+        "q": 9,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 9,
+        "id": "sasung-8-package",
+        "kind": "package"
+      },
+      {
+        "q": 10,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 10,
+        "id": "sasung-8-package",
+        "kind": "package"
+      },
+      {
+        "q": 11,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 11,
+        "id": "sasung-8-package",
+        "kind": "package"
+      },
+      {
+        "q": 12,
+        "id": "sasung-8-package",
+        "kind": "package"
+      },
+      {
+        "q": 12,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 13,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 13,
+        "id": "sasung-13-support",
+        "kind": "support"
+      },
+      {
+        "q": 14,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 14,
+        "id": "sasung-13-support",
+        "kind": "support"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-support",
+        "kind": "support"
+      },
+      {
+        "q": 17,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 17,
+        "id": "sasung-16-support",
+        "kind": "support"
+      },
+      {
+        "q": 18,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 19,
+        "id": "sasung-19-support",
+        "kind": "support"
+      },
+      {
+        "q": 20,
+        "id": "sasung-19-support",
+        "kind": "support"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 21,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 22,
+        "id": "sasung-22-support",
+        "kind": "support"
+      },
+      {
+        "q": 23,
+        "id": "sasung-22-support",
+        "kind": "support"
+      },
+      {
+        "q": 24,
+        "id": "sasung-24-budget",
+        "kind": "budget"
+      }
+    ],
+    "numericDiffs": 0,
+    "minCash": -688.9497951208998,
+    "maxCashDrawdown": 6088.9497951209,
+    "profitGapToBestRival": -21110.63321122787,
+    "companies": {
+      "sasung": {
+        "profit": -276.7009032460081,
+        "cash": -688.9497951208998,
+        "debt": 920.3545721669063,
+        "active": true,
+        "revenue": 32815.32483887185,
+        "opCash": -569.8653900439316,
+        "capex": 5600,
+        "research": 756.8646345866433,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 429.1812394416465,
+          "NAND": 0
+        }
+      },
+      "kynix": {
+        "profit": 20833.93230798186,
+        "cash": 22326.916321744196,
+        "debt": 0,
+        "active": true,
+        "revenue": 48198.85967207288,
+        "opCash": 23448.616321744194,
+        "capex": 4160,
+        "research": 1510,
+        "inventory": {
+          "DRAM": 4.015786757309684,
+          "HBM": 7.058143501144649,
+          "NAND": 46.42072283854115
+        }
+      },
+      "nanocron": {
+        "profit": 11978.4825811273,
+        "cash": 14870.943610573328,
+        "debt": 0,
+        "active": true,
+        "revenue": 32144.662399361594,
+        "opCash": 13649.043610573324,
+        "capex": 1920,
+        "research": 1524,
+        "inventory": {
+          "DRAM": 36.5190064045749,
+          "HBM": 0,
+          "NAND": 44.88264343203373
+        }
+      },
+      "hioxia": {
+        "profit": 1788.359157357314,
+        "cash": 2113.4054575222394,
+        "debt": 0,
+        "active": true,
+        "revenue": 11798.63736100951,
+        "opCash": 2778.08545752224,
+        "capex": 3200,
+        "research": 1150,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 0
+        }
+      },
+      "hmtc": {
+        "profit": -1880.010641966849,
+        "cash": 1807.3355794364816,
+        "debt": 0,
+        "active": true,
+        "revenue": 1309.016993714858,
+        "opCash": -1492.664420563519,
+        "capex": 3200,
+        "research": 1047.8588069394993,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 2.813340499729261
+        }
+      },
+      "gxmt": {
+        "profit": -674.7719345605957,
+        "cash": 3112.831399918952,
+        "debt": 0,
+        "active": true,
+        "revenue": 709.2482249022096,
+        "opCash": -787.1686000810483,
+        "capex": 1600,
+        "research": 615.6570076461637,
+        "inventory": {
+          "DRAM": 2.5178232653656227,
+          "HBM": 0,
+          "NAND": 0
+        }
+      }
+    }
+  },
+  {
+    "seed": 77,
+    "variant": "original",
+    "status": "complete",
+    "reason": "8년, 32분기의 경영을 마쳤습니다.",
+    "quarters": 32,
+    "dropped": [
+      {
+        "q": 13,
+        "id": "sasung-12-researchFocus"
+      },
+      {
+        "q": 19,
+        "id": "sasung-16-research"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-researchFocus"
+      },
+      {
+        "q": 30,
+        "id": "sasung-30-package"
+      }
+    ],
+    "unanswered": [
+      {
+        "q": 0,
+        "id": "sasung-0-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 0,
+        "id": "sasung-0-package",
+        "kind": "package"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 7,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 7,
+        "id": "sasung-7-bonusCap",
+        "kind": "bonusCap"
+      },
+      {
+        "q": 8,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 9,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 10,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 10,
+        "id": "sasung-10-wageCap",
+        "kind": "wageCap"
+      },
+      {
+        "q": 11,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 11,
+        "id": "sasung-10-wageCap",
+        "kind": "wageCap"
+      },
+      {
+        "q": 12,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 13,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 14,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 17,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 17,
+        "id": "sasung-16-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 18,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 18,
+        "id": "sasung-16-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 19,
+        "id": "sasung-19-wageCap",
+        "kind": "wageCap"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 21,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 24,
+        "id": "sasung-24-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 24,
+        "id": "sasung-24-waferCut",
+        "kind": "waferCut"
+      },
+      {
+        "q": 28,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 28,
+        "id": "sasung-28-stockSale",
+        "kind": "stockSale"
+      },
+      {
+        "q": 29,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 30,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 31,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      }
+    ],
+    "numericDiffs": 0,
+    "minCash": 2639.470222028254,
+    "maxCashDrawdown": 3839.1306750098142,
+    "profitGapToBestRival": 1494.2939292962392,
+    "companies": {
+      "sasung": {
+        "profit": 6904.861165556523,
+        "cash": 5012.914612158038,
+        "debt": 0,
+        "active": true,
+        "revenue": 69713.15007508967,
+        "opCash": 12427.314612158036,
+        "capex": 12000,
+        "research": 1869.9999999999998,
+        "inventory": {
+          "DRAM": 300.5061177533739,
+          "HBM": 140.84558722899908,
+          "NAND": 0
+        }
+      },
+      "kynix": {
+        "profit": 5410.567236260284,
+        "cash": 4967.931724445233,
+        "debt": 0,
+        "active": true,
+        "revenue": 37940.13769615446,
+        "opCash": 7549.631724445232,
+        "capex": 5120,
+        "research": 1877.9782027168333,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 41.630661951840864,
+          "NAND": 32.82741256510887
+        }
+      },
+      "nanocron": {
+        "profit": 1040.4653995008355,
+        "cash": 3764.4938409887277,
+        "debt": 0,
+        "active": true,
+        "revenue": 23098.279842073884,
+        "opCash": 2542.593840988725,
+        "capex": 1920,
+        "research": 1878.2213682609763,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 32.02061284512487,
+          "NAND": 21.4977760869118
+        }
+      },
+      "hioxia": {
+        "profit": -1355.4871409351622,
+        "cash": 702.5841683627509,
+        "debt": 0,
+        "active": true,
+        "revenue": 11182.193511804942,
+        "opCash": 1367.2641683627503,
+        "capex": 3200,
+        "research": 690,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 0
+        }
+      },
+      "hmtc": {
+        "profit": -3130.43860382431,
+        "cash": 1631.2088655795592,
+        "debt": 0,
+        "active": true,
+        "revenue": 2605.180138148574,
+        "opCash": -1668.7911344204415,
+        "capex": 3200,
+        "research": 1150.0000000000002,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 0
+        }
+      },
+      "gxmt": {
+        "profit": -2104.8558709864037,
+        "cash": 1365.5809492266308,
+        "debt": 0,
+        "active": true,
+        "revenue": 529.7420168584126,
+        "opCash": -1934.4190507733692,
+        "capex": 3200,
+        "research": 1004.4734475393285,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 0
+        }
+      }
+    }
+  },
+  {
+    "seed": 77,
+    "variant": "dram_cap_minus10",
+    "status": "complete",
+    "reason": "8년, 32분기의 경영을 마쳤습니다.",
+    "quarters": 32,
+    "dropped": [
+      {
+        "q": 13,
+        "id": "sasung-12-researchFocus"
+      },
+      {
+        "q": 19,
+        "id": "sasung-16-research"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-researchFocus"
+      },
+      {
+        "q": 30,
+        "id": "sasung-30-package"
+      }
+    ],
+    "unanswered": [
+      {
+        "q": 0,
+        "id": "sasung-0-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 0,
+        "id": "sasung-0-package",
+        "kind": "package"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 7,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 7,
+        "id": "sasung-7-bonusCap",
+        "kind": "bonusCap"
+      },
+      {
+        "q": 8,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 9,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 10,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 10,
+        "id": "sasung-10-wageCap",
+        "kind": "wageCap"
+      },
+      {
+        "q": 11,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 11,
+        "id": "sasung-10-wageCap",
+        "kind": "wageCap"
+      },
+      {
+        "q": 12,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 13,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 14,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 17,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 17,
+        "id": "sasung-16-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 18,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 18,
+        "id": "sasung-16-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 19,
+        "id": "sasung-19-wageCap",
+        "kind": "wageCap"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 21,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 22,
+        "id": "sasung-22-stockSale",
+        "kind": "stockSale"
+      },
+      {
+        "q": 24,
+        "id": "sasung-24-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 28,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 28,
+        "id": "sasung-28-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 29,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 29,
+        "id": "sasung-28-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 30,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 30,
+        "id": "sasung-28-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 31,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      }
+    ],
+    "numericDiffs": 0,
+    "minCash": 2743.8981260110722,
+    "maxCashDrawdown": 2656.1018739889278,
+    "profitGapToBestRival": 3884.679326323998,
+    "companies": {
+      "sasung": {
+        "profit": 9739.378218374643,
+        "cash": 7112.928283273032,
+        "debt": 0,
+        "active": true,
+        "revenue": 72015.43603841502,
+        "opCash": 14527.328283273031,
+        "capex": 12000,
+        "research": 1869.9999999999995,
+        "inventory": {
+          "DRAM": 413.4356833614477,
+          "HBM": 142.02341160037216,
+          "NAND": 0
+        }
+      },
+      "kynix": {
+        "profit": 5854.698892050645,
+        "cash": 5038.666063330203,
+        "debt": 0,
+        "active": true,
+        "revenue": 38847.096091052634,
+        "opCash": 8073.366063330203,
+        "capex": 5120,
+        "research": 1878.258378631473,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 46.65572050099747,
+          "NAND": 22.298963697536422
+        }
+      },
+      "nanocron": {
+        "profit": 1683.15779906024,
+        "cash": 2951.0967512502893,
+        "debt": 0,
+        "active": true,
+        "revenue": 23982.525904170838,
+        "opCash": 3169.1967512502906,
+        "capex": 3360,
+        "research": 1878.3226487173063,
+        "inventory": {
+          "DRAM": 2.1107862213603,
+          "HBM": 34.13217923172592,
+          "NAND": 16.638107754254623
+        }
+      },
+      "hioxia": {
+        "profit": -1511.2990465964554,
+        "cash": 791.2885861011655,
+        "debt": 0,
+        "active": true,
+        "revenue": 10831.030306219745,
+        "opCash": 1455.9685861011656,
+        "capex": 3200,
+        "research": 690.0000000000001,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 11.235922016534353
+        }
+      },
+      "hmtc": {
+        "profit": -2985.3163872864125,
+        "cash": 1773.5383301642269,
+        "debt": 0,
+        "active": true,
+        "revenue": 2747.421945341638,
+        "opCash": -1526.4616698357727,
+        "capex": 3200,
+        "research": 1149.9999999999998,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 0.1340195722773032
+        }
+      },
+      "gxmt": {
+        "profit": -2057.2623644450946,
+        "cash": 1371.3009720744597,
+        "debt": 0,
+        "active": true,
+        "revenue": 529.863941103625,
+        "opCash": -1928.6990279255397,
+        "capex": 3200,
+        "research": 1003.3197497146234,
+        "inventory": {
+          "DRAM": 1.9901456996007916,
+          "HBM": 0,
+          "NAND": 0
+        }
+      }
+    }
+  },
+  {
+    "seed": 77,
+    "variant": "dram_zero",
+    "status": "complete",
+    "reason": "8년, 32분기의 경영을 마쳤습니다.",
+    "quarters": 32,
+    "dropped": [
+      {
+        "q": 13,
+        "id": "sasung-12-researchFocus"
+      },
+      {
+        "q": 19,
+        "id": "sasung-16-research"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-researchFocus"
+      },
+      {
+        "q": 30,
+        "id": "sasung-30-package"
+      }
+    ],
+    "unanswered": [
+      {
+        "q": 0,
+        "id": "sasung-0-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 0,
+        "id": "sasung-0-package",
+        "kind": "package"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 7,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 7,
+        "id": "sasung-7-bonusCap",
+        "kind": "bonusCap"
+      },
+      {
+        "q": 8,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 9,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 10,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 10,
+        "id": "sasung-10-wageCap",
+        "kind": "wageCap"
+      },
+      {
+        "q": 11,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 11,
+        "id": "sasung-10-wageCap",
+        "kind": "wageCap"
+      },
+      {
+        "q": 12,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 13,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 14,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 17,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 17,
+        "id": "sasung-16-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 18,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 18,
+        "id": "sasung-16-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 19,
+        "id": "sasung-19-wageCap",
+        "kind": "wageCap"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 21,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 22,
+        "id": "sasung-22-stockSale",
+        "kind": "stockSale"
+      },
+      {
+        "q": 24,
+        "id": "sasung-24-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 28,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 28,
+        "id": "sasung-28-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 29,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 29,
+        "id": "sasung-28-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 30,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 30,
+        "id": "sasung-28-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 31,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      }
+    ],
+    "numericDiffs": 0,
+    "minCash": 2093.684844733974,
+    "maxCashDrawdown": 3306.315155266026,
+    "profitGapToBestRival": 3566.9839847863404,
+    "companies": {
+      "sasung": {
+        "profit": 9502.936687253135,
+        "cash": 5708.899689924808,
+        "debt": 0,
+        "active": true,
+        "revenue": 70627.1128477032,
+        "opCash": 13123.299689924808,
+        "capex": 12000,
+        "research": 1870,
+        "inventory": {
+          "DRAM": 567.1587555346758,
+          "HBM": 148.22732405536067,
+          "NAND": 0
+        }
+      },
+      "kynix": {
+        "profit": 5935.952702466795,
+        "cash": 4777.843139262102,
+        "debt": 0,
+        "active": true,
+        "revenue": 38962.0997736067,
+        "opCash": 8212.5431392621,
+        "capex": 5120,
+        "research": 1878.1576584438365,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 46.016503014798474,
+          "NAND": 22.32219380541845
+        }
+      },
+      "nanocron": {
+        "profit": 1719.9638320525696,
+        "cash": 3008.2694562489974,
+        "debt": 0,
+        "active": true,
+        "revenue": 24081.253870732005,
+        "opCash": 3226.369456248999,
+        "capex": 3360,
+        "research": 1878.3722549872368,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 33.845450362518946,
+          "NAND": 14.5344317065938
+        }
+      },
+      "hioxia": {
+        "profit": -1562.6192464290318,
+        "cash": 811.2479543755753,
+        "debt": 0,
+        "active": true,
+        "revenue": 10817.716816239541,
+        "opCash": 1475.9279543755752,
+        "capex": 3200,
+        "research": 690.0000000000002,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 6.132134458927837
+        }
+      },
+      "hmtc": {
+        "profit": -2978.5332248465684,
+        "cash": 1776.7856223701708,
+        "debt": 0,
+        "active": true,
+        "revenue": 2774.53262807698,
+        "opCash": -1523.2143776298294,
+        "capex": 3200,
+        "research": 1149.9999999999998,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 0
+        }
+      },
+      "gxmt": {
+        "profit": -2063.3833481513057,
+        "cash": 1403.837080729277,
+        "debt": 0,
+        "active": true,
+        "revenue": 539.51986124228,
+        "opCash": -1896.162919270723,
+        "capex": 3200,
+        "research": 1003.0622562003902,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 0
+        }
+      }
+    }
+  },
+  {
+    "seed": 77,
+    "variant": "hbm_always_plus50",
+    "status": "insolvent",
+    "reason": "이자 차감 후 영업현금 적자와 기말 현금 소진이 4분기 지속되어 추가 차입 중단 · 필수 지출 부족액 21억 원",
+    "quarters": 28,
+    "dropped": [
+      {
+        "q": 13,
+        "id": "sasung-12-researchFocus"
+      },
+      {
+        "q": 19,
+        "id": "sasung-16-research"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-researchFocus"
+      }
+    ],
+    "unanswered": [
+      {
+        "q": 0,
+        "id": "sasung-0-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 0,
+        "id": "sasung-0-package",
+        "kind": "package"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 7,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 7,
+        "id": "sasung-7-bonusCap",
+        "kind": "bonusCap"
+      },
+      {
+        "q": 8,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 9,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 10,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 10,
+        "id": "sasung-10-support",
+        "kind": "support"
+      },
+      {
+        "q": 11,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 11,
+        "id": "sasung-10-support",
+        "kind": "support"
+      },
+      {
+        "q": 12,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 13,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 13,
+        "id": "sasung-13-support",
+        "kind": "support"
+      },
+      {
+        "q": 14,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 14,
+        "id": "sasung-13-support",
+        "kind": "support"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-support",
+        "kind": "support"
+      },
+      {
+        "q": 17,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 17,
+        "id": "sasung-16-support",
+        "kind": "support"
+      },
+      {
+        "q": 18,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 19,
+        "id": "sasung-19-support",
+        "kind": "support"
+      },
+      {
+        "q": 20,
+        "id": "sasung-19-support",
+        "kind": "support"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 21,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 22,
+        "id": "sasung-22-support",
+        "kind": "support"
+      },
+      {
+        "q": 23,
+        "id": "sasung-22-support",
+        "kind": "support"
+      },
+      {
+        "q": 24,
+        "id": "sasung-24-budget",
+        "kind": "budget"
+      }
+    ],
+    "numericDiffs": 0,
+    "minCash": -20.6535350873686,
+    "maxCashDrawdown": 5420.653535087368,
+    "profitGapToBestRival": -19962.649508954353,
+    "companies": {
+      "sasung": {
+        "profit": 1102.2209636123785,
+        "cash": -20.6535350873686,
+        "debt": 1147.4186159649191,
+        "active": true,
+        "revenue": 33847.09689450691,
+        "opCash": -1075.226684968802,
+        "capex": 4640,
+        "research": 978.3042975095245,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 393.23046636706556,
+          "NAND": 0
+        }
+      },
+      "kynix": {
+        "profit": 21064.87047256673,
+        "cash": 20372.39891079138,
+        "debt": 0,
+        "active": true,
+        "revenue": 51837.17788935859,
+        "opCash": 23408.098910791374,
+        "capex": 4640,
+        "research": 1663.0082734879652,
+        "inventory": {
+          "DRAM": 70.3394836471841,
+          "HBM": 0,
+          "NAND": 38.084876113491724
+        }
+      },
+      "nanocron": {
+        "profit": 10643.71684134957,
+        "cash": 10600.659837721334,
+        "debt": 0,
+        "active": true,
+        "revenue": 34566.49332883007,
+        "opCash": 13058.759837721333,
+        "capex": 5600,
+        "research": 1654.1251106018888,
+        "inventory": {
+          "DRAM": 71.10226032351494,
+          "HBM": 0,
+          "NAND": 35.36439229498997
+        }
+      },
+      "hioxia": {
+        "profit": 337.8303325520118,
+        "cash": 1771.6838199097242,
+        "debt": 0,
+        "active": true,
+        "revenue": 11758.281515746734,
+        "opCash": 2436.3638199097236,
+        "capex": 3200,
+        "research": 965.1970924446758,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 15.751984015851434
+        }
+      },
+      "hmtc": {
+        "profit": -2269.8246590591493,
+        "cash": 1330.039733991659,
+        "debt": 0,
+        "active": true,
+        "revenue": 1882.2586805107321,
+        "opCash": -1649.96026600834,
+        "capex": 3520,
+        "research": 1149.9999999999995,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 21.22376266715473
+        }
+      },
+      "gxmt": {
+        "profit": -862.0070169631049,
+        "cash": 1643.0789537768292,
+        "debt": 0,
+        "active": true,
+        "revenue": 915.1309189081651,
+        "opCash": -976.9210462231707,
+        "capex": 2880,
+        "research": 781.0489249861622,
+        "inventory": {
+          "DRAM": 2.901801175210786,
+          "HBM": 0,
+          "NAND": 0
+        }
+      }
+    }
+  },
+  {
+    "seed": 2025,
+    "variant": "original",
+    "status": "complete",
+    "reason": "8년, 32분기의 경영을 마쳤습니다.",
+    "quarters": 32,
+    "dropped": [
+      {
+        "q": 13,
+        "id": "sasung-12-researchFocus"
+      },
+      {
+        "q": 19,
+        "id": "sasung-16-research"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-researchFocus"
+      },
+      {
+        "q": 30,
+        "id": "sasung-30-package"
+      }
+    ],
+    "unanswered": [
+      {
+        "q": 0,
+        "id": "sasung-0-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 0,
+        "id": "sasung-0-package",
+        "kind": "package"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-package",
+        "kind": "package"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-package",
+        "kind": "package"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-package",
+        "kind": "package"
+      },
+      {
+        "q": 7,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 7,
+        "id": "sasung-4-package",
+        "kind": "package"
+      },
+      {
+        "q": 8,
+        "id": "sasung-4-package",
+        "kind": "package"
+      },
+      {
+        "q": 8,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 9,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 10,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 11,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 11,
+        "id": "sasung-11-bonusCap",
+        "kind": "bonusCap"
+      },
+      {
+        "q": 12,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 13,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 14,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 17,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 17,
+        "id": "sasung-16-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 18,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 18,
+        "id": "sasung-16-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-research",
+        "kind": "research"
+      },
+      {
+        "q": 21,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 21,
+        "id": "sasung-20-research",
+        "kind": "research"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-research",
+        "kind": "research"
+      },
+      {
+        "q": 23,
+        "id": "sasung-20-research",
+        "kind": "research"
+      },
+      {
+        "q": 24,
+        "id": "sasung-24-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 24,
+        "id": "sasung-24-support",
+        "kind": "support"
+      },
+      {
+        "q": 25,
+        "id": "sasung-24-support",
+        "kind": "support"
+      },
+      {
+        "q": 27,
+        "id": "sasung-27-support",
+        "kind": "support"
+      },
+      {
+        "q": 28,
+        "id": "sasung-27-support",
+        "kind": "support"
+      },
+      {
+        "q": 28,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 29,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 30,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 31,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      }
+    ],
+    "numericDiffs": 0,
+    "minCash": 0,
+    "maxCashDrawdown": 5400,
+    "profitGapToBestRival": -1335.5322980152457,
+    "companies": {
+      "sasung": {
+        "profit": 1728.9635766259069,
+        "cash": 2466.898300576008,
+        "debt": 0,
+        "active": true,
+        "revenue": 60288.593634998535,
+        "opCash": 6361.298300576005,
+        "capex": 8480,
+        "research": 1510,
+        "inventory": {
+          "DRAM": 229.14839352485077,
+          "HBM": 184.44577579393155,
+          "NAND": 11.870349365235853
+        }
+      },
+      "kynix": {
+        "profit": 3064.4958746411526,
+        "cash": 3589.4184189881016,
+        "debt": 0,
+        "active": true,
+        "revenue": 33251.06555420775,
+        "opCash": 4850.118418988101,
+        "capex": 3360,
+        "research": 1881.7616642217722,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 46.459757970632936,
+          "NAND": 52.053062297662684
+        }
+      },
+      "nanocron": {
+        "profit": -184.36435360142664,
+        "cash": 1139.4844295808018,
+        "debt": 0,
+        "active": true,
+        "revenue": 22238.037602978897,
+        "opCash": 1357.5844295808,
+        "capex": 3360,
+        "research": 1876.9472915654433,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 25.048775690178125,
+          "NAND": 44.16681599132844
+        }
+      },
+      "hioxia": {
+        "profit": -234.31670839282322,
+        "cash": 184.7761548135855,
+        "debt": 0,
+        "active": true,
+        "revenue": 11503.830568401301,
+        "opCash": 849.4561548135844,
+        "capex": 3200,
+        "research": 1150,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 45.22517230235909
+        }
+      },
+      "hmtc": {
+        "profit": -3573.2618745729606,
+        "cash": 1203.8397017429254,
+        "debt": 0,
+        "active": true,
+        "revenue": 2093.5015678505843,
+        "opCash": -2096.1602982570744,
+        "capex": 3200,
+        "research": 1150,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 7.061200438462251
+        }
+      },
+      "gxmt": {
+        "profit": -2037.6308155432134,
+        "cash": 1348.6232830346798,
+        "debt": 0,
+        "active": true,
+        "revenue": 593.5736239186964,
+        "opCash": -1951.3767169653206,
+        "capex": 3200,
+        "research": 996.8660974593414,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 0
+        }
+      }
+    }
+  },
+  {
+    "seed": 2025,
+    "variant": "dram_cap_minus10",
+    "status": "complete",
+    "reason": "8년, 32분기의 경영을 마쳤습니다.",
+    "quarters": 32,
+    "dropped": [
+      {
+        "q": 13,
+        "id": "sasung-12-researchFocus"
+      },
+      {
+        "q": 19,
+        "id": "sasung-16-research"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-researchFocus"
+      },
+      {
+        "q": 30,
+        "id": "sasung-30-package"
+      }
+    ],
+    "unanswered": [
+      {
+        "q": 0,
+        "id": "sasung-0-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 0,
+        "id": "sasung-0-package",
+        "kind": "package"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-package",
+        "kind": "package"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-package",
+        "kind": "package"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-package",
+        "kind": "package"
+      },
+      {
+        "q": 7,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 7,
+        "id": "sasung-4-package",
+        "kind": "package"
+      },
+      {
+        "q": 8,
+        "id": "sasung-4-package",
+        "kind": "package"
+      },
+      {
+        "q": 8,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 9,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 10,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 11,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 11,
+        "id": "sasung-11-bonusCap",
+        "kind": "bonusCap"
+      },
+      {
+        "q": 12,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 13,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 14,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 17,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 17,
+        "id": "sasung-16-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 18,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 18,
+        "id": "sasung-16-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-stockSale",
+        "kind": "stockSale"
+      },
+      {
+        "q": 21,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 23,
+        "id": "sasung-23-waferCut",
+        "kind": "waferCut"
+      },
+      {
+        "q": 24,
+        "id": "sasung-24-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 26,
+        "id": "sasung-26-support",
+        "kind": "support"
+      },
+      {
+        "q": 27,
+        "id": "sasung-26-support",
+        "kind": "support"
+      },
+      {
+        "q": 28,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 29,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 29,
+        "id": "sasung-29-stockSale",
+        "kind": "stockSale"
+      },
+      {
+        "q": 30,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 31,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      }
+    ],
+    "numericDiffs": 0,
+    "minCash": 0,
+    "maxCashDrawdown": 5400,
+    "profitGapToBestRival": 261.47371600292036,
+    "companies": {
+      "sasung": {
+        "profit": 3341.8085514222844,
+        "cash": 2201.7247117825427,
+        "debt": 0,
+        "active": true,
+        "revenue": 60736.83524719269,
+        "opCash": 6096.12471178254,
+        "capex": 8480,
+        "research": 1510,
+        "inventory": {
+          "DRAM": 394.7579956264009,
+          "HBM": 215.8871363604659,
+          "NAND": 8.71450527489744
+        }
+      },
+      "kynix": {
+        "profit": 3080.334835419364,
+        "cash": 3551.8187585666155,
+        "debt": 0,
+        "active": true,
+        "revenue": 33446.66345449841,
+        "opCash": 4856.518758566616,
+        "capex": 3360,
+        "research": 1882.0160958543163,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 46.016192118772224,
+          "NAND": 49.869123835350734
+        }
+      },
+      "nanocron": {
+        "profit": -2188.3397128228376,
+        "cash": 5.404388048191322e-14,
+        "debt": 5.684341886080802e-14,
+        "active": true,
+        "revenue": 22615.85321489873,
+        "opCash": 1338.1000000000017,
+        "capex": 4480,
+        "research": 1687.0846679179194,
+        "inventory": {
+          "DRAM": 1.6550088301351913,
+          "HBM": 29.898608523848914,
+          "NAND": 6.706478965335107
+        }
+      },
+      "hioxia": {
+        "profit": -234.15190019048848,
+        "cash": 143.26604589349168,
+        "debt": 0,
+        "active": true,
+        "revenue": 11510.010735661579,
+        "opCash": 807.9460458934927,
+        "capex": 3200,
+        "research": 1150,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 37.78917693525256
+        }
+      },
+      "hmtc": {
+        "profit": -3636.7459542130046,
+        "cash": 1102.0964561375288,
+        "debt": 0,
+        "active": true,
+        "revenue": 1982.343679183023,
+        "opCash": -2197.903543862472,
+        "capex": 3200,
+        "research": 1150.0000000000002,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 9.09208700267368
+        }
+      },
+      "gxmt": {
+        "profit": -2085.6133969806415,
+        "cash": 1352.0837312619597,
+        "debt": 0,
+        "active": true,
+        "revenue": 548.7172462633431,
+        "opCash": -1947.9162687380403,
+        "capex": 3200,
+        "research": 996.8047126913409,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 0
+        }
+      }
+    }
+  },
+  {
+    "seed": 2025,
+    "variant": "dram_zero",
+    "status": "complete",
+    "reason": "8년, 32분기의 경영을 마쳤습니다.",
+    "quarters": 32,
+    "dropped": [
+      {
+        "q": 13,
+        "id": "sasung-12-researchFocus"
+      },
+      {
+        "q": 19,
+        "id": "sasung-16-research"
+      },
+      {
+        "q": 30,
+        "id": "sasung-30-package"
+      }
+    ],
+    "unanswered": [
+      {
+        "q": 0,
+        "id": "sasung-0-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 0,
+        "id": "sasung-0-package",
+        "kind": "package"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-package",
+        "kind": "package"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-package",
+        "kind": "package"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-package",
+        "kind": "package"
+      },
+      {
+        "q": 7,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 7,
+        "id": "sasung-4-package",
+        "kind": "package"
+      },
+      {
+        "q": 8,
+        "id": "sasung-4-package",
+        "kind": "package"
+      },
+      {
+        "q": 8,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 9,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 10,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 11,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 11,
+        "id": "sasung-11-bonusCap",
+        "kind": "bonusCap"
+      },
+      {
+        "q": 12,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 13,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 14,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-stockSale",
+        "kind": "stockSale"
+      },
+      {
+        "q": 17,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 18,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 21,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 21,
+        "id": "sasung-20-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 23,
+        "id": "sasung-23-support",
+        "kind": "support"
+      },
+      {
+        "q": 24,
+        "id": "sasung-23-support",
+        "kind": "support"
+      },
+      {
+        "q": 24,
+        "id": "sasung-24-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 26,
+        "id": "sasung-26-support",
+        "kind": "support"
+      },
+      {
+        "q": 27,
+        "id": "sasung-26-support",
+        "kind": "support"
+      },
+      {
+        "q": 28,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 29,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 29,
+        "id": "sasung-29-support",
+        "kind": "support"
+      },
+      {
+        "q": 30,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 30,
+        "id": "sasung-29-support",
+        "kind": "support"
+      },
+      {
+        "q": 31,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      }
+    ],
+    "numericDiffs": 0,
+    "minCash": 0,
+    "maxCashDrawdown": 5400,
+    "profitGapToBestRival": 1360.122603590976,
+    "companies": {
+      "sasung": {
+        "profit": 3132.573222548926,
+        "cash": 489.5638058528957,
+        "debt": 1.1471001926111056e-13,
+        "active": true,
+        "revenue": 58033.48056407426,
+        "opCash": 4383.963805852895,
+        "capex": 8480,
+        "research": 1229.9999999999998,
+        "inventory": {
+          "DRAM": 636.2038847757325,
+          "HBM": 202.81515919051057,
+          "NAND": 14.605719950296447
+        }
+      },
+      "kynix": {
+        "profit": 1772.45061895795,
+        "cash": 3160.9191650821604,
+        "debt": 0,
+        "active": true,
+        "revenue": 34805.832241303004,
+        "opCash": 4742.619165082159,
+        "capex": 5120,
+        "research": 1878.3937940763706,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 42.484074823835265,
+          "NAND": 47.776483977383414
+        }
+      },
+      "nanocron": {
+        "profit": -969.4966749271329,
+        "cash": 506.8586541336598,
+        "debt": 0,
+        "active": true,
+        "revenue": 23659.623571238077,
+        "opCash": 1844.958654133659,
+        "capex": 4480,
+        "research": 1740.0000000000002,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 19.62993669073228,
+          "NAND": 37.88438479369715
+        }
+      },
+      "hioxia": {
+        "profit": -235.90458157418556,
+        "cash": 229.32667356433632,
+        "debt": 0,
+        "active": true,
+        "revenue": 11638.455321025423,
+        "opCash": 894.0066735643363,
+        "capex": 3200,
+        "research": 1150,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 41.52912146191278
+        }
+      },
+      "hmtc": {
+        "profit": -3558.983866490175,
+        "cash": 1186.9150533135776,
+        "debt": 0,
+        "active": true,
+        "revenue": 2081.4716032089677,
+        "opCash": -2113.084946686423,
+        "capex": 3200,
+        "research": 1149.9999999999998,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 18.00860100519629
+        }
+      },
+      "gxmt": {
+        "profit": -2141.519971997684,
+        "cash": 1374.7879429990826,
+        "debt": 0,
+        "active": true,
+        "revenue": 535.0891880269504,
+        "opCash": -1925.2120570009165,
+        "capex": 3200,
+        "research": 995.0600238742454,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 0
+        }
+      }
+    }
+  },
+  {
+    "seed": 2025,
+    "variant": "hbm_always_plus50",
+    "status": "insolvent",
+    "reason": "이자 차감 후 영업현금 적자와 기말 현금 소진이 4분기 지속되어 추가 차입 중단 · 필수 지출 부족액 180억 원",
+    "quarters": 27,
+    "dropped": [
+      {
+        "q": 13,
+        "id": "sasung-12-researchFocus"
+      },
+      {
+        "q": 19,
+        "id": "sasung-16-research"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-researchFocus"
+      }
+    ],
+    "unanswered": [
+      {
+        "q": 0,
+        "id": "sasung-0-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 0,
+        "id": "sasung-0-package",
+        "kind": "package"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-package",
+        "kind": "package"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-package",
+        "kind": "package"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-package",
+        "kind": "package"
+      },
+      {
+        "q": 7,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 7,
+        "id": "sasung-4-package",
+        "kind": "package"
+      },
+      {
+        "q": 8,
+        "id": "sasung-4-package",
+        "kind": "package"
+      },
+      {
+        "q": 8,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 9,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 9,
+        "id": "sasung-9-support",
+        "kind": "support"
+      },
+      {
+        "q": 10,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 10,
+        "id": "sasung-9-support",
+        "kind": "support"
+      },
+      {
+        "q": 11,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 12,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 12,
+        "id": "sasung-12-support",
+        "kind": "support"
+      },
+      {
+        "q": 13,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 13,
+        "id": "sasung-12-support",
+        "kind": "support"
+      },
+      {
+        "q": 14,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 15,
+        "id": "sasung-15-support",
+        "kind": "support"
+      },
+      {
+        "q": 16,
+        "id": "sasung-15-support",
+        "kind": "support"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 17,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 18,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 18,
+        "id": "sasung-18-support",
+        "kind": "support"
+      },
+      {
+        "q": 19,
+        "id": "sasung-18-support",
+        "kind": "support"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 21,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 21,
+        "id": "sasung-21-support",
+        "kind": "support"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 22,
+        "id": "sasung-21-support",
+        "kind": "support"
+      },
+      {
+        "q": 24,
+        "id": "sasung-24-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 24,
+        "id": "sasung-24-support",
+        "kind": "support"
+      },
+      {
+        "q": 25,
+        "id": "sasung-24-support",
+        "kind": "support"
+      }
+    ],
+    "numericDiffs": 0,
+    "minCash": -179.2979889862823,
+    "maxCashDrawdown": 5579.297988986283,
+    "profitGapToBestRival": -17283.72803257916,
+    "companies": {
+      "sasung": {
+        "profit": 263.73150594306884,
+        "cash": -179.2979889862823,
+        "debt": 540.5924976023362,
+        "active": true,
+        "revenue": 31618.75401470032,
+        "opCash": -1442.369496091571,
+        "capex": 3840,
+        "research": 640,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 382.83591004019195,
+          "NAND": 0
+        }
+      },
+      "kynix": {
+        "profit": 17547.45953852223,
+        "cash": 17226.857947000073,
+        "debt": 0,
+        "active": true,
+        "revenue": 46542.835205719864,
+        "opCash": 19668.557947000074,
+        "capex": 4480,
+        "research": 1661.5933825102745,
+        "inventory": {
+          "DRAM": 15.310307200453778,
+          "HBM": 1.7763568394002505e-15,
+          "NAND": 25.113658753086362
+        }
+      },
+      "nanocron": {
+        "profit": 8426.660954815807,
+        "cash": 8813.762199390483,
+        "debt": 0,
+        "active": true,
+        "revenue": 29907.955930699354,
+        "opCash": 10151.862199390484,
+        "capex": 4480,
+        "research": 1590.3136276124633,
+        "inventory": {
+          "DRAM": 21.40660359634839,
+          "HBM": 8.881784197001252e-16,
+          "NAND": 22.94513889977437
+        }
+      },
+      "hioxia": {
+        "profit": 550.4529625154748,
+        "cash": 579.9871116635596,
+        "debt": 0,
+        "active": true,
+        "revenue": 10701.448620402216,
+        "opCash": 1244.6671116635594,
+        "capex": 3200,
+        "research": 1150.0000000000002,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 40.31089889179306
+        }
+      },
+      "hmtc": {
+        "profit": -2435.0209464848213,
+        "cash": 1560.1829382368533,
+        "debt": 0,
+        "active": true,
+        "revenue": 1565.2600813300032,
+        "opCash": -1739.8170617631474,
+        "capex": 3200,
+        "research": 1139.9732905416586,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 0
+        }
+      },
+      "gxmt": {
+        "profit": -911.4338557488813,
+        "cash": 1914.1616854006309,
+        "debt": 0,
+        "active": true,
+        "revenue": 752.8620676266187,
+        "opCash": -1025.838314599369,
+        "capex": 2560,
+        "research": 729.92342573021,
+        "inventory": {
+          "DRAM": 2.7744532133603306,
+          "HBM": 0,
+          "NAND": 0
+        }
+      }
+    }
+  },
+  {
+    "seed": 1106908856,
+    "variant": "original",
+    "status": "complete",
+    "reason": "8년, 32분기의 경영을 마쳤습니다.",
+    "quarters": 32,
+    "dropped": [],
+    "unanswered": [
+      {
+        "q": 0,
+        "id": "sasung-0-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 0,
+        "id": "sasung-0-package",
+        "kind": "package"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-package",
+        "kind": "package"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-package",
+        "kind": "package"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-package",
+        "kind": "package"
+      },
+      {
+        "q": 7,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 7,
+        "id": "sasung-4-package",
+        "kind": "package"
+      },
+      {
+        "q": 8,
+        "id": "sasung-4-package",
+        "kind": "package"
+      },
+      {
+        "q": 8,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 9,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 10,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 11,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 12,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 12,
+        "id": "sasung-12-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 13,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 14,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-research",
+        "kind": "research"
+      },
+      {
+        "q": 17,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 17,
+        "id": "sasung-16-research",
+        "kind": "research"
+      },
+      {
+        "q": 18,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 18,
+        "id": "sasung-16-research",
+        "kind": "research"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 21,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 21,
+        "id": "sasung-20-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 24,
+        "id": "sasung-24-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 24,
+        "id": "sasung-24-stockSale",
+        "kind": "stockSale"
+      },
+      {
+        "q": 27,
+        "id": "sasung-27-wageCap",
+        "kind": "wageCap"
+      },
+      {
+        "q": 28,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 29,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 30,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 31,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      }
+    ],
+    "numericDiffs": 0,
+    "minCash": 3361.051006387102,
+    "maxCashDrawdown": 4649.529649451499,
+    "profitGapToBestRival": 2530.2600209656684,
+    "companies": {
+      "sasung": {
+        "profit": 7053.058999450121,
+        "cash": 3503.1344626423625,
+        "debt": 0,
+        "active": true,
+        "revenue": 68908.81749629724,
+        "opCash": 11237.534462642361,
+        "capex": 12320,
+        "research": 1870.0000000000005,
+        "inventory": {
+          "DRAM": 317.13779066717336,
+          "HBM": 193.3123060997453,
+          "NAND": 0
+        }
+      },
+      "kynix": {
+        "profit": 4522.798978484452,
+        "cash": 7859.240185978132,
+        "debt": 0,
+        "active": true,
+        "revenue": 33391.86140067881,
+        "opCash": 6240.940185978132,
+        "capex": 1920,
+        "research": 1876.7069461662802,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 48.85141631622974,
+          "NAND": 21.4134026761933
+        }
+      },
+      "nanocron": {
+        "profit": 1391.8797523853698,
+        "cash": 4032.426830852297,
+        "debt": 0,
+        "active": true,
+        "revenue": 23575.643131904268,
+        "opCash": 2810.5268308522973,
+        "capex": 1920,
+        "research": 1873.0031646863486,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 34.33961176468247,
+          "NAND": 24.964057627336246
+        }
+      },
+      "hioxia": {
+        "profit": -1791.2586400014404,
+        "cash": 687.032531809012,
+        "debt": 0,
+        "active": true,
+        "revenue": 11373.648097588453,
+        "opCash": 1351.7125318090114,
+        "capex": 3200,
+        "research": 690.0000000000001,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 27.322020395030144
+        }
+      },
+      "hmtc": {
+        "profit": -3279.086586492969,
+        "cash": 1478.867047766705,
+        "debt": 0,
+        "active": true,
+        "revenue": 2401.0813936863906,
+        "opCash": -1821.1329522332946,
+        "capex": 3200,
+        "research": 1150.0000000000002,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 4.457056614300747
+        }
+      },
+      "gxmt": {
+        "profit": -2054.370446266486,
+        "cash": 391.9471892974385,
+        "debt": 0,
+        "active": true,
+        "revenue": 481.1746837182734,
+        "opCash": -1908.0528107025616,
+        "capex": 3200,
+        "research": 986.5470295771639,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 0
+        }
+      }
+    }
+  },
+  {
+    "seed": 1106908856,
+    "variant": "dram_cap_minus10",
+    "status": "complete",
+    "reason": "8년, 32분기의 경영을 마쳤습니다.",
+    "quarters": 32,
+    "dropped": [
+      {
+        "q": 13,
+        "id": "sasung-12-researchFocus"
+      },
+      {
+        "q": 19,
+        "id": "sasung-16-research"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-researchFocus"
+      }
+    ],
+    "unanswered": [
+      {
+        "q": 0,
+        "id": "sasung-0-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 0,
+        "id": "sasung-0-package",
+        "kind": "package"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-package",
+        "kind": "package"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-package",
+        "kind": "package"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-package",
+        "kind": "package"
+      },
+      {
+        "q": 7,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 7,
+        "id": "sasung-4-package",
+        "kind": "package"
+      },
+      {
+        "q": 8,
+        "id": "sasung-4-package",
+        "kind": "package"
+      },
+      {
+        "q": 8,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 9,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 10,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 11,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 12,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 12,
+        "id": "sasung-12-stockSale",
+        "kind": "stockSale"
+      },
+      {
+        "q": 13,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 14,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 17,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 17,
+        "id": "sasung-16-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 18,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 18,
+        "id": "sasung-16-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-stockSale",
+        "kind": "stockSale"
+      },
+      {
+        "q": 21,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 24,
+        "id": "sasung-24-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 24,
+        "id": "sasung-24-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 25,
+        "id": "sasung-24-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 26,
+        "id": "sasung-24-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 27,
+        "id": "sasung-27-wageCap",
+        "kind": "wageCap"
+      },
+      {
+        "q": 28,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 29,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 30,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 31,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      }
+    ],
+    "numericDiffs": 0,
+    "minCash": 3745.2366429604763,
+    "maxCashDrawdown": 3196.2846837742554,
+    "profitGapToBestRival": 3972.426245195117,
+    "companies": {
+      "sasung": {
+        "profit": 8809.328681719979,
+        "cash": 4929.313837715921,
+        "debt": 0,
+        "active": true,
+        "revenue": 70078.78211014759,
+        "opCash": 12343.713837715923,
+        "capex": 12000,
+        "research": 1870.0000000000002,
+        "inventory": {
+          "DRAM": 433.96255968122455,
+          "HBM": 187.08211335101797,
+          "NAND": 0.7166826004076654
+        }
+      },
+      "kynix": {
+        "profit": 4836.9024365248615,
+        "cash": 6717.812841320316,
+        "debt": 0,
+        "active": true,
+        "revenue": 33983.55765966606,
+        "opCash": 6539.5128413203165,
+        "capex": 3360,
+        "research": 1876.5801591407328,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 48.99971718972961,
+          "NAND": 23.79892910051253
+        }
+      },
+      "nanocron": {
+        "profit": 1611.551415743876,
+        "cash": 2777.5411385363786,
+        "debt": 0,
+        "active": true,
+        "revenue": 23995.189636973995,
+        "opCash": 2995.641138536379,
+        "capex": 3360,
+        "research": 1872.8565435284222,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 35.899959073284585,
+          "NAND": 24.9108207728927
+        }
+      },
+      "hioxia": {
+        "profit": -1951.1786758194844,
+        "cash": 536.0724387001711,
+        "debt": 0,
+        "active": true,
+        "revenue": 11511.414107220484,
+        "opCash": 1200.7524387001713,
+        "capex": 3200,
+        "research": 920.0000000000001,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 27.193461773852327
+        }
+      },
+      "hmtc": {
+        "profit": -3302.8994813239633,
+        "cash": 1439.1851306009833,
+        "debt": 0,
+        "active": true,
+        "revenue": 2359.6397210016416,
+        "opCash": -1860.814869399017,
+        "capex": 3200,
+        "research": 1150,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 6.67904008941813
+        }
+      },
+      "gxmt": {
+        "profit": -2093.5188504307052,
+        "cash": 422.89530951420824,
+        "debt": 0,
+        "active": true,
+        "revenue": 493.1511057347041,
+        "opCash": -1877.1046904857906,
+        "capex": 3200,
+        "research": 987.4558483890502,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 0
+        }
+      }
+    }
+  },
+  {
+    "seed": 1106908856,
+    "variant": "dram_zero",
+    "status": "complete",
+    "reason": "8년, 32분기의 경영을 마쳤습니다.",
+    "quarters": 32,
+    "dropped": [
+      {
+        "q": 13,
+        "id": "sasung-12-researchFocus"
+      },
+      {
+        "q": 19,
+        "id": "sasung-16-research"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-researchFocus"
+      }
+    ],
+    "unanswered": [
+      {
+        "q": 0,
+        "id": "sasung-0-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 0,
+        "id": "sasung-0-package",
+        "kind": "package"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-package",
+        "kind": "package"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-package",
+        "kind": "package"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-package",
+        "kind": "package"
+      },
+      {
+        "q": 7,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 7,
+        "id": "sasung-4-package",
+        "kind": "package"
+      },
+      {
+        "q": 8,
+        "id": "sasung-4-package",
+        "kind": "package"
+      },
+      {
+        "q": 8,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 9,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 10,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 11,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 12,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 12,
+        "id": "sasung-12-stockSale",
+        "kind": "stockSale"
+      },
+      {
+        "q": 13,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 14,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 17,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 17,
+        "id": "sasung-16-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 18,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 18,
+        "id": "sasung-16-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-stockSale",
+        "kind": "stockSale"
+      },
+      {
+        "q": 21,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 24,
+        "id": "sasung-24-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 24,
+        "id": "sasung-24-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 25,
+        "id": "sasung-24-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 26,
+        "id": "sasung-24-researchFocus",
+        "kind": "researchFocus"
+      },
+      {
+        "q": 27,
+        "id": "sasung-27-wageCap",
+        "kind": "wageCap"
+      },
+      {
+        "q": 28,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 29,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 30,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 31,
+        "id": "sasung-28-budget",
+        "kind": "budget"
+      }
+    ],
+    "numericDiffs": 0,
+    "minCash": 3018.0346560559815,
+    "maxCashDrawdown": 3216.6164391436137,
+    "profitGapToBestRival": 4203.1397423759445,
+    "companies": {
+      "sasung": {
+        "profit": 8772.280549175552,
+        "cash": 3869.433286037395,
+        "debt": 0,
+        "active": true,
+        "revenue": 68992.20163567843,
+        "opCash": 11283.833286037394,
+        "capex": 12000,
+        "research": 1870.0000000000002,
+        "inventory": {
+          "DRAM": 579.872280986178,
+          "HBM": 188.61892872916664,
+          "NAND": 0
+        }
+      },
+      "kynix": {
+        "profit": 4569.140806799607,
+        "cash": 6549.695029870754,
+        "debt": 0,
+        "active": true,
+        "revenue": 33677.55168941328,
+        "opCash": 6371.395029870755,
+        "capex": 3360,
+        "research": 1876.4260449166436,
+        "inventory": {
+          "DRAM": 0.4059321508957332,
+          "HBM": 43.99676749379983,
+          "NAND": 22.39417477219734
+        }
+      },
+      "nanocron": {
+        "profit": 1470.034133166337,
+        "cash": 2645.4938625606364,
+        "debt": 0,
+        "active": true,
+        "revenue": 23852.611438840042,
+        "opCash": 2863.5938625606364,
+        "capex": 3360,
+        "research": 1872.6107876535727,
+        "inventory": {
+          "DRAM": 6.701152350829178,
+          "HBM": 36.19176915857431,
+          "NAND": 24.626728224947925
+        }
+      },
+      "hioxia": {
+        "profit": -1797.0161208710526,
+        "cash": 683.6509091423743,
+        "debt": 0,
+        "active": true,
+        "revenue": 11393.846741821159,
+        "opCash": 1348.330909142374,
+        "capex": 3200,
+        "research": 690.0000000000001,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 27.991578769040203
+        }
+      },
+      "hmtc": {
+        "profit": -3281.4974993443407,
+        "cash": 1488.3010879294975,
+        "debt": 0,
+        "active": true,
+        "revenue": 2425.1730744464935,
+        "opCash": -1811.698912070502,
+        "capex": 3200,
+        "research": 1150,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 3.3913182187096105
+        }
+      },
+      "gxmt": {
+        "profit": -2094.235548336678,
+        "cash": 436.6073915469676,
+        "debt": 0,
+        "active": true,
+        "revenue": 492.58883994087876,
+        "opCash": -1863.3926084530322,
+        "capex": 3200,
+        "research": 988.7819870864728,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 0
+        }
+      }
+    }
+  },
+  {
+    "seed": 1106908856,
+    "variant": "hbm_always_plus50",
+    "status": "insolvent",
+    "reason": "이자 차감 후 영업현금 적자와 기말 현금 소진이 4분기 지속되어 추가 차입 중단 · 필수 지출 부족액 698억 원",
+    "quarters": 23,
+    "dropped": [
+      {
+        "q": 13,
+        "id": "sasung-12-researchFocus"
+      },
+      {
+        "q": 19,
+        "id": "sasung-16-research"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-researchFocus"
+      }
+    ],
+    "unanswered": [
+      {
+        "q": 0,
+        "id": "sasung-0-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 0,
+        "id": "sasung-0-package",
+        "kind": "package"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 4,
+        "id": "sasung-4-package",
+        "kind": "package"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 5,
+        "id": "sasung-4-package",
+        "kind": "package"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 6,
+        "id": "sasung-4-package",
+        "kind": "package"
+      },
+      {
+        "q": 7,
+        "id": "sasung-4-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 7,
+        "id": "sasung-4-package",
+        "kind": "package"
+      },
+      {
+        "q": 8,
+        "id": "sasung-4-package",
+        "kind": "package"
+      },
+      {
+        "q": 8,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 9,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 10,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 11,
+        "id": "sasung-8-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 11,
+        "id": "sasung-11-support",
+        "kind": "support"
+      },
+      {
+        "q": 12,
+        "id": "sasung-11-support",
+        "kind": "support"
+      },
+      {
+        "q": 12,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 13,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 14,
+        "id": "sasung-12-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 14,
+        "id": "sasung-14-support",
+        "kind": "support"
+      },
+      {
+        "q": 15,
+        "id": "sasung-14-support",
+        "kind": "support"
+      },
+      {
+        "q": 16,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 17,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 17,
+        "id": "sasung-17-support",
+        "kind": "support"
+      },
+      {
+        "q": 18,
+        "id": "sasung-16-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 18,
+        "id": "sasung-17-support",
+        "kind": "support"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 20,
+        "id": "sasung-20-support",
+        "kind": "support"
+      },
+      {
+        "q": 21,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      },
+      {
+        "q": 21,
+        "id": "sasung-20-support",
+        "kind": "support"
+      },
+      {
+        "q": 22,
+        "id": "sasung-20-budget",
+        "kind": "budget"
+      }
+    ],
+    "numericDiffs": 0,
+    "minCash": -697.9710838915513,
+    "maxCashDrawdown": 6097.971083891552,
+    "profitGapToBestRival": -16811.013437495465,
+    "companies": {
+      "sasung": {
+        "profit": -566.051811250566,
+        "cash": -697.9710838915513,
+        "debt": 894.5549631855253,
+        "active": true,
+        "revenue": 30491.499356719603,
+        "opCash": -398.0342275622919,
+        "capex": 5760,
+        "research": 640,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 392.0222656159089,
+          "NAND": 0
+        }
+      },
+      "kynix": {
+        "profit": 16244.961626244898,
+        "cash": 16958.707510791806,
+        "debt": 0,
+        "active": true,
+        "revenue": 39649.82316433799,
+        "opCash": 17400.40751079181,
+        "capex": 4480,
+        "research": 1367.1703142691567,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 67.20262810271016,
+          "NAND": 19.270092755355446
+        }
+      },
+      "nanocron": {
+        "profit": 7686.332084832072,
+        "cash": 7712.943968289267,
+        "debt": 0,
+        "active": true,
+        "revenue": 25916.764049389418,
+        "opCash": 9051.043968289267,
+        "capex": 4480,
+        "research": 1366.8204418679802,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 28.349297319590704,
+          "NAND": 16.123311343479557
+        }
+      },
+      "hioxia": {
+        "profit": -49.05857102673798,
+        "cash": 1150.392212843672,
+        "debt": 0,
+        "active": true,
+        "revenue": 9141.97260374233,
+        "opCash": 1815.072212843672,
+        "capex": 3200,
+        "research": 690.0000000000001,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 3.5152211923578847
+        }
+      },
+      "hmtc": {
+        "profit": -1456.1770548897407,
+        "cash": 1688.2637674362848,
+        "debt": 0,
+        "active": true,
+        "revenue": 832.9446145696921,
+        "opCash": -1611.7362325637155,
+        "capex": 3200,
+        "research": 967.5051532816327,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 10.691875951782364
+        }
+      },
+      "gxmt": {
+        "profit": -791.043445744883,
+        "cash": 2022.4079828265455,
+        "debt": 0,
+        "active": true,
+        "revenue": 296.38290927501936,
+        "opCash": -887.5920171734543,
+        "capex": 640,
+        "research": 522.2278002576209,
+        "inventory": {
+          "DRAM": 0,
+          "HBM": 0,
+          "NAND": 0
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,80 @@
+#dialog:has(.directive-dialog) {
+  width:min(690px,calc(100vw - 28px));
+  max-height:88dvh;
+  overscroll-behavior:contain;
+}
+#dialog:has(.directive-dialog) .dialog-head {
+  position:sticky;top:0;z-index:3;background:#fff;
+}
+#dialog:has(.directive-dialog) .dialog-foot {
+  position:sticky;bottom:0;z-index:2;background:#fff;padding-top:14px;border-top:1px solid var(--line);flex-wrap:wrap;
+}
+.directive-dialog {display:grid;gap:20px;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.directive-dialog h3,.directive-dialog p,.directive-dialog ul {margin:0}
+.directive-nav {display:flex;flex-wrap:wrap;gap:7px}
+.directive-nav button {
+  display:inline-flex;align-items:center;gap:6px;
+  border:1px solid #d8e2ee;border-radius:7px;padding:8px 11px;
+  color:#4b5a70;background:#fff;font-size:.87rem;font-weight:600;
+}
+.directive-nav button[aria-pressed="true"] {color:#254795;background:#eaf1ff;border-color:#adbef0}
+.directive-nav small {font-weight:400;color:#566783}
+.directive-focus {border:1px solid var(--line);border-radius:9px;padding:16px;min-width:0}
+.directive-caption {display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#62728a;font-size:.8rem}
+.directive-caption span:first-child {font-weight:700;color:#365a9e}
+.directive-dialog .directive-title {font-size:1.23rem;display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:7px 0}
+.directive-title small {font-size:.78rem;color:#526783;background:#eaf0f7;border-radius:5px;padding:4px 7px}
+.directive-dialog .directive-brief {font-size:.95rem;line-height:1.55;color:#34455e}
+.directive-dialog .directive-official {margin-top:12px;border-left:3px solid #95a9c6;padding:3px 8px;background:#f5f7fa}
+.directive-official b {color:#34455c;margin-right:5px}
+.directive-choices {margin:16px 0 0;padding:0;border:0;min-width:0}
+.directive-choices legend,.directive-impact h3 {font-size:1rem;font-weight:700;color:var(--ink);padding:0}
+.directive-choices>div {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.directive-option {
+  display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;min-width:0;
+  padding:10px;border:1px solid #d0dce9;border-radius:7px;background:#fff;color:#394b65;
+  font-size:.86rem;line-height:1.4;
+}
+.directive-option:hover,.directive-nav button:hover {border-color:#849ece}
+.directive-option[aria-pressed="true"] {border-color:#5c83d1;background:#f0f5ff;box-shadow:inset 0 0 0 1px #6e8ed0}
+.directive-option-label {display:inline-flex;align-items:center;gap:6px;font-size:.97rem;font-weight:700;color:#1e304c}
+.directive-option-label i {width:17px;height:17px;border:1px solid #b4c1d1;border-radius:50%;display:grid;place-items:center}
+.directive-option[aria-pressed="true"] .directive-option-label i {color:white;background:var(--blue);border-color:var(--blue)}
+.directive-option small {font-variant-numeric:tabular-nums;font-size:.77rem;color:#556885}
+.directive-draft-note {display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:9px;font-size:.83rem;color:#526884}
+.directive-draft-note strong {color:#31559b}
+.directive-draft-note button {flex-shrink:0;color:#345f9f;text-decoration:underline;text-underline-offset:3px;min-height:32px;font-size:.85rem}
+.directive-impact {min-width:0}
+.directive-dialog .directive-impact>p {font-size:.85rem;line-height:1.55;margin:5px 0 10px}
+.directive-impact table {width:100%;border-collapse:collapse;font-size:.89rem;font-variant-numeric:tabular-nums}
+.directive-impact th,.directive-impact td {padding:7px 9px;text-align:right;border-bottom:1px solid #e8edf4}
+.directive-impact thead th {font-size:.81rem;font-weight:600;background:#f1f5fa;color:#526883}
+.directive-impact th:first-child {text-align:left}
+.directive-impact tbody th {font-weight:500}
+.directive-impact .directive-changed {color:#224fa7;font-weight:700}
+.directive-impact td small {white-space:nowrap;font-size:.78rem}
+.directive-investment,.directive-obligations li {display:flex;gap:12px;align-items:baseline;font-size:.86rem;line-height:1.55}
+.directive-investment {padding:10px 12px;border-radius:6px;background:#f3f6fb;margin-top:9px}
+.directive-investment>b,.directive-obligations b {font-weight:600;flex-shrink:0}
+.directive-obligations {padding:8px 0 0;list-style:none}
+.directive-obligations li {padding:4px 0}
+.directive-history {color:#4b5f7c;font-size:.85rem}
+.directive-history summary {cursor:pointer;padding:3px 0;font-weight:600}
+.directive-history ul {padding:6px 0 0;list-style:none}
+.directive-history button {width:100%;display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #e4eaf2;padding:9px 0;font-size:.86rem}
+@media (max-width:570px) {
+  #dialog:has(.directive-dialog) .dialog-body {padding:14px}
+  .directive-dialog {gap:16px}
+  .directive-focus {padding:12px}
+  .directive-choices>div {grid-template-columns:1fr;gap:6px}
+  .directive-option {display:grid;grid-template-columns:minmax(77px,auto) 1fr;align-items:center;column-gap:10px;row-gap:2px}
+  .directive-option-label {grid-row:span 2;font-size:.9rem}
+  .directive-option small {grid-column:2}
+  .directive-draft-note {align-items:flex-start}
+  .directive-impact th,.directive-impact td {padding:6px}
+  .directive-impact td small {display:block}
+  .directive-investment,.directive-obligations li {display:grid;gap:0}
+}
+
+.directive-dialog .directive-next {margin:12px 0 0;padding:9px 11px;background:#f1f5fe;border-radius:6px;color:#364e70;font-size:.87rem;line-height:1.55}
+.directive-next b {color:#284d93;margin-right:5px}

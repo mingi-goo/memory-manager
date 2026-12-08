@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Memory Manager" shape-rendering="crispEdges">
+  <path fill="#342f43" d="M5 0h22v3h3v3h2v20h-3v3h-3v3H5v-3H2v-3H0V6h2V3h3z"/>
+  <path fill="#c5b5da" d="M8 4h3v5H8zm7 0h3v5h-3zm7 0h3v5h-3zM8 23h3v5H8zm7 0h3v5h-3zm7 0h3v5h-3z"/>
+  <path fill="#72a99e" d="M4 8h24v16H4z"/>
+  <path fill="#c6ebcb" d="M4 8h24v3H7v10H4z"/>
+  <path fill="#303747" d="M9 13h3v6H9zm3 0h2v2h-2zm2 2h3v3h-3zm3-2h2v2h-2zm2 0h3v6h-3z"/>
+</svg>

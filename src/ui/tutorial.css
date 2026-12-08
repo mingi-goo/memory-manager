@@ -1,0 +1,128 @@
+#first-quarter-tour {
+  --tour-ink: #2e2a3f;
+  --tour-paper: #fffbee;
+  --tour-mint: #bce7c8;
+  --tour-dim: rgb(26 23 43 / 61%);
+  position: fixed;
+  z-index: 45;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--tour-ink);
+}
+#first-quarter-tour[hidden] { display: none; }
+.tour-focus {
+  position: absolute;
+  border: 3px solid #ffe18a;
+  border-radius: 6px;
+  box-shadow: 0 0 0 2px #4a3e4c, 0 0 0 200vmax var(--tour-dim);
+}
+.tour-card {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  max-height: min(calc(100% - 24px), max(48%, 246px));
+  width: min(410px, calc(100% - 24px));
+  border: 2px solid var(--tour-ink);
+  border-radius: 6px;
+  background: var(--tour-paper);
+  box-shadow: 4px 5px 0 #292639, 0 9px 25px #211c3433;
+  pointer-events: auto;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  overflow: hidden;
+}
+.tour-intro { background: var(--tour-dim); }
+.tour-intro .tour-focus, .tour-intro .tour-track { display: none; }
+.tour-intro .tour-card {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(438px, calc(100% - 32px));
+}
+.tour-intro .tour-card, .tour-beside .tour-card { max-height: calc(100% - 32px); }
+.tour-header {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 10px;
+  padding: 8px 14px;
+  background: #363047;
+  color: #fffbee;
+}
+.tour-header img { image-rendering: pixelated; border-radius: 2px; background: #d8e8d1; }
+.tour-header div { display: flex; gap: 8px; align-items: baseline; font-size: .86rem; }
+.tour-count { color: #c0ebcc; font-size: .8rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tour-header button {
+  min-height: 36px;
+  padding: 0 5px;
+  margin-left: auto;
+  color: #fffbee;
+  font-size: .81rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tour-track { height: 4px; flex: none; background: #dfd8cc; }
+.tour-track i { display: block; height: 100%; background: #499568; }
+.tour-copy { padding: 14px 18px 2px; overflow-y: auto; overscroll-behavior: contain; }
+.tour-copy button { padding: 0; font-size: .78rem; font-weight: 650; color: #42664e; }
+.tour-copy h2 { margin: 4px 0 8px; font-size: 1.17rem; line-height: 1.4; letter-spacing: -.035em; outline: none; }
+.tour-copy p { margin: 0; font-size: .91rem; line-height: 1.6; color: #443f50; }
+.tour-copy #tour-hint {
+  padding: 9px 11px;
+  margin-top: 10px;
+  color: #2b533d;
+  border-left: 3px solid #68987a;
+  background: #e8f1df;
+  font-size: .83rem;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+.tour-footer { display: flex; align-items: center; flex: none; gap: 8px; padding: 12px 18px 15px; }
+.tour-footer button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  gap: 5px;
+  padding: 6px 13px;
+  border: 1px solid #aca5ad;
+  border-radius: 3px;
+  background: #fffdf5;
+  font-size: .85rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.tour-footer .tour-primary {
+  background: var(--tour-mint);
+  border: 2px solid var(--tour-ink);
+  box-shadow: 2px 2px 0 #51495b;
+  margin-left: auto;
+  min-width: 94px;
+}
+.tour-footer .tour-primary:hover { background: #a4d9b6; }
+.tour-footer .tour-try { color: #4c4074; background: #efebf7; border-color: #c8bad9; }
+.tour-intro .tour-footer .tour-primary { width: 100%; }
+.tour-intro .tour-copy { padding-top: 18px; }
+.tour-intro .tour-copy h2 { font-size: 1.31rem; }
+.tour-card button:focus-visible { outline: 3px solid #6586d6; outline-offset: 2px; }
+@media (max-width: 520px), (max-height: 640px) {
+  .tour-header { gap: 7px; padding: 3px 11px; }
+  .tour-header div { gap: 6px; font-size: .81rem; }
+  .tour-header img { width: 30px; height: 30px; }
+  .tour-header button { font-size: .77rem; min-height: 38px; }
+  .tour-copy { padding: 9px 13px 1px; }
+  .tour-copy h2 { font-size: 1.04rem; margin: 2px 0 5px; }
+  .tour-copy p { font-size: .86rem; line-height: 1.5; }
+  .tour-copy #tour-hint { margin-top: 8px; padding: 6px 8px; font-size: .79rem; }
+  .tour-footer { gap: 6px; padding: 9px 13px 12px; }
+  .tour-footer button { min-height: 40px; padding: 6px 10px; font-size: .8rem; }
+  .tour-footer .tour-primary { min-width: 76px; }
+}
+@media (max-height: 500px) {
+  #first-quarter-tour:not(.tour-intro,.tour-beside) .tour-card { max-height: 55%; }
+  .tour-header img { width: 25px; height: 25px; }
+  .tour-header button { min-height: 30px; }
+  .tour-footer { padding: 6px 12px 8px; }
+  .tour-footer button { min-height: 32px; }
+}
