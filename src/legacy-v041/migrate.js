@@ -1,8 +1,8 @@
-import * as v040 from '../legacy-v040/index.js';
-import { migrateLegacy, replayLegacy } from '../legacy-v040/migrate.js';
-import { verifyReplay } from './replay.js';
-import { ENGINE_VERSION } from './scenario.js';
-import { initializeMandates } from './organization.js';
+import * as v040 from '../legacy-v040/index.js?v=0.6.1';
+import { migrateLegacy, replayLegacy } from '../legacy-v040/migrate.js?v=0.6.1';
+import { verifyReplay } from './replay.js?v=0.6.1';
+import { ENGINE_VERSION } from './scenario.js?v=0.6.1';
+import { initializeMandates } from './organization.js?v=0.6.1';
 function previousState(input, boundary) {
     const legacy = input.legacyQuarters;
     let previous = legacy === undefined ? v040.createGame(input.seed, input.campaignLength) : migrateLegacy(replayLegacy(input.seed, input.decisions.slice(0, Math.min(legacy, boundary))));

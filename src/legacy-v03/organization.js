@@ -1,6 +1,6 @@
-import { draw } from './types.js';
-import { MANDATE, PEOPLE, STAFF } from './org-config.js';
-import { FAB_COST, PACKAGE_COST } from './ops-config.js';
+import { draw } from './types.js?v=0.6.1';
+import { MANDATE, PEOPLE, STAFF } from './org-config.js?v=0.6.1';
+import { FAB_COST, PACKAGE_COST } from './ops-config.js?v=0.6.1';
 const clamp = (n, lo, hi)=>Math.min(hi, Math.max(lo, n));
 const active = (d)=>[
         'open',

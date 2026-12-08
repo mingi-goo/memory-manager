@@ -1,7 +1,7 @@
-import { quarterLabel } from '../engine/types.js';
-import { activeDirectives, closeOrg, isAnnualQuarter, officeTerms, payroll } from '../engine/organization.js';
-import { PEOPLE } from '../engine/org-config.js';
-import { icon } from './icons.js';
+import { quarterLabel } from '../engine/types.js?v=0.6.1';
+import { activeDirectives, closeOrg, isAnnualQuarter, officeTerms, payroll } from '../engine/organization.js?v=0.6.1';
+import { PEOPLE } from '../engine/org-config.js?v=0.6.1';
+import { icon } from './icons.js?v=0.6.1';
 const number = (n)=>n.toLocaleString('ko-KR', {
         maximumFractionDigits: 1
     });

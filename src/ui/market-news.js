@@ -1,5 +1,5 @@
-import { PRODUCTS, quarterLabel } from '../engine/types.js';
-import { icon } from './icons.js';
+import { PRODUCTS, quarterLabel } from '../engine/types.js?v=0.6.1';
+import { icon } from './icons.js?v=0.6.1';
 const cache = new WeakMap();
 const fmt = new Intl.NumberFormat('ko-KR', {
     maximumFractionDigits: 1

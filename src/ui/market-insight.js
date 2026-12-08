@@ -1,6 +1,6 @@
-import { PRODUCTS, quarterLabel } from '../engine/types.js';
-import { availableOffers, baselineDemand, effectiveOffers } from '../engine/market.js';
-import { icon } from './icons.js';
+import { PRODUCTS, quarterLabel } from '../engine/types.js?v=0.6.1';
+import { availableOffers, baselineDemand, effectiveOffers } from '../engine/market.js?v=0.6.1';
+import { icon } from './icons.js?v=0.6.1';
 const nf = new Intl.NumberFormat('ko-KR', {
     minimumFractionDigits: 1,
     maximumFractionDigits: 1

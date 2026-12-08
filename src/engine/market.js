@@ -1,7 +1,7 @@
-import { PRODUCTS, baseDecision, draw, goods } from './types.js';
-import { allocateCustomerOrders, MARKET_RULES, pricePressure } from './marketRules.js';
-import { BUYER_BUDGETS, CUSTOMER_RETENTION, CUSTOMER_SWITCHING, ENTRANT_PROGRAM, EVENT_TEMPLATES, PRICE_ADJUSTMENT_LIMIT, PRODUCT_MARKETS, STOCK_OVERHANG_WEIGHT } from './market-config.js';
-import { FACTORY, FRONT_COST, FAB_COST, PACKAGE_COST, MAX_TECH } from './ops-config.js';
+import { PRODUCTS, baseDecision, draw, goods } from './types.js?v=0.6.1';
+import { allocateCustomerOrders, MARKET_RULES, pricePressure } from './marketRules.js?v=0.6.1';
+import { BUYER_BUDGETS, CUSTOMER_RETENTION, CUSTOMER_SWITCHING, ENTRANT_PROGRAM, EVENT_TEMPLATES, PRICE_ADJUSTMENT_LIMIT, PRODUCT_MARKETS, STOCK_OVERHANG_WEIGHT } from './market-config.js?v=0.6.1';
+import { FACTORY, FRONT_COST, FAB_COST, PACKAGE_COST, MAX_TECH } from './ops-config.js?v=0.6.1';
 export { pricePressure, MARKET_RULES };
 const clamp = (n, a, b)=>Math.min(b, Math.max(a, n));
 const byProduct = (f)=>goods(f('DRAM'), f('HBM'), f('NAND'));

@@ -1,8 +1,8 @@
-import { goods, quarterLabel } from '../engine/types.js';
-import { projectSales } from '../engine/market.js';
-import { projection } from '../engine/operations.js';
-import { DIES_PER_STACK, FACTORY } from '../engine/ops-config.js';
-import { workforceFactors } from '../engine/organization.js';
+import { goods, quarterLabel } from '../engine/types.js?v=0.6.1';
+import { projectSales } from '../engine/market.js?v=0.6.1';
+import { projection } from '../engine/operations.js?v=0.6.1';
+import { DIES_PER_STACK, FACTORY } from '../engine/ops-config.js?v=0.6.1';
+import { workforceFactors } from '../engine/organization.js?v=0.6.1';
 const number = new Intl.NumberFormat('ko-KR', {
     minimumFractionDigits: 1,
     maximumFractionDigits: 1

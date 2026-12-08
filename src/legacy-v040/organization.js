@@ -1,7 +1,7 @@
-import { draw, investmentsOf, researchesOf } from './types.js';
-import { LABOR, MANDATE, PEOPLE, STAFF } from './org-config.js';
-import { activeResearch } from './operations.js';
-import { FAB_COST, PACKAGE_COST } from './ops-config.js';
+import { draw, investmentsOf, researchesOf } from './types.js?v=0.6.1';
+import { LABOR, MANDATE, PEOPLE, STAFF } from './org-config.js?v=0.6.1';
+import { activeResearch } from './operations.js?v=0.6.1';
+import { FAB_COST, PACKAGE_COST } from './ops-config.js?v=0.6.1';
 const clamp = (n, lo, hi)=>Math.min(hi, Math.max(lo, n));
 const active = (d)=>[
         'open',

@@ -1,14 +1,15 @@
-import { actualPriceStrip, marketBalance, rivalPrices } from './market-insight.js';
-import { campaignScore } from './end-score.js';
-import { finalScorecard } from './scorecard.js';
-import { quarterLabel, investmentsOf, researchesOf } from '../engine/types.js';
-import { activeResearch, openOps } from '../engine/operations.js';
-import { forecastMarket, projectSales } from '../engine/market.js';
-import { priceControls, productTabs, supplyControls, productionEstimate } from './dashboard-controls.js';
-import { directivePreview } from './directives.js';
-import { packagingSummary } from './operations-forecast.js';
-import { activeDirectives, officeText, outstandingAwards, isAnnualQuarter, payroll } from '../engine/organization.js';
-import { FAB_COST, PACKAGE_COST, RESEARCH_SPECS, FAB_INSTALLMENTS, PACKAGE_INSTALLMENTS, FACTORY, MAX_TECH, TECH_EFFECT } from '../engine/ops-config.js';
+import { actualPriceStrip, marketBalance, rivalPrices } from './market-insight.js?v=0.6.1';
+import { campaignScore } from './end-score.js?v=0.6.1';
+import { finalScorecard } from './scorecard.js?v=0.6.1';
+import { quarterLabel, investmentsOf, researchesOf } from '../engine/types.js?v=0.6.1';
+import { activeResearch, openOps } from '../engine/operations.js?v=0.6.1';
+import { forecastMarket, projectSales } from '../engine/market.js?v=0.6.1';
+import { priceControls, productTabs, supplyControls, productionEstimate } from './dashboard-controls.js?v=0.6.1';
+import { directivePreview } from './directives.js?v=0.6.1';
+import { packagingSummary } from './operations-forecast.js?v=0.6.1';
+import { constructionTrack, progressBar, progressRow, projectTracks, researchTrack } from './project-progress.js?v=0.6.1';
+import { activeDirectives, officeText, outstandingAwards, isAnnualQuarter, payroll } from '../engine/organization.js?v=0.6.1';
+import { FAB_COST, PACKAGE_COST, RESEARCH_SPECS, FAB_INSTALLMENTS, PACKAGE_INSTALLMENTS, FACTORY, MAX_TECH, TECH_EFFECT } from '../engine/ops-config.js?v=0.6.1';
 const PRODUCTS = [
     'DRAM',
     'HBM',
@@ -46,7 +47,6 @@ const kv = (name, value)=>`<div class="mm-kv"><span>${esc(name)}</span><strong c
 const facts = (rows)=>`<div class="mm-facts">${rows.map(([label, val])=>`<div class="mm-fact"><small>${esc(label)}</small><strong class="mm-value">${esc(val)}</strong></div>`).join('')}</div>`;
 const table = (cols, rows, wide = false)=>`<div class="mm-table-scroll" tabindex="0" role="region" aria-label="${esc(cols.join(', '))} 표"><table class="mm-table ${wide ? 'mm-table--wide' : ''}"><thead><tr>${cols.map((c)=>`<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map((r)=>`<tr>${r.map((cell, i)=>i === 0 ? `<td>${cell}</td>` : `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const picker = (field, value, text, picked, disabled = false)=>`<button type="button" class="mm-btn" aria-pressed="${picked}" data-select="${esc(field)}" data-value="${esc(value)}" ${disabled ? 'disabled' : ''}>${esc(text)}</button>`;
-const projectProgress = (n)=>`<div class="mm-progress" role="meter" aria-label="진척도" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(n)}"><i style="width:${Math.max(0, Math.min(100, n))}%"></i></div>`;
 function production(s, d, focus) {
     const c = s.companies[0], o = c.ops, q = s.quarterIndex;
     const stock = table([
@@ -230,7 +230,7 @@ function budgetOverview(s, d) {
     return figures + review + details;
 }
 function facilityOptions(s, d, compact = false) {
-    const q = s.quarterIndex;
+    const q = s.quarterIndex, tracks = projectTracks(s, d);
     return [
         'fab',
         'packaging'
@@ -266,11 +266,12 @@ function facilityOptions(s, d, compact = false) {
       <p class="mm-small">첫 지급액 ${cash(cost * schedule[0])}</p>
       ${compact ? '' : `<p class="mm-small">${delivery}</p>`}${installments}
       ${approval}
-      <div class="mm-actions">${picker('investment', kind, selected ? '착공안 선택 해제' : '착공안 추가', selected, s.status !== 'playing')}</div></div>`;
+      <div class="mm-actions">${picker('investment', kind, selected ? '착공안 선택 해제' : '착공안 추가', selected, s.status !== 'playing')}</div>
+      ${tracks.filter((t)=>t.kind === kind).map((t)=>progressRow(t, 'card')).join('')}</div>`;
     }).join('');
 }
 function researchOptions(s, d, compact = false) {
-    const o = s.companies[0].ops;
+    const o = s.companies[0].ops, tracks = projectTracks(s, d);
     return [
         'yield',
         'stack',
@@ -282,7 +283,8 @@ function researchOptions(s, d, compact = false) {
         const limits = compact ? `<p class="mm-small">${cash(spec.cost)} · 단독 최소 ${spec.minQuarters}분기</p>` : kv('연구 예산', cash(spec.cost)) + kv('단독 수행 최소 기간', spec.minQuarters + '분기');
         return `<div class="mm-decision ${selected ? 'mm-picked' : ''}"><h3>${esc(spec.title)}</h3>
       ${compact ? '' : `<p class="mm-small">현재 기술 ${o.tech[kind]} / ${MAX_TECH}단계</p>`}${limits}<p class="mm-small">${esc(effect)}</p>
-      <div class="mm-actions">${picker('research', kind, label, selected, s.status !== 'playing' || locked || capped)}</div></div>`;
+      <div class="mm-actions">${picker('research', kind, label, selected, s.status !== 'playing' || locked || capped)}</div>
+      ${tracks.filter((t)=>t.kind === kind).map((t)=>progressRow(t, 'card')).join('')}</div>`;
     }).join('');
 }
 function selectedWork(_s, d) {
@@ -297,20 +299,13 @@ function selectedWork(_s, d) {
         ]
     ]);
 }
-function researchProgress(s) {
-    return activeResearch(s.companies[0].ops).map((r)=>{
-        const progress = 100 * r.progress / r.target;
-        return `<div class="mm-current-work"><strong>${esc(RESEARCH_SPECS[r.kind].title)} 진행 중 · ${pct(progress)}</strong>
-      ${projectProgress(progress)}${kv('집행액 / 총예산', cash(r.paid) + ' / ' + cash(r.total))}</div>`;
-    }).join('');
-}
 export function investmentDialog(s, d) {
     const body = `<div class="mm-page mm-investment-dialog">
     ${selectedWork(s, d)}
     ${help('복수 선택 후 분기를 확정하세요. 기존 공사비를 낸 뒤 설비는 선택 순서대로 착공합니다. 서로 다른 연구는 연구 인력을 나누어 병행합니다.')}
     <section><h3>설비 착공</h3>${budgetOverview(s, d)}
     <div class="mm-grid">${facilityOptions(s, d, true)}</div></section>
-    <section><h3>연구 착수</h3>${researchProgress(s)}
+    <section><h3>연구 착수</h3>
     <div class="mm-grid3">${researchOptions(s, d, true)}</div></section></div>`;
     return {
         title: '설비 투자와 기술 연구',
@@ -327,10 +322,11 @@ function investment(s, d) {
         const stages = p.kind === 'fab' ? FAB_INSTALLMENTS.length : PACKAGE_INSTALLMENTS.length;
         const ready = p.ready ?? q + stages - p.paidStages;
         const status = p.ready === null ? `${p.paidStages} / ${stages}회 납부` : p.ready > q ? '준공 · 가동 대기' : '가동';
+        const track = constructionTrack(p, q);
         return [
             esc(labels[p.kind]),
             date(p.started),
-            status,
+            `${status} · ${track.percent}%${progressBar(track)}`,
             cash(p.paid),
             cash(Math.max(0, p.total - p.paid)),
             date(ready),
@@ -346,7 +342,7 @@ function investment(s, d) {
         '가동 예정·실적',
         '누적 지연'
     ], projectRows, true) + note('가동 예정일은 남은 공사비를 제때 지급했을 때의 일정입니다. 지급이 밀린 분기만큼 투자와 첫 출하가 늦어집니다.') : empty('진행 중인 설비 투자가 없습니다.'));
-    const research = box('기술 연구', researchProgress(s) + `<div class="mm-grid3">${researchOptions(s, d)}</div>` + note('한 번에 서로 다른 과제 3종을 연구할 수 있습니다. 설비 투자와 기존 연구비를 반영한 뒤 예산이 있는 과제부터 신청 순서대로 시작합니다. 병행 과제는 연구 인력을 나눕니다. 연구 완료 후 신규 로트에 새 세대와 수율을 적용하며 진행 중인 로트는 투입 당시 사양으로 완성됩니다.') + note('Sasung Electonics는 세 제품의 판매 자격을 보유합니다. 후발업체는 수율·생산 경험과 공정 연구 수준에 따라 범용에서 모바일·고급 제품으로 진입합니다.'));
+    const research = box('기술 연구', `<div class="mm-grid3">${researchOptions(s, d)}</div>` + note('한 번에 서로 다른 과제 3종을 연구할 수 있습니다. 설비 투자와 기존 연구비를 반영한 뒤 예산이 있는 과제부터 신청 순서대로 시작합니다. 병행 과제는 연구 인력을 나눕니다. 연구 완료 후 신규 로트에 새 세대와 수율을 적용하며 진행 중인 로트는 투입 당시 사양으로 완성됩니다.') + note('Sasung Electonics는 세 제품의 판매 자격을 보유합니다. 후발업체는 수율·생산 경험과 공정 연구 수준에 따라 범용에서 모바일·고급 제품으로 진입합니다.'));
     return title('투자·연구', '생산능력을 늘리고 공정 수율을 개선합니다.', q) + `<div class="mm-grid">${draft}${fiscal}</div>` + spending + projects + research;
 }
 const directiveStatus = {
@@ -610,7 +606,7 @@ function report(s) {
     });
     const award = org.awards.at(-1);
     const left = kv('잔여 설비 투자 약정', cash(remaining)) + kv('진행 연구 잔여 예산', cash(activeResearch(o).reduce((sum, r)=>sum + Math.max(0, r.total - r.paid), 0))) + kv('미지급 성과급', cash(outstandingAwards(org))) + kv('차기 임금 약정', award && !award.applied ? `+${award.year + 1}년 · 지수 ${numeric(award.nextWage, 1)}${award.agreed ? ' · 합의' : ' · 동결'}` : '미적용 약정 없음');
-    const tech = Object.keys(RESEARCH_SPECS).map((k)=>kv(RESEARCH_SPECS[k].title, `${o.tech[k]}단계`)).join('') + activeResearch(o).map((r)=>kv('진행 중 연구', `${RESEARCH_SPECS[r.kind].title} · ${pct(r.progress / r.target * 100)}`)).join('');
+    const tech = Object.keys(RESEARCH_SPECS).map((k)=>kv(RESEARCH_SPECS[k].title, `${o.tech[k]}단계`)).join('') + activeResearch(o).map((r)=>progressRow(researchTrack(r), 'inspector')).join('');
     const head = title('캠페인 성과표', s.reason || (s.status === 'complete' ? `${s.campaignLength}분기 경영을 마쳤습니다.` : '지급 의무를 이행할 수 없어 경영을 종료했습니다.'), q);
     const balance = box(s.status === 'complete' ? `${s.campaignLength}분기 완주` : '지급불능 종료', facts([
         [

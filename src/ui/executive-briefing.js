@@ -1,6 +1,6 @@
-import { officeText } from '../engine/organization.js';
-import { PRODUCTS, quarterLabel, total } from '../engine/types.js';
-import { RESEARCH_SPECS } from '../engine/ops-config.js';
+import { officeText } from '../engine/organization.js?v=0.6.1';
+import { PRODUCTS, quarterLabel, total } from '../engine/types.js?v=0.6.1';
+import { RESEARCH_SPECS } from '../engine/ops-config.js?v=0.6.1';
 const roles = [
     '회장(장사지원실)',
     '전략마케팅실장',

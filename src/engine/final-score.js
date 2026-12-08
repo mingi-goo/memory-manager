@@ -1,5 +1,5 @@
-import { campaignMetrics } from './campaign-metrics.js';
-import { outstandingAwards } from './organization.js';
+import { campaignMetrics } from './campaign-metrics.js?v=0.6.1';
+import { outstandingAwards } from './organization.js?v=0.6.1';
 const evidence = (label, value, unit = '')=>({
         label,
         value,

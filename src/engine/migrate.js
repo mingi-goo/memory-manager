@@ -1,8 +1,8 @@
-import * as v041 from '../legacy-v041/index.js';
-import { replayArchivePrefix as replayThrough040 } from '../legacy-v041/migrate.js';
-import { initializeMandates } from './organization.js';
-import { ENGINE_VERSION } from './scenario.js';
-import { verifyReplay } from './replay.js';
+import * as v041 from '../legacy-v041/index.js?v=0.6.1';
+import { replayArchivePrefix as replayThrough040 } from '../legacy-v041/migrate.js?v=0.6.1';
+import { initializeMandates } from './organization.js?v=0.6.1';
+import { ENGINE_VERSION } from './scenario.js?v=0.6.1';
+import { verifyReplay } from './replay.js?v=0.6.1';
 function validBoundary(earlier, later) {
     return earlier === undefined || Number.isInteger(earlier) && earlier >= 0 && later !== undefined && earlier <= later;
 }

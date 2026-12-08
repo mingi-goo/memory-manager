@@ -1,4 +1,4 @@
-import { finalScore } from '../engine/final-score.js';
+import { finalScore } from '../engine/final-score.js?v=0.6.1';
 const formatMoney = new Intl.NumberFormat('ko-KR', {
     maximumFractionDigits: 1
 });

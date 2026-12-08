@@ -1,6 +1,6 @@
-import { PRODUCTS, draw, goods, total, investmentsOf, researchesOf } from './types.js';
-import { workforceFactors } from './organization.js';
-import { DIES_PER_STACK, DIES_PER_WAFER, FAB_COST, FAB_INSTALLMENTS, FAB_RAMP, FAB_UNITS, FACTORY, FRONT_COST, INITIAL_LINES, MAX_TECH, PACKAGE_COST, PACKAGE_INSTALLMENTS, PACKAGE_UNITS, RESEARCH_SPECS, START_YIELDS, TECH_EFFECT } from './ops-config.js';
+import { PRODUCTS, draw, goods, total, investmentsOf, researchesOf } from './types.js?v=0.6.1';
+import { workforceFactors } from './organization.js?v=0.6.1';
+import { DIES_PER_STACK, DIES_PER_WAFER, FAB_COST, FAB_INSTALLMENTS, FAB_RAMP, FAB_UNITS, FACTORY, FRONT_COST, INITIAL_LINES, MAX_TECH, PACKAGE_COST, PACKAGE_INSTALLMENTS, PACKAGE_UNITS, RESEARCH_SPECS, START_YIELDS, TECH_EFFECT } from './ops-config.js?v=0.6.1';
 export function activeResearch(o) {
     return o.research ? [
         o.research,

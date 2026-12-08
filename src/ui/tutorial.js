@@ -1,5 +1,5 @@
-import { names } from './campus.js';
-import { icon } from './icons.js';
+import { names } from './campus.js?v=0.6.1';
+import { icon } from './icons.js?v=0.6.1';
 const destinations = {
     warehouse: 'stock',
     market: 'demand',

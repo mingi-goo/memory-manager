@@ -1,6 +1,6 @@
-import { quarterLabel } from '../engine/types.js';
-import { campaignMetrics } from '../engine/campaign-metrics.js';
-export { campaignMetrics } from '../engine/campaign-metrics.js';
+import { quarterLabel } from '../engine/types.js?v=0.6.1';
+import { campaignMetrics } from '../engine/campaign-metrics.js?v=0.6.1';
+export { campaignMetrics } from '../engine/campaign-metrics.js?v=0.6.1';
 const EPS = 1e-7;
 const esc = (x)=>String(x).replace(/[&<>"']/g, (c)=>({
             '&': '&amp;',

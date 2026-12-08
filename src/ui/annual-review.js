@@ -1,4 +1,4 @@
-import { isAnnualQuarter } from '../engine/organization.js';
+import { isAnnualQuarter } from '../engine/organization.js?v=0.6.1';
 export function confirmAnnualReview(s, d) {
     return s.status === 'playing' && isAnnualQuarter(s.quarterIndex) ? {
         q: s.quarterIndex,

@@ -1,13 +1,13 @@
-import { PRODUCTS, goods, total, draw, quarterLabel, baseDecision } from './types.js';
-import { COMPANIES, ENGINE_VERSION, SCHEMA_VERSION } from './scenario.js';
-import { initOps, openOps, runOps, sellGoods, markFinishedInventory, planProduction, projection } from './operations.js';
-import { initOrg, openOrg, payroll, resolveGroup, recordWork, closeOrg, activeDirectives, peerOffers, workforceFactors } from './organization.js';
-import { initWorld, openWorld, clearMarket, rivalDecision, projectSales } from './market.js';
-import { verifyReplay } from './replay.js';
-import { restoreArchive, replayArchivePrefix } from './migrate.js';
-import { investmentsOf, researchesOf } from './types.js';
-import { PEOPLE } from './org-config.js';
-import { PRICE_ADJUSTMENT_LIMIT } from './market-config.js';
+import { PRODUCTS, goods, total, draw, quarterLabel, baseDecision } from './types.js?v=0.6.1';
+import { COMPANIES, ENGINE_VERSION, SCHEMA_VERSION } from './scenario.js?v=0.6.1';
+import { initOps, openOps, runOps, sellGoods, markFinishedInventory, planProduction, projection } from './operations.js?v=0.6.1';
+import { initOrg, openOrg, payroll, resolveGroup, recordWork, closeOrg, activeDirectives, peerOffers, workforceFactors } from './organization.js?v=0.6.1';
+import { initWorld, openWorld, clearMarket, rivalDecision, projectSales } from './market.js?v=0.6.1';
+import { verifyReplay } from './replay.js?v=0.6.1';
+import { restoreArchive, replayArchivePrefix } from './migrate.js?v=0.6.1';
+import { investmentsOf, researchesOf } from './types.js?v=0.6.1';
+import { PEOPLE } from './org-config.js?v=0.6.1';
+import { PRICE_ADJUSTMENT_LIMIT } from './market-config.js?v=0.6.1';
 export { quarterLabel };
 function openQuarter(s) {
     const q = s.quarterIndex;

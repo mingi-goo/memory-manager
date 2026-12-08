@@ -1,8 +1,8 @@
-import { availableOffers } from '../engine/market.js';
-import { DIES_PER_STACK, FAB_INSTALLMENTS, PACKAGE_INSTALLMENTS } from '../engine/ops-config.js';
-import { campusState } from './campus.js';
-import { num, productionEstimate } from './dashboard-controls.js';
-import { factoryOutlook } from './operations-forecast.js';
+import { availableOffers } from '../engine/market.js?v=0.6.1';
+import { DIES_PER_STACK, FAB_INSTALLMENTS, PACKAGE_INSTALLMENTS } from '../engine/ops-config.js?v=0.6.1';
+import { campusState } from './campus.js?v=0.6.1';
+import { num, productionEstimate } from './dashboard-controls.js?v=0.6.1';
+import { factoryOutlook } from './operations-forecast.js?v=0.6.1';
 export function tutorialSteps(state, draft) {
     const company = state.companies[0];
     const { policy } = draft;

@@ -1,12 +1,12 @@
-import { PRODUCTS, quarterLabel } from '../engine/types.js';
-import { fundedProduction, planProduction } from '../engine/operations.js';
-import { PRICE_ADJUSTMENT_LIMIT } from '../engine/market-config.js';
-import { projectSales, recommendSalesPrices } from '../engine/market.js';
-import { FACTORY } from '../engine/ops-config.js';
-import { payroll, workforceFactors } from '../engine/organization.js';
-import { directivePreview } from './directives.js';
-import { icon } from './icons.js';
-import { factoryForecastTable, packagingStatus, packagingSummary } from './operations-forecast.js';
+import { PRODUCTS, quarterLabel } from '../engine/types.js?v=0.6.1';
+import { fundedProduction, planProduction } from '../engine/operations.js?v=0.6.1';
+import { PRICE_ADJUSTMENT_LIMIT } from '../engine/market-config.js?v=0.6.1';
+import { projectSales, recommendSalesPrices } from '../engine/market.js?v=0.6.1';
+import { FACTORY } from '../engine/ops-config.js?v=0.6.1';
+import { payroll, workforceFactors } from '../engine/organization.js?v=0.6.1';
+import { directivePreview } from './directives.js?v=0.6.1';
+import { icon } from './icons.js?v=0.6.1';
+import { factoryForecastTable, packagingStatus, packagingSummary } from './operations-forecast.js?v=0.6.1';
 export const num = (n, digits = 0)=>n.toLocaleString('ko-KR', {
         minimumFractionDigits: digits,
         maximumFractionDigits: digits

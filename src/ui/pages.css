@@ -51,8 +51,15 @@
 .mm-page .mm-rule+.mm-rule{border-top:1px solid var(--mm-line);margin-top:14px;padding-top:14px}
 .mm-rule .mm-small{margin:5px 0 10px}
 .mm-page .mm-inline{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.mm-progress{height:5px;background:#e8edf6;border-radius:4px;overflow:hidden;margin:9px 0}
-.mm-progress i{display:block;height:100%;background:var(--mm-blue)}
+.project-row{min-width:0;display:grid;gap:4px;margin-top:10px;font-size:.8rem;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+.project-row>div{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.project-row strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+.project-row small{font-size:.75rem;color:var(--camp-muted,var(--mm-sub))}
+.project-rail{display:block;overflow:hidden;width:100%;height:9px;border-radius:3px;background:#dfe5eb}
+.project-rail i{display:block;height:100%;background:#247366}
+.project-rail.research i{background:#6752ae}
+.mm-table .project-rail{margin-top:4px;min-width:96px}
+@media(forced-colors:active){.project-rail{outline:1px solid CanvasText}.project-rail i{background:Highlight;forced-color-adjust:none}}
 .mm-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px}
 .mm-fact{padding:14px;background:var(--mm-soft);border-radius:8px;min-width:0}
 .mm-page .mm-fact small{display:block;font-size:.8rem;color:var(--mm-sub);margin-bottom:5px}
@@ -75,12 +82,10 @@
 .mm-facts+.mm-table-scroll{margin-top:12px}
 .mm-page .mm-picked{border-color:#8093e6;background:#f5f7ff}
 .mm-page .mm-budget-note{font-size:.86rem;color:#875515;background:#fff5e4;padding:8px 10px;border-radius:6px}
-.mm-current-work{padding:14px;background:var(--mm-soft);border-radius:8px;margin-bottom:14px}
-.mm-current-work .mm-note{margin-top:6px}
 .mm-investment-dialog{gap:12px}
 .mm-investment-dialog .mm-help{margin:0}
 .mm-investment-dialog section>.mm-small{margin:4px 0}
-.mm-investment-dialog section>.mm-grid,.mm-investment-dialog section>.mm-grid3,.mm-investment-dialog section>.mm-current-work{margin-top:8px}
+.mm-investment-dialog section>.mm-grid,.mm-investment-dialog section>.mm-grid3{margin-top:8px}
 .mm-page .mm-directive{display:grid;gap:6px;width:100%;min-width:0;text-align:left;padding:13px 14px;border:1px solid var(--mm-line);border-radius:8px;background:white;color:var(--mm-ink);font:inherit;cursor:pointer}
 .mm-page .mm-directive+.mm-directive{margin-top:9px}
 .mm-page .mm-directive:hover{border-color:var(--mm-blue);background:#f8f9ff}

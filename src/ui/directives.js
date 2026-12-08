@@ -1,7 +1,7 @@
-import { activeDirectives, resolveGroup, officeTerms, officeText, silenceCost, workAchieved } from '../engine/organization.js';
-import { FAB_COST, PACKAGE_COST } from '../engine/ops-config.js';
-import { quarterLabel, investmentsOf, researchesOf } from '../engine/types.js';
-import { icon } from './icons.js';
+import { activeDirectives, resolveGroup, officeTerms, officeText, silenceCost, workAchieved } from '../engine/organization.js?v=0.6.1';
+import { FAB_COST, PACKAGE_COST } from '../engine/ops-config.js?v=0.6.1';
+import { quarterLabel, investmentsOf, researchesOf } from '../engine/types.js?v=0.6.1';
+import { icon } from './icons.js?v=0.6.1';
 const responses = {
     accept: '수용',
     amend: '수정안 제출',

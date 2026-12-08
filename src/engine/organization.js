@@ -1,7 +1,7 @@
-import { draw, investmentsOf, researchesOf } from './types.js';
-import { LABOR, MANDATE, OFFICE, OFFICE_VOICE, PEOPLE, STAFF } from './org-config.js';
-import { activeResearch, runOps } from './operations.js';
-import { FAB_COST, FAB_INSTALLMENTS, MAX_TECH, PACKAGE_COST, PACKAGE_INSTALLMENTS, RESEARCH_SPECS } from './ops-config.js';
+import { draw, investmentsOf, researchesOf } from './types.js?v=0.6.1';
+import { LABOR, MANDATE, OFFICE, OFFICE_VOICE, PEOPLE, STAFF } from './org-config.js?v=0.6.1';
+import { activeResearch, runOps } from './operations.js?v=0.6.1';
+import { FAB_COST, FAB_INSTALLMENTS, MAX_TECH, PACKAGE_COST, PACKAGE_INSTALLMENTS, RESEARCH_SPECS } from './ops-config.js?v=0.6.1';
 export const officeText = (text)=>text.replaceAll('역삼', '장사지원실');
 const clamp = (n, lo, hi)=>Math.min(hi, Math.max(lo, n));
 const active = (d)=>[
