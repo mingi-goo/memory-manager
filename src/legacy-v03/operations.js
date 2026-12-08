@@ -1,0 +1,428 @@
+import { PRODUCTS, draw, goods, total } from './types.js';
+import { DIES_PER_STACK, DIES_PER_WAFER, FAB_COST, FAB_INSTALLMENTS, FAB_RAMP, FAB_UNITS, FACTORY, FRONT_COST, INITIAL_LINES, MAX_TECH, PACKAGE_COST, PACKAGE_INSTALLMENTS, PACKAGE_UNITS, RESEARCH_SPECS, START_YIELDS } from './ops-config.js';
+const bound = (n, lo, hi)=>Math.max(lo, Math.min(n, hi));
+const schedule = (kind)=>kind === 'fab' ? FAB_INSTALLMENTS : PACKAGE_INSTALLMENTS;
+const entry = (id)=>id === 'gxmt' || id === 'hmtc';
+function blankOpening(q, inventory, dieBank) {
+    return {
+        q,
+        inventoryBefore: {
+            ...inventory
+        },
+        completed: goods(),
+        dieBefore: dieBank,
+        receivedDies: 0,
+        usedDies: 0,
+        dieAfter: dieBank,
+        packageAttempts: 0,
+        packagedGood: 0,
+        packageScrap: 0,
+        packageVariable: 0,
+        packageIdle: 0,
+        inputQuarters: {
+            DRAM: [],
+            HBM: [],
+            NAND: []
+        },
+        maturedWafers: goods(),
+        maturedAmounts: goods()
+    };
+}
+function makeProject(companyId, kind, q) {
+    const line = kind === 'packaging' ? 'packaging' : [
+        'hmtc',
+        'hioxia'
+    ].includes(companyId) ? 'nand' : 'dram';
+    return {
+        id: [
+            companyId,
+            kind,
+            q
+        ].join('/'),
+        kind,
+        line,
+        started: q,
+        paidStages: 0,
+        total: kind === 'fab' ? FAB_COST : PACKAGE_COST,
+        paid: 0,
+        units: kind === 'fab' ? FAB_UNITS : PACKAGE_UNITS,
+        ready: null,
+        delay: 0
+    };
+}
+function addFrontLots(companyId, ops, q, starts, fixedRate) {
+    for (const product of PRODUCTS){
+        const wafers = starts[product];
+        if (wafers <= 0) continue;
+        const yieldAtStart = ops.yields[product];
+        ops.wip.push({
+            id: [
+                companyId,
+                'front',
+                q,
+                product
+            ].join('/'),
+            product,
+            stage: 'frontEnd',
+            start: q,
+            due: q + FACTORY.frontEndLead,
+            wafers,
+            quantity: wafers * DIES_PER_WAFER[product] * yieldAtStart,
+            yieldAtStart,
+            generation: 1 + (product === 'NAND' ? ops.tech.nand : ops.tech.yield),
+            waferStarts: [
+                q
+            ],
+            cost: wafers * (FRONT_COST[product] + fixedRate)
+        });
+    }
+}
+function packagingYield(ops) {
+    return Math.min(0.985, FACTORY.packageYield + 0.014 * ops.tech.stack);
+}
+export function initOps(id) {
+    const openingLine = INITIAL_LINES[id];
+    if (!openingLine) throw Error('초기 생산설비를 찾을 수 없습니다.');
+    const { dram, nand, packaging, stock, mix } = openingLine;
+    const capacity = {
+        dram,
+        nand,
+        packaging
+    };
+    const inventory = goods(...stock);
+    const yields = entry(id) ? goods(0.55, 0.45, 0.55) : {
+        ...START_YIELDS
+    };
+    const ops = {
+        inventory,
+        inventoryValue: goods(stock[0] * 7.5, stock[1] * 17.8, stock[2] * 5.9),
+        baseCapacity: {
+            ...capacity
+        },
+        capacity,
+        dieBank: 0,
+        dieValue: 0,
+        dieSources: [],
+        wip: [],
+        projects: [],
+        tech: {
+            yield: 0,
+            stack: 0,
+            nand: 0
+        },
+        research: null,
+        processed: goods(),
+        yields,
+        opening: blankOpening(-1, inventory, 0),
+        lastClosed: -1
+    };
+    if (entry(id)) return ops;
+    const starts = goods(dram * 0.88 * (1 - mix), dram * 0.88 * mix, nand * 0.94);
+    const fixedRate = (FACTORY.facilitiesCash + FACTORY.facilitiesDepreciation) / FACTORY.normalUtil;
+    for (const q of [
+        -2,
+        -1
+    ])addFrontLots(id, ops, q, starts, fixedRate);
+    const attempts = Math.min(packaging, starts.HBM * yields.HBM);
+    if (attempts > 0) {
+        ops.wip.push({
+            id: id + '/package/-1',
+            product: 'HBM',
+            stage: 'packaging',
+            start: -1,
+            due: 0,
+            wafers: 0,
+            quantity: attempts * packagingYield(ops),
+            yieldAtStart: packagingYield(ops),
+            generation: 1,
+            waferStarts: [
+                -3
+            ],
+            cost: attempts * ((FRONT_COST.HBM + fixedRate) / yields.HBM + FACTORY.packageVariable + (FACTORY.packageFixedCash + FACTORY.packageDepreciation) / FACTORY.normalUtil)
+        });
+    }
+    if (id === 'sasung') {
+        const inherited = makeProject(id, 'fab', -5);
+        inherited.paidStages = 5;
+        inherited.paid = inherited.total * FAB_INSTALLMENTS.slice(0, 5).reduce((a, b)=>a + b, 0);
+        ops.projects.push(inherited);
+    }
+    return ops;
+}
+function updateCapacity(ops, q) {
+    ops.capacity = {
+        ...ops.baseCapacity
+    };
+    for (const project of ops.projects){
+        if (project.ready === null || q < project.ready) continue;
+        const ramp = project.kind === 'fab' ? FAB_RAMP[Math.min(q - project.ready, 3)] : 1;
+        ops.capacity[project.line] += project.units * ramp;
+    }
+}
+function learnYield(c) {
+    const o = c.ops;
+    const initial = entry(c.id) ? goods(0.55, 0.45, 0.55) : START_YIELDS;
+    for (const p of PRODUCTS){
+        const level = p === 'NAND' ? o.tech.nand : o.tech.yield;
+        const learning = (1 - Math.exp(-o.processed[p] / FACTORY.learningScale)) * FACTORY.yieldLearningHeadroom;
+        const researchGain = entry(c.id) ? 0.071 : 0.021;
+        o.yields[p] = bound(initial[p] + level * researchGain + learning, FACTORY.minProcessYield, FACTORY.maxProcessYield);
+    }
+}
+export function openOps(c, q, packageFactor = 1) {
+    const o = c.ops;
+    if (q === o.opening.q) return o.opening;
+    if (q < o.opening.q || q <= o.lastClosed) throw Error('이미 처리된 생산 분기입니다.');
+    updateCapacity(o, q);
+    const opening = blankOpening(q, o.inventory, o.dieBank);
+    const pending = [];
+    for (const lot of o.wip){
+        if (lot.due > q) {
+            pending.push(lot);
+            continue;
+        }
+        const p = lot.product;
+        if (lot.stage === 'frontEnd') {
+            o.processed[p] += lot.wafers;
+            opening.maturedWafers[p] += lot.wafers;
+            opening.maturedAmounts[p] += lot.quantity;
+        }
+        if (lot.stage === 'frontEnd' && p === 'HBM') {
+            opening.receivedDies += lot.quantity;
+            o.dieBank += lot.quantity;
+            o.dieValue += lot.cost;
+            o.dieSources.push({
+                started: lot.start,
+                quantity: lot.quantity,
+                cost: lot.cost
+            });
+        } else {
+            opening.completed[p] += lot.quantity;
+            opening.inputQuarters[p].push(...lot.waferStarts);
+            o.inventory[p] += lot.quantity;
+            o.inventoryValue[p] += lot.cost;
+        }
+    }
+    o.wip = pending;
+    learnYield(c);
+    const attempts = Math.min(o.dieBank / DIES_PER_STACK, o.capacity.packaging * bound(packageFactor, 0, 1));
+    const used = attempts * DIES_PER_STACK;
+    const fixedPool = o.capacity.packaging * (FACTORY.packageFixedCash + FACTORY.packageDepreciation);
+    const fixedRate = fixedPool / Math.max(1e-12, o.capacity.packaging * FACTORY.normalUtil, attempts);
+    opening.packageIdle = Math.max(0, fixedPool - fixedRate * attempts);
+    if (attempts > 0) {
+        let dieCost = 0, need = used;
+        const waferStarts = [];
+        for (const source of o.dieSources){
+            if (need <= 0) break;
+            const take = Math.min(need, source.quantity);
+            const cost = take / source.quantity * source.cost;
+            waferStarts.push(source.started);
+            source.quantity -= take;
+            source.cost -= cost;
+            dieCost += cost;
+            need -= take;
+        }
+        o.dieSources = o.dieSources.filter((source)=>source.quantity > 1e-12);
+        o.dieBank = Math.max(0, o.dieBank - used);
+        o.dieValue = Math.max(0, o.dieValue - dieCost);
+        const yieldAtStart = packagingYield(o);
+        opening.usedDies = used;
+        opening.packageAttempts = attempts;
+        opening.packagedGood = attempts * yieldAtStart;
+        opening.packageScrap = attempts - opening.packagedGood;
+        opening.packageVariable = attempts * FACTORY.packageVariable;
+        o.wip.push({
+            id: c.id + '/package/' + q,
+            product: 'HBM',
+            stage: 'packaging',
+            start: q,
+            due: q + FACTORY.packageLead,
+            wafers: 0,
+            quantity: opening.packagedGood,
+            yieldAtStart,
+            generation: 1 + o.tech.stack,
+            waferStarts,
+            cost: dieCost + opening.packageVariable + attempts * fixedRate
+        });
+    }
+    opening.dieAfter = o.dieBank;
+    o.opening = opening;
+    return opening;
+}
+function expectedGoods(o, starts) {
+    return goods(starts.DRAM * o.yields.DRAM, starts.HBM * o.yields.HBM * packagingYield(o), starts.NAND * o.yields.NAND);
+}
+function amounts(o, starts) {
+    const installed = o.capacity.dram + o.capacity.nand;
+    const feFixed = installed * (FACTORY.facilitiesCash + FACTORY.facilitiesDepreciation);
+    const feVariable = PRODUCTS.reduce((s, p)=>s + starts[p] * FRONT_COST[p], 0);
+    const carryingCash = total(o.inventory) * FACTORY.inventoryCarry;
+    const fixedCash = installed * FACTORY.facilitiesCash + o.capacity.packaging * FACTORY.packageFixedCash + carryingCash;
+    const depreciation = installed * FACTORY.facilitiesDepreciation + o.capacity.packaging * FACTORY.packageDepreciation;
+    const fixedRate = feFixed / Math.max(1e-12, installed * FACTORY.normalUtil, total(starts));
+    const idleExpense = Math.max(0, feFixed - total(starts) * fixedRate) + o.opening.packageIdle;
+    const expected = expectedGoods(o, starts);
+    const unitFixed = total(expected) > 0 ? (feFixed + o.capacity.packaging * (FACTORY.packageFixedCash + FACTORY.packageDepreciation)) / total(expected) : null;
+    return {
+        starts,
+        expected,
+        feVariable,
+        variableCash: feVariable + o.opening.packageVariable,
+        fixedCash,
+        depreciation,
+        unitFixed,
+        carryingCash,
+        fixedRate,
+        idleExpense
+    };
+}
+export function planProduction(c, policy, capacityFactor = 1) {
+    const factor = bound(capacityFactor, 0, 1);
+    const dram = c.ops.capacity.dram * factor * bound(policy.dramUtil, 0, 100) / 100;
+    const hbm = c.id === 'gxmt' && c.entryStage < 3 ? 0 : dram * bound(policy.hbmMix, 0, 100) / 100;
+    const nand = c.ops.capacity.nand * factor * bound(policy.nandUtil, 0, 100) / 100;
+    return amounts(c.ops, goods(dram - hbm, hbm, nand));
+}
+function payProjects(c, q, order, available, notes) {
+    const projects = c.ops.projects;
+    if (order) {
+        const proposal = makeProject(c.id, order, q);
+        const firstPayment = proposal.total * schedule(order)[0];
+        if (order === 'packaging' && c.ops.capacity.dram <= 0) notes.push('DRAM 전공정이 없어 패키징 투자를 보류했습니다.');
+        else {
+            const priorPayments = projects.filter((p)=>p.ready === null).reduce((sum, p)=>sum + p.total * schedule(p.kind)[p.paidStages], 0);
+            if (available - priorPayments < firstPayment) {
+                notes.push('기존 공사 납부 후 첫 지급액이 부족해 신규 착공을 보류했습니다.');
+            } else projects.push(proposal);
+        }
+    }
+    let capex = 0;
+    for (const project of projects){
+        if (project.ready !== null) continue;
+        const plan = schedule(project.kind);
+        const installment = project.paidStages === plan.length - 1 ? project.total - project.paid : project.total * plan[project.paidStages];
+        if (installment > available - capex + 1e-9) {
+            project.delay++;
+            notes.push((project.kind === 'fab' ? '팹' : '패키징') + ' 투자대금 부족으로 공사가 한 분기 지연됐습니다.');
+            continue;
+        }
+        capex += installment;
+        project.paid += installment;
+        project.paidStages++;
+        if (project.paidStages === plan.length) {
+            project.ready = q + 1;
+            notes.push((project.kind === 'fab' ? '신규 팹' : '패키징 라인') + '의 마지막 투자대금을 지급했습니다. 다음 분기부터 투입할 수 있습니다.');
+        }
+    }
+    return capex;
+}
+function advanceResearch(c, q, order, available, ctx, notes) {
+    const o = c.ops;
+    if (order && !o.research && o.tech[order] < MAX_TECH) {
+        const spec = RESEARCH_SPECS[order];
+        if (available >= spec.cost / spec.minQuarters) {
+            o.research = {
+                kind: order,
+                started: q,
+                progress: 0,
+                target: 100,
+                total: spec.cost,
+                paid: 0,
+                minQuarters: spec.minQuarters
+            };
+        } else notes.push('연구 착수 예산이 부족합니다.');
+    }
+    const r = o.research;
+    if (!r) return 0;
+    const effort = bound(ctx.researchFactor ?? 1, 0, 1.2);
+    const variation = 0.92 + 0.12 * draw(ctx.seed ?? 0, q, 'research', c.id + '/' + r.kind + '/' + r.started);
+    const maxStep = r.target / r.minQuarters;
+    const step = Math.max(0, Math.min(r.target - r.progress, maxStep, maxStep * effort * variation, available / r.total * r.target));
+    const cash = step / r.target * r.total;
+    r.paid += cash;
+    r.progress += step;
+    if (r.progress >= r.target - 1e-9 && q - r.started + 1 >= r.minQuarters) {
+        o.tech[r.kind]++;
+        notes.push(RESEARCH_SPECS[r.kind].title + ' 연구를 완료했습니다. 다음 신규 투입부터 적용합니다.');
+        o.research = null;
+    }
+    return cash;
+}
+export function runOps(c, q, d, ctx = {}) {
+    const o = c.ops;
+    if (o.opening.q !== q || q <= o.lastClosed) throw Error('생산 분기 순서가 맞지 않습니다.');
+    const notes = [];
+    let plan = planProduction(c, d.policy, ctx.capacityFactor ?? 1);
+    const cash = Math.max(0, ctx.cashAvailable ?? c.cash);
+    const availableForWafers = Math.max(0, cash - plan.fixedCash - o.opening.packageVariable);
+    if (plan.feVariable > availableForWafers) {
+        const fraction = availableForWafers / plan.feVariable;
+        const starts = goods();
+        for (const p of PRODUCTS)starts[p] = plan.starts[p] * fraction;
+        plan = amounts(o, starts);
+        notes.push('가용 현금에 맞춰 신규 웨이퍼 투입을 줄였습니다.');
+    }
+    addFrontLots(c.id, o, q, plan.starts, plan.fixedRate);
+    const available = Math.max(0, cash - plan.fixedCash - plan.variableCash);
+    const capex = payProjects(c, q, d.investment, available, notes);
+    const researchCash = advanceResearch(c, q, d.research, Math.max(0, available - capex), ctx, notes);
+    o.lastClosed = q;
+    return {
+        starts: plan.starts,
+        expected: plan.expected,
+        completed: {
+            ...o.opening.completed
+        },
+        fixedCash: plan.fixedCash,
+        variableCash: plan.variableCash,
+        capex,
+        researchCash,
+        periodExpense: plan.idleExpense + plan.carryingCash + researchCash,
+        unitFixed: plan.unitFixed,
+        idleExpense: plan.idleExpense,
+        depreciation: plan.depreciation,
+        carryingCash: plan.carryingCash,
+        notes,
+        opening: structuredClone(o.opening)
+    };
+}
+export function sellGoods(c, qty) {
+    const o = c.ops;
+    for (const p of PRODUCTS){
+        if (!Number.isFinite(qty[p]) || qty[p] < 0 || qty[p] > o.inventory[p] + 1e-8) throw Error('판매 물량이 가용 재고를 초과합니다.');
+    }
+    let cogs = 0;
+    for (const p of PRODUCTS){
+        const sold = Math.min(qty[p], o.inventory[p]);
+        if (sold <= 0) continue;
+        const value = o.inventoryValue[p] * (sold / o.inventory[p]);
+        o.inventory[p] -= sold;
+        o.inventoryValue[p] = Math.max(0, o.inventoryValue[p] - value);
+        cogs += value;
+    }
+    return cogs;
+}
+export function projection(c, q, policy) {
+    const simulated = structuredClone(c);
+    const committedLots = c.ops.wip.filter((lot)=>lot.stage === 'packaging' || lot.product !== 'HBM');
+    const output = [];
+    const staffing = c.org.retention;
+    for(let t = q; t < q + 4; t++){
+        const plan = planProduction(simulated, policy, staffing);
+        addFrontLots(simulated.id, simulated.ops, t, plan.starts, plan.fixedRate);
+        const outstanding = simulated.ops.projects.reduce((sum, p)=>sum + p.total - p.paid, 0);
+        payProjects(simulated, t, null, outstanding, []);
+        const opening = openOps(simulated, t + 1, staffing);
+        const committed = goods();
+        for (const l of committedLots)if (l.due === t + 1) committed[l.product] += l.quantity;
+        const planned = goods();
+        for (const p of PRODUCTS)planned[p] = Math.max(0, opening.completed[p] - committed[p]);
+        output.push({
+            q: t + 1,
+            committed,
+            planned
+        });
+    }
+    return output;
+}
