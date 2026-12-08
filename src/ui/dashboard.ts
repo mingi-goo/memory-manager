@@ -10,6 +10,7 @@ import { marketBalance, rivalPrices } from './market-insight.ts';
 import { renderNewsTicker } from './market-news.ts';
 import { GUIDE } from './guide.ts';
 import { latestExecutiveBriefing } from './executive-briefing.ts';
+import { progressRow, projectTracks } from './project-progress.ts';
 
 export { num } from './dashboard-controls.ts';
 
@@ -171,13 +172,17 @@ export function dashboard(s:GameState,d:Decision,mode:string,p:Product='DRAM',fa
   const controls=!playing?'':pricing&&offers?priceControls(s,d,offers,projectSales(s,c.policy.sales),p):factory&&estimate?supplyControls(s,d,p,estimate):'';
   const analyst=f==='market'?`<section class="panel chart-card camp-chart"><div class="panel-heading"><div class="icon-heading">${icon('chart',19)}<h2>${p} 시장 가격·수급</h2></div>${go('market','시장 상세')}</div>${chart(s,p,offers,d.policy.sales)}${marketBalance(s,p,d.policy.sales)}</section>`:'';
   const reports=reportLinks(s);
+  // The selected facility already shows its full ledger in the inspector.
+  const tracks=projectTracks(s,d).filter(t=>t.area!==f);
+  const progress=tracks.length?`<section class="camp-progress"><header><h2>건설·연구 진행 현황</h2>${playing?'<button type="button" data-action="invest-plan" aria-haspopup="dialog">계획 열기 ›</button>':''}</header>
+    <div>${tracks.map(t=>progressRow(t,'overview')).join('')}</div></section>`:'';
   const completed=campus.newBuildings.map(project=>`<p class="camp-commission">${project.kind==='fab'?'전공정 팹':'HBM 패키징'} +${num(project.units)} 준공 · 현재 가동 능력 ${num(c.ops.capacity[project.line],1)}${project.kind==='fab'?'천 장 (단계 가동)':'천 스택'}</p>`).join('');
   const resource=(label:string,value:string,unit:string,theme:string,ico:string)=>`<div class="camp-resource ${theme}">${icon(ico,16)}<span>${label}</span><b>${value}<small>${unit}</small></b></div>`;
   return `<main class="camp-dashboard"><header class="camp-heading"><div><p>SASUNG ELECTONICS</p><h1>메모리 캠퍼스</h1></div><div class="camp-date"><strong>${quarterLabel(q)}</strong><span>${playing?'경영 중':'경영 종료'} · ${q+1} / ${s.campaignLength}분기</span></div></header>
     <section class="camp-resources" aria-label="경영 자원">${resource('가용 현금',num(c.cash),'억','coin','wallet')}${resource('차입금',num(c.debt),'억','debt','brief')}${resource('최근 영업이익',last?num(last.operatingProfit):'—',last?'억':'','income','profit')}${resource('그룹 신뢰',num(c.org.trust),'/100','trust','trust')}</section>
     ${renderMobileBrief(s,d)}
     <div class="camp-layout"><div class="camp-world"><section class="camp-map-frame"><div class="camp-map-caption"><h2>산업단지</h2><span>건물을 눌러 운영</span></div>${campusMap(s,campus,f,p)}<div class="camp-map-key"><span><i></i> 선택한 시설</span><span>${playing?'전공정은 이번 지시의 예상 투입 · 패키징은 개장 시 처리 실적':'최종 결산 가동 실적'}</span></div>${completed}</section>
-    <div class="camp-dispatch">${renderNewsTicker(s)}${urgentBriefing(s,d)}</div></div>
+    <div class="camp-dispatch">${renderNewsTicker(s)}${progress}${urgentBriefing(s,d)}</div></div>
     ${campusInspector(s,d,campus,f,p,knobs+controls)}</div>
     <div class="camp-after">${analyst}${f==='market'?rivalPrices(s):''}${reports}${guidePanel(s)}</div></main>`;
 }

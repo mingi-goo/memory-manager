@@ -1,19 +1,20 @@
 import { PRODUCTS, quarterLabel, total } from '../engine/types.ts';
 import type { Goods, Product, QuarterRecord } from '../engine/types.ts';
 
-export type ReplayMode='normal'|'fast'|'off';
+export type ReplayMode='normal'|'fast'|'reduced'|'off';
 const preferenceKey='memory-manager-quarter-replay';
-const timings={normal:3600,fast:1200};
+const timings={normal:3600,fast:1200,reduced:3600};
 const numbers=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:1});
 const amount=(v:number)=>v>0&&v<.05?'<0.1':numbers.format(v);
 const nameOf=(p:Product)=>p==='HBM'?'HBM 스택':p;
 const esc=(s:string)=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
-const isMode=(v:unknown):v is ReplayMode=>v==='normal'||v==='fast'||v==='off';
+const isMode=(v:unknown):v is ReplayMode=>v==='normal'||v==='fast'||v==='reduced'||v==='off';
+const systemMode=()=>typeof window!=='undefined'&&window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'reduced':'normal';
 let currentMode:ReplayMode|undefined;
 export function replayPreference():ReplayMode {
   if(currentMode)return currentMode;
   try {const stored=localStorage.getItem(preferenceKey);if(isMode(stored))return stored} catch {/* Browser storage is optional. */}
-  return 'normal';
+  return systemMode();
 }
 export function setReplayPreference(mode:string) {
   if(!isMode(mode))return;
@@ -22,7 +23,7 @@ export function setReplayPreference(mode:string) {
 }
 export function replayPreferenceControl(){
   const mode=replayPreference();
-  return `<label class="qr-preference">분기 현장 연출 <select data-replay-mode aria-label="분기 현장 연출 속도">${([['normal','표준 · 3.6초'],['fast','빠르게 · 1.2초'],['off','연출 끄기']] as const).map(([value,title])=>`<option value="${value}" ${mode===value?'selected':''}>${title}</option>`).join('')}</select></label>`;
+  return `<label class="qr-preference">분기 현장 연출 <select data-replay-mode aria-label="분기 현장 연출 속도">${([['normal','표준 · 3.6초'],['fast','빠르게 · 1.2초'],['reduced','동작 줄이기'],['off','연출 끄기']] as const).map(([value,title])=>`<option value="${value}" ${mode===value?'selected':''}>${title}</option>`).join('')}</select></label>`;
 }
 function originLabel(origins:number[]) {
   if(!origins.length)return '투입 시점 미기록';
@@ -126,6 +127,7 @@ export function replayMarkup(scene:Scene,mode:ReplayMode,reduced:boolean) {
   const facts=scene.phases.map(p=>`<li data-replay-phase="${p.id}"><b>${esc(p.label)}</b><span>${p.lines.map(esc).join('<br>')}</span></li>`).join('');
   return `<div class="qr-head"><div><span class="qr-kicker">SASUNG ELECTONICS</span><h2 id="qr-heading">${quarterLabel(scene.q)} 공장 일지</h2></div><button type="button" data-replay-skip>건너뛰기</button></div>
     <div class="qr-stage"><canvas width="336" height="113" aria-hidden="true"></canvas><span class="qr-caption" aria-hidden="true"></span></div>
+    <div class="qr-track" aria-hidden="true"><i></i></div>
     <ol class="qr-facts">${facts}</ol><div class="qr-controls">${replayPreferenceControl()}<button type="button" data-replay-fast ${mode==='fast'||reduced?'disabled':''}>이번만 빠르게</button></div>`;
 }
 
@@ -133,41 +135,63 @@ export function replayMarkup(scene:Scene,mode:ReplayMode,reduced:boolean) {
 export function playQuarterReplay(row:QuarterRecord,forced=false):Promise<void> {
   const preference=replayPreference();
   if(preference==='off'&&!forced)return Promise.resolve();
-  const mode=preference==='off'?'normal':preference;
-  const scene=quarterScenes(row),reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let mode=preference==='off'?systemMode():preference;
+  const scene=quarterScenes(row);
   const dialog=document.createElement('dialog');dialog.dataset.quarterReplay='';dialog.dataset.q=String(row.q);
-  dialog.setAttribute('aria-labelledby','qr-heading');dialog.innerHTML=replayMarkup(scene,mode,reduced);
+  dialog.setAttribute('aria-labelledby','qr-heading');dialog.innerHTML=replayMarkup(scene,mode,mode==='reduced');
   const canvas=dialog.querySelector('canvas')!,caption=dialog.querySelector('.qr-caption')!,entries=[...dialog.querySelectorAll('.qr-facts li')];
   const fast=dialog.querySelector<HTMLButtonElement>('[data-replay-fast]')!;
-  let position=0,previous=0,duration=reduced?1000:timings[mode],phase=-1;
+  const bar=dialog.querySelector<HTMLElement>('.qr-track i')!;
   return new Promise(resolve=>{
-    let frame=0,timer=0,done=false;
+    let frame=0,timer=0,done=false,phase=-1,position=0,origin=0;
     function finish(){
       if(done)return;
-      done=true;window.cancelAnimationFrame(frame);window.clearTimeout(timer);dialog.remove();resolve();
+      done=true;window.cancelAnimationFrame(frame);window.clearInterval(timer);dialog.remove();resolve();
     }
-    function show(p:number,fraction:number){
-      if(phase!==p){phase=p;caption.textContent=scene.phases[p].label;entries.forEach((el,i)=>el.toggleAttribute('data-current',i===p))}
-      paint(canvas,scene,p,fraction);
+    function render(){
+      const count=scene.phases.length,step=position*count;
+      const p=Math.min(count-1,Math.floor(step));
+      const reduced=mode==='reduced';
+      if(phase===p&&reduced)return;
+      if(phase!==p){
+        phase=p;
+        caption.textContent=`${p+1} / ${count} · ${scene.phases[p].label}`;
+        entries.forEach((el,i)=>el.toggleAttribute('data-current',i===p));
+      }
+      bar.style.transform=`scaleX(${reduced?(p+1)/count:position})`;
+      paint(canvas,scene,p,reduced ? 0.5 : step-p);
     }
-    function tick(now:number){
+    function tick(){
       if(done)return;
-      position=Math.min(1,position+(now-previous)/duration);previous=now;
+      // A frame timestamp can predate showModal() and even the settlement task.
+      // Read the same monotonic clock at both ends, including after a speed change.
+      position=Math.max(position,(performance.now()-origin)/timings[mode]);
       if(position>=1){finish();return}
-      const step=position*3;show(Math.floor(step),step%1);frame=window.requestAnimationFrame(tick);
+      render();
+    }
+    function animate(){
+      tick();
+      if(!done&&mode!=='reduced')frame=window.requestAnimationFrame(animate);
     }
     function speed(value:ReplayMode){
       if(value==='off'){finish();return}
-      if(reduced)return;
-      duration=timings[value];fast.disabled=value==='fast';
-      window.clearTimeout(timer);timer=window.setTimeout(finish,duration*(1-position));
+      tick();
+      if(done)return;
+      mode=value;
+      origin=performance.now()-position*timings[mode];
+      fast.disabled=mode!=='normal';
+      window.cancelAnimationFrame(frame);
+      phase=-1;
+      animate();
     }
     dialog.addEventListener('cancel',e=>{e.preventDefault();finish()});
     dialog.querySelector('[data-replay-skip]')!.addEventListener('click',finish);
     fast.addEventListener('click',()=>speed('fast'));
     dialog.querySelector('select')!.addEventListener('change',e=>{const value=(e.target as HTMLSelectElement).value;if(isMode(value)){setReplayPreference(value);speed(value)}});
-    document.body.append(dialog);dialog.showModal();show(0,reduced?1:0);
-    previous=performance.now();timer=window.setTimeout(finish,duration);
-    if(!reduced)frame=window.requestAnimationFrame(tick);
+    document.body.append(dialog);dialog.showModal();
+    origin=performance.now();
+    // Keep the phases and deadline moving if frame delivery stalls or is throttled.
+    timer=window.setInterval(tick,100);
+    animate();
   });
 }

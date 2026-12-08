@@ -1,4 +1,4 @@
-import { investmentsOf, researchesOf, quarterLabel } from '../engine/types.ts';
+import { researchesOf, quarterLabel } from '../engine/types.ts';
 import type { Company, Decision, GameState, Product } from '../engine/types.ts';
 import { activeResearch } from '../engine/operations.ts';
 import type { CapitalProject } from '../engine/operations.ts';
@@ -6,6 +6,7 @@ import { FAB_INSTALLMENTS, FAB_RAMP, PACKAGE_INSTALLMENTS, RESEARCH_SPECS } from
 import { activeDirectives, officeText, payroll, workforceFactors } from '../engine/organization.ts';
 import { num, productionEstimate } from './dashboard-controls.ts';
 import { packagingStatus, packagingSummary } from './operations-forecast.ts';
+import { constructionTrack, pendingConstruction, progressRow, projectTracks } from './project-progress.ts';
 
 export const names = { front:'DRAM·HBM 전공정', nand:'NAND 전공정', package:'HBM 패키징', research:'연구소',
   warehouse:'물류 창고', hq:'본사', market:'판매·시장', construction:'증설 부지' } as const;
@@ -125,23 +126,21 @@ function warehouse(s:GameState,data:Campus,p:Product) {
 function construction(s:GameState,d:Decision,data:Campus) {
   const c=s.companies[0],q=s.quarterIndex;
   const progress=c.ops.projects.slice().reverse().map(x=>{
-    const rate=fraction(x.paid,x.total),ready=x.ready!==null&&x.ready<=q;
-    const state=ready?`${qname(x.ready!)} 가동`:x.ready!==null?`납부 완료 · ${qname(x.ready)} 가동`:
-      `공사 중 · 다음 납부 ${money(knownProjectPayment(x))}`;
-    return `<li><b>${x.kind==='fab'?'전공정 팹':'패키징'} +${num(x.units)}</b><span>${state}</span><small>납부 ${money(x.paid)} / ${money(x.total)}${x.delay?` · 누적 지연 ${x.delay}분기`:''}</small><progress value="${rate}" max="100" aria-label="납부율"></progress></li>`;
+    const track=constructionTrack(x,q);
+    track.name+=` +${num(x.units)}`;
+    if(x.ready===null)track.detail+=` · 다음 납부 ${money(knownProjectPayment(x))}`;
+    return progressRow(track,'inspector');
   }).join('');
-  const newChoice=investmentsOf(d).map(k=>k==='fab'?'전공정 팹':'HBM 패키징').join(' · ')||'없음';
+  const pending=pendingConstruction(d).map(t=>progressRow(t,'inspector')).join('');
   return {info:`<dl class="camp-facts">${fact('공사 중',data.work.length+'건')}${fact('남은 납부 약정',money(data.unpaid))}${fact(data.playing?'이번 도래 납부액':'차기 예정 납부액',money(data.payment))}${fact('현금 잔액',money(c.cash))}</dl>
-    ${data.playing?`<p class="camp-small">이번 착공 제안 · ${newChoice}</p>${button('invest-plan','투자·연구안 결정')}`:''}
-    <details class="camp-more" open><summary>부지별 납부·가동 ${c.ops.projects.length}건</summary><ul class="camp-projects">${progress}</ul></details>`,advice:data.work.length?`진행 중인 공사 ${data.work.length}건의 다음 분할금은 ${money(data.payment)}입니다. 납부를 마친 설비는 다음 분기부터 가동합니다.`:'새 시설을 착공하면 분할 납부 뒤 가동 능력이 늘어납니다.'};
+    ${data.playing?pending+button('invest-plan','투자·연구안 결정'):''}
+    <details class="camp-more" open><summary>부지별 납부·가동 ${c.ops.projects.length}건</summary>${progress}</details>`,advice:data.work.length?`진행 중인 공사 ${data.work.length}건의 다음 분할금은 ${money(data.payment)}입니다. 납부를 마친 설비는 다음 분기부터 가동합니다.`:'새 시설을 착공하면 분할 납부 뒤 가동 능력이 늘어납니다.'};
 }
 function research(s:GameState,d:Decision,data:Campus) {
   const o=s.companies[0].ops;
-  const tracks=data.research.map(x=>`<li><b>${RESEARCH_SPECS[x.kind].title}</b><span>진척 ${num(100*x.progress/x.target)}% · 집행 ${money(x.paid)}</span><progress value="${x.progress}" max="${x.target}" aria-label="연구 진척"></progress></li>`).join('');
-  const lastSpent=data.op?.researchSpending??[],newTech=lastSpent.filter(t=>t.completed);
+  const tracks=projectTracks(s,d).filter(t=>t.area==='research').map(t=>progressRow(t,'inspector')).join('');
   return {info:`<dl class="camp-facts">${Object.entries(o.tech).map(([k,v])=>fact(RESEARCH_SPECS[k as keyof typeof RESEARCH_SPECS].title,`${v}단계`)).join('')}${fact('이번 선택',researchesOf(d).length+'건')}</dl>
-    ${newTech.length?`<p class="camp-small">직전 완료 · ${newTech.map(t=>RESEARCH_SPECS[t.kind].title).join(' · ')}</p>`:''}
-    ${tracks?`<ul class="camp-projects">${tracks}</ul>`:'<p class="camp-small">현재 진행 중인 연구가 없습니다.</p>'}${data.playing?button('invest-plan','연구 과제 선택'):''}${link('investment','연구·투자 원장')}`,
+    ${tracks||'<p class="camp-small">현재 진행 중인 연구가 없습니다.</p>'}${data.playing?button('invest-plan','연구 과제 선택'):''}${link('investment','연구·투자 원장')}`,
     advice:data.research.length?'기술 개발은 예산과 연구 인력이 함께 필요합니다. 각 과제에 집행한 금액을 확인하세요.':'공정 수율과 HBM 적층 수율을 연구할 수 있습니다. 기술 완성은 이후 새로 투입하는 로트부터 적용됩니다.'};
 }
 function headquarters(s:GameState,d:Decision,data:Campus) {

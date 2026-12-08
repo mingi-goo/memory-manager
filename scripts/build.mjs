@@ -6,6 +6,9 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const sourceDir = join(root, 'src');
 const outputDir = join(root, 'dist');
+const { version } = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
+// A returning player must not mix an old cached replay module with a new release.
+const revision = '?v=' + encodeURIComponent(version);
 const stage = await mkdtemp(join(root, '.build-'));
 const dependencies = new Set();
 let modules = 0;
@@ -41,7 +44,7 @@ async function emitDirectory(relative = '') {
         if (!keyword) return original;
         const rewritten = path + '.js';
         dependencies.add(resolve(dirname(target), rewritten));
-        return keyword + quote + rewritten + quote;
+        return keyword + quote + rewritten + revision + quote;
       });
     await writeFile(target, js);
     modules++;
@@ -51,7 +54,8 @@ async function emitDirectory(relative = '') {
 try {
   await cp(join(root, 'public'), stage, { recursive: true });
   const index = await readFile(join(root, 'index.html'), 'utf8');
-  await writeFile(join(stage, 'index.html'), index);
+  const html = index.replace(/((?:src|href)="\.\/src\/[^"?]+\.(?:js|css))"/g, '$1' + revision + '"');
+  await writeFile(join(stage, 'index.html'), html);
   for (const [, path] of index.matchAll(/(?:src|href)=["'](\.\/[^"'?#]+)["']/g)) {
     dependencies.add(resolve(stage, path));
   }
