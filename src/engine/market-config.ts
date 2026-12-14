@@ -1,5 +1,11 @@
 export const PRICE_ADJUSTMENT_LIMIT = 50;
 
+// New campaigns draw a persistent quarterly demand trend for each product.
+// The legacy quarterlyGrowth values below still apply to games already in progress.
+export const GROWTH_RANGE = {
+  DRAM: [0.001,0.021], HBM: [0.001,0.029], NAND: [0.002,0.022],
+} as const;
+
 export const PRODUCT_MARKETS = {
   DRAM: { price: 15, openingQuote: 15, openingLoad: 1.02, quarterlyGrowth: 0.005, elasticity: 0.23 },
   HBM: { price: 34, openingQuote: 36.8, openingLoad: 1.23, quarterlyGrowth: 0.014, elasticity: 0.14 },
@@ -16,7 +22,7 @@ export const BUYER_BUDGETS = {
 // Low-liquidity stock can be put on sale later. Even a very large pile does not
 // move today's benchmark as much as goods already available near clearing prices.
 export const STOCK_OVERHANG_WEIGHT = 0.045;
-export const CUSTOMER_RETENTION = { history:0.78, preferenceStrength:0.78, minWeight:0.80, maxWeight:1.26 };
+export const CUSTOMER_RETENTION = { history:0.66, preferenceStrength:1.15, minWeight:0.66, maxWeight:1.46 };
 
 export const EVENT_TEMPLATES = [
   { id: 'compute', title: 'AI 서버 발주 확대', description: '가속기 증설로 HBM 수요가 18%, DRAM 수요가 6% 늘어납니다.',
@@ -37,14 +43,14 @@ export const EVENT_TEMPLATES = [
 ] as const;
 
 export const ENTRANT_PROGRAM = {
-  hmtc: { product: 'NAND', entry: 8, research: 'nand' },
-  gxmt: { product: 'DRAM', entry: 16, research: 'yield' },
+  hmtc: { product: 'NAND', entry: 8, research: 'nand', advancedGrant:1000 },
+  gxmt: { product: 'DRAM', entry: 16, research: 'yield', advancedGrant:600 },
 } as const;
 
 // A routine supply-line review is separate from a budget breach. Less portable
 // HBM designs award repeat business more often and tolerate a larger price gap.
 export const CUSTOMER_SWITCHING = {
-  DRAM: { newBuyerRate:0.12, repeatRate:0.60, toleratedGap:6, switchSpan:18, technologyValue:2.2 },
-  HBM:  { newBuyerRate:0.08, repeatRate:0.76, toleratedGap:10, switchSpan:23, technologyValue:3.0 },
-  NAND: { newBuyerRate:0.16, repeatRate:0.44, toleratedGap:4, switchSpan:15, technologyValue:1.8 },
+  DRAM: { newBuyerRate:0.12, repeatRate:0.73, toleratedGap:4, switchSpan:16, technologyValue:2.2 },
+  HBM:  { newBuyerRate:0.08, repeatRate:0.86, toleratedGap:7, switchSpan:19, technologyValue:3.5 },
+  NAND: { newBuyerRate:0.16, repeatRate:0.58, toleratedGap:3, switchSpan:12, technologyValue:1.8 },
 } as const;

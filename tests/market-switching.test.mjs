@@ -42,6 +42,17 @@ test('연구 우위와 저가 대안은 기존 공급선 재입찰을 늘리며 
   assert.ok(advanced.customerDemand.released>cheap.customerDemand.released);
 });
 
+test('갱신은 다른 회사의 공개 호가, 경쟁 입찰은 이번 가격을 기준으로 삼는다',()=>{
+  function run(posted,current) {
+    const rival=offer(C,current,{standing:{valuePrice:posted,willing:1}});
+    return allocateCustomerOrders(100,[offer(I,14),rival,offer('third',13)],[1],history('DRAM'));
+  }
+  const unchanged=run(14,14),cut=run(14,-10),known=run(-10,-10);
+  near(unchanged.retained[I],cut.retained[I]);
+  assert.ok(cut.sales[C]>unchanged.sales[C]);
+  assert.ok(known.retained[I]<cut.retained[I]);
+});
+
 test('예산·재고·자격·집중도 상한은 재주문에도 적용되고 실패분은 재입찰 또는 미충족으로 남는다',()=>{
   const h=history('NAND',[{[I]:35,[C]:5},{[I]:30},{[I]:30}]);
   const bids=[offer(I,50,{willing:.015}),offer(C,0,{tier:0}),offer('empty',0,{quantity:0})];

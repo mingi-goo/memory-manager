@@ -65,7 +65,8 @@ test('추천을 반복하거나 저장을 복원해도 향후 확정 결정·결
 });
 
 test('양의 매출 동점에서도 마지막 확정 호가에 가까운 후보를 고른다',()=>{
-  const state=createGame(42), player=state.companies[0];
+  // The 49/50 tie below assumes equal certification and access to the full market.
+  const state=createGame(42,32,'easy'), player=state.companies[0];
   player.ops.inventoryValue.HBM=0;
   const revenueAt=p=>projectSales(state,goods(0,p,0)).HBM.revenue;
   // Between one and two thousand units, +50% starts losing enough volume for

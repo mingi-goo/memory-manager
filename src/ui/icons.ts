@@ -1,4 +1,5 @@
 const paths: Record<string,string> = {
+ dice:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 8h.2m7.8 0h.2M12 12h.2M8 16h.2m7.8 0h.2" stroke-width="3" stroke-linecap="round"/>',
  home:'<rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/>',
  chip:'<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx=".7"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/>',
  factory:'<path d="M3 21V10l7 4v-4l6 4V6h3l2 15H3Zm3-3h2m3 0h2m3 0h2"/>',

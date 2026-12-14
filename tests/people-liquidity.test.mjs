@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { createGame, defaultDecision, advance } from '../src/engine/index.ts'
-import { openOrg, closeOrg, payroll, peerOffers, workforceFactors, initializePeople } from '../src/engine/organization.ts'
+import { openOrg, closeOrg, payroll, peerOffers, workforceFactors, initializePeople, debtInterest, laborSlowdown } from '../src/engine/organization.ts'
 import { openOps } from '../src/engine/operations.ts'
 import { LABOR } from '../src/engine/org-config.ts'
 import { near } from './checks.mjs'
@@ -14,6 +14,57 @@ function close(c, d, q, operatingCash, peerOffer = 100) {
   openOrg(c,q,721)
   return closeOrg(c,d,q,operatingCash,{operatingCash,peerOffer,seed:721})
 }
+
+test('미세한 부채·현금 오차로 차입이나 신용 경색을 만들지 않고 소액 성과급은 0원으로 표시하지 않는다', () => {
+  const {c,d}=subject()
+  c.cash=-2e-13
+  c.debt=3e-14
+  assert.equal(debtInterest(c),0)
+  const result=close(c,d,0,-20)
+  assert.equal(c.debt,0)
+  assert.equal(c.cash,0)
+  assert.equal(result.borrowed,0)
+  assert.equal(result.liquidity.stressQuarters,0)
+  c.cash=1000
+  for(let q=1;q<=3;q++)close(c,d,q,10)
+  c.cash=0.04
+  const paid=close(c,d,4,100)
+  near(paid.bonusPaid,0.04)
+  assert(paid.notes.some(note=>note.includes('0.1억 원 미만 지급')))
+})
+
+test('누적 협상 결렬은 인력 충족률 외에도 가동을 제약하고 합의하면 회복한다', () => {
+  const {c,d}=subject()
+  const freeze={...d,wageRaise:0,bonusRate:0}
+  for(let q=0;q<7;q++){
+    close(c,freeze,q,100)
+    assert.equal(laborSlowdown(c.org),0)
+  }
+  const disrupted=close(c,freeze,7,100)
+  const w=c.org.workforce
+  assert(disrupted.people.slowdown>0)
+  assert(disrupted.people.capacityFactor<w.headcount/w.target)
+  assert(disrupted.notes.some(note=>note.includes('생산능력')))
+  const tense=structuredClone(c)
+  tense.org.laborTension=0
+  assert(workforceFactors(tense).researchFactor>workforceFactors(c).researchFactor)
+  assert(workforceFactors(tense).yieldFactor>workforceFactors(c).yieldFactor)
+  for(let q=8;q<=11;q++)close(c,{...d,wageRaise:4},q,100)
+  assert.equal(c.org.conflict,false)
+  assert.equal(laborSlowdown(c.org),0)
+})
+
+test('동종사 보상 우위가 지속되면 숙련 인력 유출과 갈등이 누적된다', () => {
+  const {c,d}=subject()
+  const competitive=structuredClone(c)
+  for(let q=0;q<4;q++){
+    const a=close(c,d,q,100,145)
+    const b=close(competitive,d,q,100,100)
+    assert(a.people.skilledExits>b.people.skilledExits)
+  }
+  assert(c.org.laborTension>competitive.org.laborTension)
+  assert(c.org.workforce.skilled<competitive.org.workforce.skilled)
+})
 
 test('채용·퇴사·숙련 장부는 실제 인원이며 임금 경쟁력에 따라 후속 가동·수율·연구가 변한다', () => {
   const {c,d} = subject()

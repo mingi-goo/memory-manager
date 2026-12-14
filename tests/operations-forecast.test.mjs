@@ -8,6 +8,7 @@ import {factoryForecastTable, factoryOutlook, packagingStatus, packagingSummary}
 import {productionEstimate} from '../src/ui/dashboard-controls.ts';
 import {renderPage} from '../src/ui/pages.ts';
 import {dashboard} from '../src/ui/dashboard.ts';
+import {choose,referenceSeed} from './policies.mjs';
 
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`${a} ≠ ${b}`);
 const settle=s=>advance(s,defaultDecision(s),s.quarterIndex);
@@ -79,7 +80,9 @@ test('판매속도는 실제 결산 4개의 0판매를 포함하고 예상 재�
 
 test('마지막 분기들은 캠페인 마감 안에서만 전망을 표시하고 마지막에도 조작 기준을 보존한다',()=>{
   for(const horizon of [32,60]) {
-    let s=createGame(42,horizon);while(s.quarterIndex<horizon-3)s=settle(s);
+    let s=createGame(referenceSeed,horizon);
+    while(s.status==='playing'&&s.quarterIndex<horizon-3)s=advance(s,choose(s,'balanced'),s.quarterIndex);
+    assert.equal(s.status,'playing');
     for(let n=2;n>=0;n--){const d=defaultDecision(s),f=forecast(s,d,'HBM');assert.equal(f.rows.length,n);assert.ok(f.rows.every(r=>r.q<horizon));
       assert.match(renderPage('production',s,d,'HBM'),/이번 웨이퍼는 캠페인 종료 후에야 입고/);
       if(n===0){const html=factoryForecastTable(s,d,'HBM',goods(0,10,0));assert.match(html,/캠페인 내 남은 입고 분기가 없습니다/);assert.doesNotMatch(html,/<tr/);}

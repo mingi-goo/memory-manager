@@ -1,6 +1,7 @@
 import { PRODUCTS, quarterLabel } from '../engine/types.ts';
 import type { GameState } from '../engine/types.ts';
 import { icon } from './icons.ts';
+import { strategyNames, styleNames } from '../engine/leadership.ts';
 
 type Headline={section:string; text:string};
 type Feed={items:Headline[]; index:number};
@@ -28,6 +29,8 @@ export function headlines(s:GameState):Headline[] {
       const failed=account.liquidity?.defaultQ===closing.q || (!account.liquidity &&
         account.notes.some(note=>note.includes('신용한도') && note.includes('필수 지출 부족액')));
       if(failed)add('기업 동향',`${quarterLabel(closing.q)} ${company.name} 지급불능 확정 · 영업 종료. 다음 분기부터 신규 판매 주문을 받지 않습니다.`);
+      const hire=account.management?.replacement;
+      if(hire)add('CEO 교체',`${quarterLabel(closing.q)} ${company.name} · ${hire.reason} 이후 ${styleNames[hire.style]} CEO 선임.`);
     }
   }
   const published=s.world.events.filter(e=>e.announced<=q && e.end>=q).slice().reverse();
@@ -38,6 +41,11 @@ export function headlines(s:GameState):Headline[] {
   for(const text of s.world.notes){if(!published.some(e=>text.startsWith(e.title)))add('산업 소식',text)}
   const row=s.history.at(-1), prev=s.history.at(-2);
   if(row){
+    for(const c of s.companies){
+      const report=row.accounts[c.id]?.management;
+      if(c.active && report?.changed && !report.replacement)
+        add('전략 변경',`${c.name} · ${strategyNames[report.strategy]}. ${report.reason}`);
+    }
     const m=row.market;
     for(const p of PRODUCTS){
       if(m.sold[p]>0 && prev && prev.market.sold[p]>0 && prev.market.prices[p]>0){

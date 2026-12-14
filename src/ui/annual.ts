@@ -1,7 +1,7 @@
 import type { Decision, GameState } from '../engine/types.ts';
 import { quarterLabel } from '../engine/types.ts';
-import { activeDirectives, closeOrg, isAnnualQuarter, officeTerms, payroll } from '../engine/organization.ts';
-import { PEOPLE } from '../engine/org-config.ts';
+import { activeDirectives, closeOrg, isAnnualQuarter, officeTerms, payroll, peerOffers } from '../engine/organization.ts';
+import { LABOR, PEOPLE } from '../engine/org-config.ts';
 import { icon } from './icons.ts';
 
 export type AnnualStage = 'plan' | 'settle';
@@ -17,10 +17,11 @@ function annualProjection(state: GameState, decision: Decision) {
   // Only a copy receives this hypothetical close. The real fourth quarter still
   // has to clear its sales and post earnings before a wage or award can vest.
   const projected = structuredClone(company);
-  closeOrg(projected, decision, state.quarterIndex, estimate);
+  const peerOffer = peerOffers(state.companies)[company.id];
+  const {people} = closeOrg(projected, decision, state.quarterIndex, estimate, {peerOffer, seed:state.seed});
   const award = projected.org.awards.at(-1)!;
   return {
-    quarters, estimate, award, currentWage: company.org.wageIndex,
+    quarters, estimate, award, people, currentWage: company.org.wageIndex,
     proposedWage: company.org.wageIndex * (1 + decision.wageRaise / 100),
     accrued: company.org.yearProfit,
     nextPayroll: payroll(company) * award.nextWage / company.org.wageIndex,
@@ -37,7 +38,10 @@ function rate(field: 'wageRaise' | 'bonusRate', label: string, value: number, ma
 }
 
 function previewValues(view: ReturnType<typeof annualProjection>) {
+  const slowdown = view.people.slowdown ?? 0;
   return {
+    tension: number(view.people.laborTension ?? 0) + ' / 100',
+    slowdown: slowdown ? `생산능력 ${number(slowdown*100)}% 감소 예상` : '생산 차질 없음',
     nextPayroll: money(view.nextPayroll), currentWage: number(view.currentWage), proposedWage: number(view.proposedWage),
     agreed: view.award.agreed ? '합의 예상' : '미합의 · 기존 임금 유지 예상',
     effectiveWage: number(view.award.nextWage), payout: money(view.award.awarded), cap: money(view.cap),
@@ -114,6 +118,13 @@ export function annualDialog(state: GameState, decision: Decision, stage: Annual
           <div class="annual-key"><span>예상 확정액</span>${value('payout',output.payout)}</div>
         </div>
         <p class="annual-cap-note">연간 적자 시 0원 · 상한은 현재 분기 급여 ${PEOPLE.maximumAnnualBonusInPayrolls}회분입니다.</p>
+        ${q===state.campaignLength-1?'<p class="annual-cap-note">마지막 해가 흑자면 성과급 배분율 0~5%에 따라 CEO 조직 평가에 최대 2점이 반영됩니다.</p>':''}
+        <div class="annual-figures">
+          <div><span>현재 보상지수 · 당사 / 동종사</span><strong>${number(view.people.offer)} / ${number(view.people.peerOffer)}</strong></div>
+          <div><span>예상 노사 긴장도</span>${value('tension',output.tension)}</div>
+          <div><span>가용 인력 기준</span>${value('slowdown',output.slowdown)}</div>
+        </div>
+        <p class="annual-cap-note">협상 결렬, 성과급 체불, 동종사 대비 낮은 보상이 누적되면 숙련 인력이 이탈합니다. 노사 긴장도 ${LABOR.slowdownThreshold}부터 생산능력이 줄어듭니다.</p>
       </section>
     </div>
     <p class="annual-calendar">${icon('calendar',18)}<span>${calendar}</span></p>

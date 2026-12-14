@@ -13,7 +13,8 @@ function receipts(companies) {
 }
 
 test('고가 재고와 매입 가능한 공급량은 구분되고 보유·할인 매각 모두 현물 원장과 일치한다',()=>{
-  const original=createGame(42);
+  // These fixtures isolate the price premium from the generation discount.
+  const original=createGame(42,32,'easy');
   original.companies[0].ops.inventory.NAND=1000;
   const physical=availableOffers(original);
   const rows=[];
@@ -39,7 +40,7 @@ test('고가 재고와 매입 가능한 공급량은 구분되고 보유·할인
 });
 
 test('대규모 고가 재고의 유효 공급은 유한하고 광범위한 할인 물량은 반영한다',()=>{
-  const s=createGame(11),c=s.companies[0];
+  const s=createGame(11,32,'easy'),c=s.companies[0];
   c.policy.sales.NAND=50;
   c.ops.inventory.NAND=1e5;
   const first=effectiveOffers(s).NAND;

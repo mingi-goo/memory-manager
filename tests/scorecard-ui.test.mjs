@@ -12,7 +12,7 @@ function finish(length) {
   return s;
 }
 
-test('32·60분기 완주의 최종 결산과 성과표가 같은 총점, 4개 항목과 배점·근거를 표시한다',()=>{
+test('32·60분기 완주의 최종 결산과 성과표가 같은 총점, 7개 항목과 배점·근거를 표시한다',()=>{
   for(const length of [32,60]){
     const s=finish(length),q=s.history.at(-1).q,before=serialize(s);
     assert.equal(s.status,'complete');

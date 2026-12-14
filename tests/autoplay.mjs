@@ -65,7 +65,7 @@ for (const seed of sampleSeeds) {
       // quarter's events in both cases, and shocks by actual planning index.
       const snapshot = {
         events: state.history.at(-1).events,
-        macro: world.macro, sector: world.sector,
+        macro: world.macro, sector: world.sector, trend: world.trend,
       }
       const key = q + '/' + world.q
       if (commonMacro[key] === undefined) commonMacro[key] = structuredClone(snapshot)

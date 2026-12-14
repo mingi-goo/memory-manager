@@ -1,6 +1,6 @@
 import fs from 'node:fs';
-import {createGame,advance} from '../src/engine/index.ts';
-import {activeDirectives} from '../src/engine/organization.ts';
+import {createGame,advance} from '../src/legacy-v050/index.ts';
+import {activeDirectives} from '../src/legacy-v050/organization.ts';
 if(!process.argv[2])throw Error('사용법: node analysis/strategy-seed-checks.mjs <32분기 저장 JSON 경로>');
 const saved=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
 if(saved.decisions.length!==32||saved.campaignLength!==32)throw Error('완료한 32분기 저장이 필요합니다.');

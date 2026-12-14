@@ -62,7 +62,7 @@ export function auditQuarter(before, after, q) {
       validAmount(lot.cost, id + ' WIP cost')
       assert.equal(lot.due - lot.start, lot.stage === 'packaging' ? 1 : 2)
       if (lot.stage === 'frontEnd')
-        equalMaterial(lot.quantity, lot.wafers * DIES_PER_WAFER[lot.product] * lot.yieldAtStart, id + ' lot material')
+        equalMaterial(lot.quantity, lot.wafers * DIES_PER_WAFER[lot.product] * lot.yieldAtStart * (lot.bitFactor ?? 1), id + ' lot material')
     }
     // The state is at the next planning boundary: opening may have capitalized
     // another package batch. Remove only that next opening cost for a fair rollforward.

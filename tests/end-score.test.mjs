@@ -107,5 +107,5 @@ test('이관한 장부의 비교 기준에는 실제 분기별 결산 엔진을 
   s.v041Quarters=8;
   assert.match(campaignScore(s),/결산 엔진 0\.4\.1</);
   s.v04Quarters=3;s.v041Quarters=6;
-  assert.match(campaignScore(s),/결산 엔진 0\.4\.0 \(3분기\) → 0\.4\.1 \(3분기\) → 0\.5\.0 \(2분기\)/);
+  assert.match(campaignScore(s),/결산 엔진 0\.4\.0 \(3분기\) → 0\.4\.1 \(3분기\) → 0\.9\.0 \(2분기\)/);
 });

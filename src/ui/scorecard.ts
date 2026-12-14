@@ -17,7 +17,7 @@ function observed(item:Component['evidence'][number]) {
 
 function headline(score:Score,compact:boolean) {
   const adjusted=score.adjustment!==null;
-  const status=adjusted?'지급불능 종료':'캠페인 완주';
+  const status=score.adjustment ? score.adjustment.reason+' 종료' : '캠페인 완주';
   const title=compact?'h3':'h2';
   return `<header class="score-head${adjusted?' score-stopped':''}"><div>
     <${title}>최종 종합점수</${title}><p>${status} · ${score.quarters} / ${score.campaignLength}분기 결산</p></div>
@@ -28,7 +28,7 @@ function adjustment(score:Score) {
   const cut=score.adjustment;
   if(!cut)return '';
   const change=cut.points<0?`−${Math.abs(cut.points)}`:`+${cut.points}`;
-  return `<p class="score-adjustment"><b>지급불능 조정 ${change}점</b><span>항목 합계 ${score.subtotal}점 · 완료 비율 ${formatRatio.format(100*cut.completionRatio)}% · 상한 ${cut.cap}점</span></p>`;
+  return `<p class="score-adjustment"><b>${cut.reason} 조정 ${change}점</b><span>항목 합계 ${score.subtotal}점 · 완료 비율 ${formatRatio.format(100*cut.completionRatio)}% · 상한 ${cut.cap}점</span></p>`;
 }
 
 export function finalScoreSummary(s:GameState,q:number):string {
@@ -52,7 +52,7 @@ export function finalScorecard(s:GameState):string {
   const score=finalScore(s);
   if(!score)return '';
   const formulas=score.components.map(c=>`<div><dt>${escape(c.label)} · ${c.max}점</dt><dd>${escape(c.explanation)}</dd></div>`).join('');
-  const cap=score.adjustment?`<div><dt>지급불능 조정</dt><dd>${escape(score.adjustment.explanation)}</dd></div>`:'';
+  const cap=score.adjustment?`<div><dt>${score.adjustment.reason} 조정</dt><dd>${escape(score.adjustment.explanation)}</dd></div>`:'';
   return `<section class="final-score score-full" aria-label="캠페인 최종 점수" data-score-view="full">
     ${headline(score,false)}${adjustment(score)}<div class="score-components">${score.components.map(componentRow).join('')}</div>
     <details class="score-formulas"><summary>항목별 배점과 계산식</summary>

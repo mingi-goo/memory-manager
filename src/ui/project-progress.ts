@@ -1,5 +1,5 @@
-import { activeResearch } from '../engine/operations.ts';
-import type { CapitalProject, ResearchProject } from '../engine/operations.ts';
+import { activeResearch, rampLoss } from '../engine/operations.ts';
+import type { CapitalProject, ResearchProject, Operations } from '../engine/operations.ts';
 import { FAB_INSTALLMENTS, PACKAGE_INSTALLMENTS, RESEARCH_SPECS } from '../engine/ops-config.ts';
 import { investmentsOf, quarterLabel, researchesOf } from '../engine/types.ts';
 import type { Decision, GameState, Investment, Research } from '../engine/types.ts';
@@ -33,13 +33,24 @@ export function constructionTrack(p:CapitalProject, q:number):Track {
 }
 
 export function researchTrack(r:ResearchProject):Track {
+  const review=r.delay ? ` · 시제품 재검증으로 ${r.delay}분기 지연` : r.reviewed ? ' · 시제품 검증 통과' : '';
   return {
     kind:r.kind, area:'research', name:RESEARCH_SPECS[r.kind].title,
-    status:`${date(r.started)} 착수 · 연구 중`,
+    status:`${date(r.started)} 착수 · 연구 중${review}`,
     detail:`집행 ${amount(r.paid)} / ${amount(r.total)}억 원`,
     // An active project can be very close to completion. Reserve 100% for completion.
     percent:Math.min(99.9, Math.round(1000 * r.progress / r.target) / 10),
   };
+}
+
+export function rolloutNotice(o:Operations,kind:Research) {
+  const rollout=o.rollouts?.[kind];
+  if(!rollout || rollout.qualifies<o.opening.q) return '';
+  const label=`${rollout.level+1}세대 고객 인증`;
+  if(rollout.qualifies===o.opening.q) return label+' 완료';
+  const loss=rampLoss(o,kind);
+  return `${label} 중 · ${date(rollout.qualifies)}부터 입찰`+
+    (loss>0 ? ` · 이번 신규 투입 수율 −${amount(100*loss)}%p` : '');
 }
 
 export function pendingConstruction(d:Decision):Track[] {
@@ -56,7 +67,7 @@ export function projectTracks(s:GameState, d:Decision):Track[] {
   for (const r of last?.accounts[id].ops.researchSpending ?? []) {
     if (r.completed) tracks.push({
       kind:r.kind, area:'research', name:RESEARCH_SPECS[r.kind].title,
-      status:`${date(last!.q)} 완료 · 기술 ${ops.tech[r.kind]}단계`, detail:'', percent:100,
+      status:`${date(last!.q)} 완료 · 기술 ${ops.tech[r.kind]}단계`, detail:rolloutNotice(ops,r.kind), percent:100,
     });
   }
   if (s.status === 'playing') {
@@ -74,7 +85,8 @@ export function progressBar(t:Track) {
 
 export function progressRow(t:Track, view:'overview'|'card'|'inspector') {
   const title = view === 'card' ? t.status : t.name;
-  const notes = [view !== 'card' && t.status, view !== 'overview' && t.detail].filter(Boolean).join(' · ');
+  const showDetail=view!=='overview' && !(view==='card' && t.area==='research' && t.percent===100);
+  const notes = [view !== 'card' && t.status, showDetail && t.detail].filter(Boolean).join(' · ');
   return `<div class="project-row"><div><b>${title}</b><strong>${t.percent}%</strong></div>
     ${progressBar(t)}${notes ? `<small>${notes}</small>` : ''}</div>`;
 }

@@ -1,4 +1,4 @@
-import { activeDirectives, resolveGroup, officeTerms, officeText, silenceCost, workAchieved } from '../engine/organization.ts';
+import { activeDirectives, resolveGroup, directiveDetail, officeTerms, officeText, silenceCost, trustLevel, workAchieved } from '../engine/organization.ts';
 import type { Directive } from '../engine/organization.ts';
 import { FAB_COST, PACKAGE_COST } from '../engine/ops-config.ts';
 import { quarterLabel, investmentsOf, researchesOf } from '../engine/types.ts';
@@ -43,6 +43,7 @@ function obligation(x: Directive) {
     case 'research': return quarterLabel(x.deadline) + '까지 신규·기존 연구 과제 진척 또는 완료';
     case 'support': return '그룹에서 사업부로 ' + money(x.amount) + ' 지원 대기 · ' + quarterLabel(x.deadline) + ' 기한';
     case 'transfer': return '사업부에서 그룹으로 ' + money(x.amount) + ' 이전 대기 · ' + quarterLabel(x.deadline) + ' 기한';
+    default: return x.responseNote || quarterLabel(x.deadline) + ' 결산 시 이행 확인';
   }
 }
 
@@ -108,7 +109,10 @@ function combined(s: GameState, d: Decision) {
     const met = (target.status === 'accepted' || target.status === 'revised') && workAchieved(next, target, s.quarterIndex);
     return `<li><b>${esc(x.title)}</b><span>${met ? '기존 집행 기록으로 이번 결산에 이행 반영' : esc(obligation(target))}</span></li>`;
   }).join('');
-  return `<section class="directive-impact"><h3>전체 회신안의 예상 효과</h3><p>지시 접수 직후의 수치입니다. 심사에서는 기초 현금에서 급여·송금 예정액·생산비와 기존 공사비를 우선합니다. 실제 착공과 신뢰 이행 평가는 분기 결산에서 확인하세요.</p><table><thead><tr><th scope="col">항목</th><th scope="col">현재 원장</th><th scope="col">회신 후 예상</th></tr></thead><tbody>${ledger}</tbody></table><div class="directive-investment"><b>투자 승인</b><span>${gate}</span></div>${commitments ? `<ul class="directive-obligations">${commitments}</ul>` : ''}</section>`;
+  const level = trustLevel(next.org);
+  return `<section class="directive-impact"><h3>전체 회신안의 예상 효과</h3>
+    <p><b>${level.label}</b> · ${level.description}</p>
+    <p>지시 접수 직후의 수치입니다. 심사에서는 기초 현금에서 급여·이자·송금 예정액·생산비와 기존 공사비를 우선합니다. 실제 착공과 신뢰 이행 평가는 분기 결산에서 확인하세요.</p><table><thead><tr><th scope="col">항목</th><th scope="col">현재 원장</th><th scope="col">회신 후 예상</th></tr></thead><tbody>${ledger}</tbody></table><div class="directive-investment"><b>투자 승인</b><span>${gate}</span></div>${commitments ? `<ul class="directive-obligations">${commitments}</ul>` : ''}</section>`;
 }
 
 function counterpoint(s:GameState,x:Directive):[string,string] {
@@ -188,7 +192,7 @@ export function directiveDialog(s: GameState, d: Decision, focusedId?: string) {
   const field=active.some(x=>x.id===chosen.id) && s.status==='playing'
     ? `<aside class="office-memo"><strong>${speaker}</strong><p class="office-counter">${esc(reply)}</p></aside>` : '';
   const criteria=terms ? `<div class="directive-next"><p><b>판정 기준</b> ${esc(terms.target)} · ${quarterLabel(chosen.deadline)}</p>${editable?`<p><b>수정 제안</b> ${esc(terms.alternative)}</p>`:''}${!editable && !active.some(x=>x.id===chosen.id)?'':`<p>${esc(terms.action)}</p>`}</div>` : '';
-  const header = `<div class="directive-caption"><span>${chosen.hard?'투자 승인 조건':chosen.office?.optional?'선택 제안':'그룹 권고'}</span><span>${quarterLabel(chosen.issued)} 발행 · ${quarterLabel(chosen.deadline)} 기한</span></div><h3 class="directive-title">${esc(chosen.title)} <small>${stateLabel}</small></h3><p class="directive-brief">${esc(chosen.detail)}</p>`;
+  const header = `<div class="directive-caption"><span>${chosen.hard?'투자 승인 조건':chosen.office?.optional?'선택 제안':'그룹 권고'}</span><span>${quarterLabel(chosen.issued)} 발행 · ${quarterLabel(chosen.deadline)} 기한</span></div><h3 class="directive-title">${esc(chosen.title)} <small>${stateLabel}</small></h3><p class="directive-brief">${esc(directiveDetail(chosen))}</p>`;
   const persisted = chosen.responseNote ? `<p class="directive-official"><b>최근 확정 기록</b> ${esc(chosen.responseNote)}${chosen.reviewFunding ? ' · ' + esc(chosen.reviewFunding) : ''}</p>` : '';
   const choices = editable ? `<fieldset class="directive-choices"><legend>회신안 비교</legend><div>${alternatives(s,d,chosen)}</div></fieldset><div class="directive-draft-note" role="status"><div>${selected ? `<strong>${responses[selected]} 선택</strong> · ` : ''}분기 확정 전까지 회신안을 변경할 수 있습니다. ${silenceCost(chosen)?'기한 내 무회신 시 신뢰 −'+silenceCost(chosen)+'.':'거절하거나 답하지 않아도 신뢰 변동은 없습니다.'}</div>${selected ? `<button type="button" data-action="clear-response" data-id="${esc(chosen.id)}">선택 해제</button>` : ''}</div>` : '';
   const recent = org.directives.filter(x=>!active.some(y=>y.id===x.id)).slice(-5).reverse();

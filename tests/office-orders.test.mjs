@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {advance, createGame, restore, serialize} from '../src/engine/index.ts'
-import {activeDirectives, officeTerms, officeText, refusalCost, silenceCost} from '../src/engine/organization.ts'
+import {activeDirectives, officeTerms, officeText, refusalCost, silenceCost, trustLevel} from '../src/engine/organization.ts'
 import {choose} from './policies.mjs'
 import {near} from './checks.mjs'
 
@@ -10,11 +10,12 @@ const own=s=>s.companies[0]
 const record=(s,id)=>own(s).org.directives.find(d=>d.id===id)
 function prefix(q,seed=42) {
   let s=createGame(seed,60)
-  while(s.quarterIndex<q)s=post(s,choose(s,'balanced'))
+  while(s.quarterIndex<q && s.status==='playing')s=post(s,choose(s,'balanced'))
+  assert.equal(s.quarterIndex,q)
   return s
 }
-function officeAt(q,kind) {
-  const s=prefix(q), m=activeDirectives(own(s).org).find(d=>d.kind===kind && d.issued===q)
+function officeAt(q,kind,seed=42) {
+  const s=prefix(q,seed), m=activeDirectives(own(s).org).find(d=>d.kind===kind && d.issued===q)
   assert(m,kind+' issued at '+q)
   return {s,m}
 }
@@ -38,15 +39,20 @@ test('장사지원실 지시는 수퍼스와 구분되고, 수치·말투·발�
     s=post(s,choose(s,'balanced'))
   }
   const issued=own(s).org.directives.filter(d=>d.kind!=='budget')
-  assert(issued.every((m,i)=>!i||m.issued-issued[i-1].issued>=3))
-  assert.deepEqual([...new Set(issued.filter(d=>d.office).map(d=>d.kind))].sort(),
+  for(let i=1;i<issued.length;i++) {
+    const prior=s.history[issued[i].issued-1].accounts.sasung.groupClose
+    assert(issued[i].issued-issued[i-1].issued>=trustLevel(prior).requestInterval)
+  }
+  const other=prefix(13,41)
+  const requests=[...issued,...own(other).org.directives]
+  assert.deepEqual([...new Set(requests.filter(d=>d.office).map(d=>d.kind))].sort(),
     ['wageCap','bonusCap','waferCut','stockSale','researchFocus'].sort())
   assert(s.companies[1].org.directives.every(d=>!d.office))
   assert.deepEqual(restore(serialize(s)),s)
 })
 
 test('임금 상한은 Q3에 회신해도 Q4 실제 노사 합의로 판정하고, 동결을 강행한 실패에는 가점을 주지 않는다',()=>{
-  const {s,m}=officeAt(6,'wageCap'), rate=own(s).org.wageIndex
+  const {s,m}=officeAt(6,'wageCap',10), rate=own(s).org.wageIndex
   const preliminary=draft(s,m)
   preliminary.wageRaise=0
   const q4=post(s,preliminary)
@@ -82,7 +88,7 @@ test('성과급 지시는 연간 흑자에 대해 실제 확정된 금액으로 
 })
 
 test('제조 지시는 가동률 회신과 실제 투입을 검증하고 선행 WIP를 취소하지 않는다',()=>{
-  const {s,m}=officeAt(9,'waferCut'), d=draft(s,m)
+  const {s,m}=officeAt(8,'waferCut',23), d=draft(s,m)
   const noCut=post(s,d)
   assert.equal(record(noCut,m.id).status,'missed')
   d.policy.nandUtil=m.amount
@@ -112,7 +118,7 @@ test('지정 연구를 실제 집행해야 진척이 인정되며 수정은 같�
 })
 
 test('선택형 재고 실험의 회신·거절·만료는 실적을 만들지 않으며 할인과 실판매가 모두 있어야 이행한다',()=>{
-  const {s,m}=officeAt(48,'stockSale'), p=m.office.product
+  const {s,m}=officeAt(12,'stockSale',41), p=m.office.product
   assert.equal(refusalCost(m),0);assert.equal(silenceCost(m),0)
   const endorsed=draft(s,m), skip=draft(s,m,'reject'), silent=draft(s,m)
   delete silent.responses[m.id]
@@ -134,7 +140,7 @@ test('선택형 재고 실험의 회신·거절·만료는 실적을 만들지 �
 })
 
 test('큰 그룹 송금은 실제 가용현금과 두 통장에서만 정산된다',()=>{
-  const s=prefix(45), m=own(s).org.directives.find(m=>m.issued===45&&m.kind==='transfer')
+  const {s,m}=officeAt(23,'transfer',53)
   assert(m.amount>500 && m.amount<own(s).cash)
   const accepted=post(s,draft(s,m)), denied=post(s,draft(s,m,'reject'))
   assert.equal(accepted.history.at(-1).accounts.sasung.transfer,-m.amount)

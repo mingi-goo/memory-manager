@@ -1,6 +1,9 @@
 import type { Operations, OpsResult } from './operations.ts';
 import type { OrgState, PeopleFlow, LiquidityState } from './organization.ts';
 import type { World, MarketRow } from './market.ts';
+import type { Difficulty } from './difficulty.ts';
+import type { Leadership, ManagementRecord } from './leadership.ts';
+import type { RivalPlan } from './rival-planning.ts';
 
 export const PRODUCTS = ['DRAM', 'HBM', 'NAND'] as const;
 export type Product = typeof PRODUCTS[number];
@@ -20,6 +23,7 @@ export type Investment = 'fab' | 'packaging';
 export type Research = 'yield' | 'stack' | 'nand';
 export type Response = 'accept' | 'amend' | 'reject';
 export type Decision = {
+  plan?:RivalPlan;
   policy: Policy; investment: Investment | null; research: Research | null;
   investments?: Investment[]; researches?: Research[];
   responses: Record<string, Response>; wageRaise: number; bonusRate: number;
@@ -38,6 +42,8 @@ export function toggleProject(d:Decision, field:'investment'|'research', kind:st
   }
 }
 export type Company = {
+  leadership?:Leadership;
+  researchBoost?:number;
   id: string; name: string; active: boolean; cash: number; debt: number;
   ops: Operations; org: OrgState; policy: Policy; entryStage: number; subsidy: number; bias: number;
 };
@@ -45,6 +51,7 @@ export const baseDecision = (c: Company): Decision => ({
   policy: structuredClone(c.policy), investment: null, research: null, responses: {}, wageRaise: 3, bonusRate: 5
 });
 export type Account = {
+  management?:ManagementRecord;
   groupClose?:{trust:number;posture:string;budget:number;committed:number;
     officeRequests?:{kind:string;title:string;deadline:number;status:string;target:number;actual?:number;product?:Product;track?:Research}[]};
   people?:PeopleFlow; liquidity?:LiquidityState;
@@ -57,7 +64,7 @@ export type QuarterRecord = {
 };
 export type GameState = {
   schemaVersion:number; engineVersion:string; seed:number; quarterIndex:number;
-  campaignLength:32|60; legacyQuarters?:number; v04Quarters?:number; v041Quarters?:number;
-  status:'playing'|'complete'|'insolvent'; reason:string; companies:Company[]; world:World;
+  campaignLength:32|60; difficulty:Difficulty; v08Quarters?:number; legacyQuarters?:number; v04Quarters?:number; v041Quarters?:number; v05Quarters?:number; v07Quarters?:number;
+  status:'playing'|'complete'|'insolvent'|'dismissed'; reason:string; companies:Company[]; world:World;
   history:QuarterRecord[]; decisions:Decision[]; grants:{id:string;cash:number;reason:string}[];
 };

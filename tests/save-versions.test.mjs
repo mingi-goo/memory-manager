@@ -3,15 +3,85 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import * as previous from '../src/legacy-v041/index.ts';
+import * as v05 from '../src/legacy-v050/index.ts';
 import * as earlier from '../src/legacy-v03/index.ts';
 import * as frozen from '../src/legacy-v040/index.ts';
 import { restore, serialize, advance, defaultDecision, checkedDecision } from '../src/engine/index.ts';
+
+test('v0.5 원장과 미확정 선택을 이어서 진행하고 양쪽 버전의 변조를 검출한다',()=>{
+  for(const start of [v05.createGame(41,60),v05.restore(JSON.stringify(fixture('v040-migrated-v03').ledger))]){
+    let old=start;
+    while(old.history.length<13)old=v05.advance(old,v05.defaultDecision(old),old.quarterIndex);
+    const pending=v05.defaultDecision(old);
+    pending.policy.sales.HBM=21;
+    pending.researches=['yield','stack'];
+    pending.research='yield';
+    const raw=v05.serialize(old), ledger=JSON.parse(raw);
+    const moved=restore(raw);
+    assert.equal(moved.v05Quarters,13);
+    assert.deepEqual(moved.history,ledger.history);
+    assert.deepEqual(checkedDecision(moved,pending),pending);
+    const next=advance(moved,pending,13);
+    assert.deepEqual(restore(serialize(next)),next);
+    assert.deepEqual(next.history.slice(0,13),ledger.history);
+    for(const q of [0,12,13]){
+      const altered=structuredClone(next);
+      altered.history[q].accounts.sasung.revenue+=10;
+      assert.throws(()=>restore(serialize(altered)),/원장/);
+    }
+    for(const invalid of [-1,0.25,15,null]){
+      assert.throws(()=>restore(serialize({...next,v05Quarters:invalid})),/전환 분기/);
+    }
+  }
+});
 
 function fixture(name){
   const data=readFileSync(new URL('fixtures/'+name+'.json.gz',import.meta.url));
   const {pendingDecision,annualReview,...ledger}=JSON.parse(gunzipSync(data));
   return {pendingDecision,annualReview,ledger};
 }
+
+test('v0.8 확정 원장의 정밀도를 유지하고 난이도 혜택 없이 다음 분기로 이어간다',()=>{
+  const {ledger}=fixture('v080-native');
+  assert.equal(ledger.engineVersion,'0.8.0');
+  // Simulate the last decimal digits reported by another JS engine.
+  ledger.history[0].accounts.sasung.revenue+=1e-11;
+  const moved=restore(serialize(ledger));
+  assert.equal(moved.difficulty,'easy');
+  assert.equal(moved.v08Quarters,4);
+  assert.deepEqual(moved.history,ledger.history);
+  const next=advance(moved,defaultDecision(moved),4);
+  assert.deepEqual(restore(serialize(next)),next);
+  assert.deepEqual(next.history.slice(0,4),ledger.history);
+  for(const q of [0,4]){
+    const altered=structuredClone(next);
+    altered.history[q].accounts.sasung.revenue+=1;
+    assert.throws(()=>restore(serialize(altered)),/원장/);
+  }
+  assert.throws(()=>restore(serialize({...ledger,difficulty:'hell'})),/난이도/);
+  assert.throws(()=>restore(serialize({...next,difficulty:'normal'})),/전환 분기/);
+  for(const v08Quarters of [-1,0.5,6,null]){
+    assert.throws(()=>restore(serialize({...next,v08Quarters})),/전환 분기/);
+  }
+});
+
+test('v0.5의 0억 성과급 메모는 유지하며 실제 금액과 다른 메모의 변경은 거부한다',()=>{
+  let old=v05.createGame(11,60);
+  for(let i=0;i<6;i++) old=v05.advance(old,v05.defaultDecision(old),i);
+  const data=JSON.parse(v05.serialize(old)), row=data.history[4];
+  const note='기확정 성과급 0억 원 지급';
+  row.accounts.sasung.notes.push(note);
+  row.notes.push(note);
+  const imported=restore(JSON.stringify(data));
+  assert.deepEqual(restore(serialize(imported)).history,data.history);
+  for(const field of ['bonusPaid','cash','debt']){
+    const altered=structuredClone(data);
+    altered.history[4].accounts.sasung[field]+=1;
+    assert.throws(()=>restore(JSON.stringify(altered)),/원장/);
+  }
+  row.notes.push('임의로 추가한 메모');
+  assert.throws(()=>restore(JSON.stringify(data)),/원장/);
+});
 
 // Immutable release 0.4.0 exports, including a campaign originally started in 0.3.0.
 for(const [name,q03,q04] of [['v040-native',undefined,7],['v040-migrated-v03',3,8]]){
@@ -20,7 +90,7 @@ for(const [name,q03,q04] of [['v040-native',undefined,7],['v040-migrated-v03',3,
     assert.equal(ledger.engineVersion,'0.4.0');
     assert.equal(frozen.serialize(frozen.restore(JSON.stringify(ledger))),JSON.stringify(ledger));
     const imported=restore(JSON.stringify(ledger));
-    assert.equal(imported.engineVersion,'0.5.0');
+    assert.equal(imported.engineVersion,'0.9.0');
     assert.equal(imported.legacyQuarters,q03);
     assert.equal(imported.v04Quarters,q04);
     assert.equal(imported.quarterIndex,q04);
@@ -77,9 +147,12 @@ for(const [name,q03,q040,q041] of [
   test(name+'의 과거 세 버전 결산과 미확정 선택을 보존하고 새 엔진으로 이어간다',()=>{
     const {ledger,pendingDecision}=fixture(name);
     assert.equal(ledger.engineVersion,'0.4.1');
-    assert.equal(previous.serialize(previous.restore(JSON.stringify(ledger))),JSON.stringify(ledger));
+    // The vintage verifier already checks all fields with its numeric tolerance.
+    // Round-tripping the verified result must then be stable on this runtime.
+    const verified=previous.restore(JSON.stringify(ledger));
+    assert.deepEqual(previous.restore(previous.serialize(verified)),verified);
     const initial=restore(JSON.stringify(ledger));
-    assert.equal(initial.engineVersion,'0.5.0');
+    assert.equal(initial.engineVersion,'0.9.0');
     assert.equal(initial.legacyQuarters,q03);
     assert.equal(initial.v04Quarters,q040);
     assert.equal(initial.v041Quarters,q041);

@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import { createGame, advance } from '../src/engine/index.ts';
+import { createGame, advance } from '../src/legacy-v050/index.ts';
 import { choose, strategies } from '../tests/policies.mjs';
 
 const results = [];

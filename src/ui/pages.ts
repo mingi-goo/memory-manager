@@ -3,13 +3,15 @@ import { campaignScore } from './end-score.ts';
 import { finalScorecard } from './scorecard.ts';
 import type { GameState, Decision, Product, Investment } from '../engine/types.ts';
 import { quarterLabel, investmentsOf, researchesOf } from '../engine/types.ts';
-import { activeResearch, openOps } from '../engine/operations.ts';
-import { forecastMarket, projectSales } from '../engine/market.ts';
+import { activeResearch, openOps, researchTerms } from '../engine/operations.ts';
+import { forecastMarket, productQualification, projectSales } from '../engine/market.ts';
+import { RIVAL_PROFILES } from '../engine/rival-planning.ts';
+import { rivalWatch } from './rival-watch.ts';
 import { priceControls, productTabs, supplyControls, productionEstimate } from './dashboard-controls.ts';
 import { directivePreview } from './directives.ts';
 import { packagingSummary } from './operations-forecast.ts';
-import { constructionTrack, progressBar, progressRow, projectTracks, researchTrack } from './project-progress.ts';
-import { activeDirectives, officeText, outstandingAwards, isAnnualQuarter, payroll } from '../engine/organization.ts';
+import { constructionTrack, progressBar, progressRow, projectTracks, researchTrack, rolloutNotice } from './project-progress.ts';
+import { activeDirectives, officeText, trustLevel, directiveDetail, outstandingAwards, isAnnualQuarter, payroll } from '../engine/organization.ts';
 import { FAB_COST, PACKAGE_COST, RESEARCH_SPECS, FAB_INSTALLMENTS, PACKAGE_INSTALLMENTS, FACTORY, MAX_TECH, TECH_EFFECT } from '../engine/ops-config.ts';
 
 const PRODUCTS: Product[] = ['DRAM', 'HBM', 'NAND'];
@@ -52,28 +54,42 @@ function production(s:GameState,d:Decision,focus:Product) {
 
 function market(s:GameState,d:Decision,focus:Product) {
   const q=s.quarterIndex, w=s.world, last=s.history.at(-1)?.market, rows=s.history.map(h=>h.market);
-  const pricing=s.status==='playing'?priceControls(s,d,projectSales(s,d.policy.sales),projectSales(s,s.companies[0].policy.sales),focus):'';
+  const offers=s.status==='playing' ? projectSales(s,d.policy.sales) : null;
+  const plan=offers ? {policy:d.policy,starts:productionEstimate(s,d,offers).funded.starts} : undefined;
+  const pricing=offers?priceControls(s,d,offers,projectSales(s,s.companies[0].policy.sales),focus):'';
   const actual=productTabs(focus)+box('시장 거래가격',actualPriceStrip(s,focus))+pricing+box('제품별 수급',marketBalance(s,focus,d.policy.sales));
-  const predictions=s.status==='playing'?forecastMarket(w,s.companies,q,d.policy.sales).filter(f=>f.q>q && f.q<s.campaignLength):[];
-  const forecast=box('향후 기준가격 전망',predictions.length?table(['분기',...PRODUCTS],predictions.map(f=>[date(f.q),...PRODUCTS.map(p=>`${numeric(f.prices[p],2)} <span class="mm-small">(${numeric(f.low[p],2)}~${numeric(f.high[p],2)})</span>`)]),true)+note('각 칸은 기준 전망과 약세~강세 범위입니다. 현재까지 공개된 수급과 설비를 기준으로 계산합니다.'):empty('남은 캠페인 분기의 가격 전망이 없습니다.'));
+  const predictions=s.status==='playing'?forecastMarket(w,s.companies,q,d.policy.sales,plan).filter(f=>f.q>q && f.q<s.campaignLength):[];
+  const forecast=box('향후 기준가격 전망',predictions.length?table(['분기',...PRODUCTS],predictions.map(f=>[date(f.q),...PRODUCTS.map(p=>`${numeric(f.prices[p],2)} <span class="mm-small">(${numeric(f.low[p],2)}~${numeric(f.high[p],2)})</span>`)]),true)+note('각 칸은 기준 전망과 약세~강세 범위입니다. 자사는 이번 투입안과 기존 다이의 패키징 순서를 반영합니다. 이후 같은 가동률과 경쟁사의 직전 호가를 가정합니다.'):empty('남은 캠페인 분기의 가격 전망이 없습니다.'));
   const brandRows=s.companies.flatMap(c=>{
     const brand=last?.brandSales[c.id];
     const entry=c.entryStage===0?'준비 단계':c.entryStage===1?'범용 인증':c.entryStage===2?'모바일 인증':'고급 제품 인증';
     const action=c.active?`DRAM ${pct(c.policy.dramUtil)} · NAND ${pct(c.policy.nandUtil)}`:'진입 준비';
     const isNew=c.id==='hmtc'||c.id==='gxmt';
-    const state=c.active?(isNew?entry:'가동 중'):isNew&&c.entryStage===0?'진입 준비':'영업 중단';
+    const stopped=c.id==='sasung' && s.status==='insolvent';
+    const state=stopped?'영업 중단':c.active?(isNew?entry:'가동 중'):isNew&&c.entryStage===0?'진입 준비':'영업 중단';
     const group=c.org.groupName?`<br><span class="mm-small">${esc(c.org.groupName)} · ${esc(c.org.posture)}</span>`:'';
     const building=c.ops.projects.filter(x=>x.ready===null);
     const publicProject=building.length?building.map(x=>`${x.kind==='fab'?'팹':'패키징'} · ${date(q+(x.kind==='fab'?FAB_INSTALLMENTS.length:PACKAGE_INSTALLMENTS.length)-x.paidStages)}`).join('<br>'):'—';
-    const one=[esc(c.name)+group,esc(state),esc(c.active?action:'—'),publicProject,...PRODUCTS.map(p=>brand?amount(brand[p]):'—')];
+    const one=[esc(c.name)+group,esc(state),esc(c.active&&!stopped?action:'—'),publicProject,...PRODUCTS.map(p=>brand?amount(brand[p]):'—')];
     if(c.id!=='kynix')return [one];
     return [one,['Liquidigm','Kynix 자회사','SSD 영업','그룹 공용',...PRODUCTS.map(p=>last?.brandSales.liquidigm?amount(last.brandSales.liquidigm[p]):'—')]];
   });
-  const competitors=box('공급사와 브랜드 출하',table(['회사·브랜드','시장 상태','직전 생산정책','진행 공사·가동 예정',...PRODUCTS],brandRows,true)+note('출하량은 브랜드별 외부 판매입니다. Liquidigm의 NAND 출하량은 Kynix의 재고에서 배정됩니다.'));
+  const priorities:Record<string,string>={
+    kynix:'HBM 선점과 패키징 증설, Liquidigm을 통한 기업용 SSD 판매',
+    nanocron:'이익률과 현금 확보, 채산성 악화 시 조기 감산',
+    hioxia:'NAND 원가 절감과 대량 공급',
+    hmtc:'단계별 보조금으로 NAND 양산 확대와 저가 수주',
+    gxmt:'DRAM 인증과 양산을 거쳐 HBM 진입 시도',
+  };
+  const strategies=s.companies.filter(c=>RIVAL_PROFILES[c.id]).map(c=>
+    [esc(c.name),RIVAL_PROFILES[c.id].horizon+'분기',priorities[c.id]]);
+  const competitors=box('공급사와 브랜드 출하',table(['회사·브랜드','시장 상태','직전 생산정책','진행 공사·가동 예정',...PRODUCTS],brandRows,true)+note('출하량은 브랜드별 외부 판매입니다. Liquidigm의 NAND 출하량은 Kynix의 재고에서 배정됩니다.')+
+    '<details><summary>경쟁사별 투자 성향과 전망 기간</summary>'+table(['회사','전망 기간','운영 전략'],strategies,true)+'</details>');
   const eventRows=w.events.filter(e=>e.announced<=q && e.end>=q).map(e=>[esc(e.title),q<e.start?'예고':'진행 중',date(e.start),date(e.end),esc(e.description)]);
   const events=box('시장 사건',eventRows.length?table(['사건','상태','시작','마지막 적용','영향'],eventRows,true):empty('현재 예고되었거나 적용 중인 시장 사건이 없습니다.'));
   const records=rows.length?`<details><summary>분기별 시장 원장 펼치기 · ${rows.length}분기</summary>${table(['분기','제품','실제 ASP','수요','생산','판매 제시','실제 판매','재고'],rows.slice().reverse().flatMap(r=>PRODUCTS.map(p=>[date(r.q),p,r.noTrades.includes(p)?'거래 없음':numeric(r.prices[p],2),amount(r.demand[p]),amount(r.supply[p]),amount(r.offered[p]),amount(r.sold[p]),amount(r.inventory[p])])),true)}</details>`:empty('첫 분기 결산 후 실제 거래 내역이 쌓입니다.');
-  return title('시장 정보','제품별 수급과 경쟁사의 공급 계획을 확인합니다.',q)+actual+rivalPrices(s)+forecast+competitors+events+box('시장 이력',records);
+  return title('시장 정보','제품별 수급과 경쟁사의 공급 계획을 확인합니다.',q)+actual+rivalPrices(s)+
+    box('경쟁사 동향',rivalWatch(s))+forecast+competitors+events+box('시장 이력',records);
 }
 
 const facilityCost=(kind:Investment)=>kind==='fab'?FAB_COST:PACKAGE_COST;
@@ -129,16 +145,28 @@ function facilityOptions(s:GameState,d:Decision,compact=false) {
 }
 function researchOptions(s:GameState,d:Decision,compact=false) {
   const o=s.companies[0].ops, tracks=projectTracks(s,d);
+  const density=(p:Product)=>pct(100*TECH_EFFECT.bitsPerLevel[p]);
   return (['yield','stack','nand'] as const).map(kind=>{
-    const spec=RESEARCH_SPECS[kind], capped=o.tech[kind]>=MAX_TECH, selected=researchesOf(d).includes(kind);
-    const locked=activeResearch(o).some(r=>r.kind===kind), label=capped?'최고 단계':locked?'같은 과제 진행 중':selected?'연구안 선택 해제':'연구안 추가';
+    const spec=researchTerms(o,kind), capped=o.tech[kind]>=MAX_TECH, selected=researchesOf(d).includes(kind);
+    const current=activeResearch(o).find(r=>r.kind===kind);
+    const locked=!!current, label=capped?'최고 단계':locked?'같은 과제 진행 중':selected?'연구안 선택 해제':'연구안 추가';
     const effect=kind==='stack'
-      ?`신규 패키징 세대 +1 · 적층 수율 +${numeric(TECH_EFFECT.stackYieldPerLevel*100)}%p (상한 ${pct(TECH_EFFECT.maximumStackYield*100)})`
-      :`${kind==='yield'?'DRAM·HBM 다이':'NAND'} 신규 공정 세대 +1 · 기준 수율 +${numeric(TECH_EFFECT.incumbentYieldPerLevel*100)}%p (인력·상한 적용)`;
-    const limits=compact?`<p class="mm-small">${cash(spec.cost)} · 단독 최소 ${spec.minQuarters}분기</p>`:
-      kv('연구 예산',cash(spec.cost))+kv('단독 수행 최소 기간',spec.minQuarters+'분기');
+      ?`신규 패키징 세대 +1 · 고급 HBM 인증 경쟁력 향상 · 적층 수율 +${numeric(TECH_EFFECT.stackYieldPerLevel*100)}%p (상한 ${pct(TECH_EFFECT.maximumStackYield*100)})`
+      :`${kind==='yield'?'DRAM·HBM 다이':'NAND'} 신규 공정 세대 +1 · 초기 대비 웨이퍼당 산출량 ${kind==='yield'?'DRAM +'+density('DRAM')+', HBM 다이 +'+density('HBM'):'NAND +'+density('NAND')} · 기준 수율 +${numeric(TECH_EFFECT.incumbentYieldPerLevel*100)}%p (인력·상한 적용)`;
+    const qualification=productQualification(s.companies,s.companies[0],kind==='yield'?'DRAM':kind==='stack'?'HBM':'NAND');
+    const cost=current?.total??spec.cost, duration=current?.minQuarters??spec.minQuarters;
+    const limits=capped?'':compact?`<p class="mm-small">총 ${cash(cost)} · 단독 최소 ${duration}분기</p>`:
+      kv('연구 예산',cash(cost))+kv('단독 수행 최소 기간',duration+'분기');
+    const funding=current ? `잔여 연구비 ${cash(cost-current.paid)}` : `착수 필요액 ${cash(cost/duration)}`;
+    const review=!current || current.reviewed===false ? ` · 1분기 지연 확률 ${pct(100*spec.delayRisk)}` : '';
+    const risk=capped?'':`<p class="mm-small">${funding}${review}</p>
+      <p class="mm-small">완료 후 고객 인증 ${spec.qualificationQuarters}분기 · 초기 수율 −${numeric(spec.initialLoss*100)}%p, 다음 분기 절반, 3분기째 정상화</p>`;
+    const rollout=rolloutNotice(o,kind);
     return `<div class="mm-decision ${selected?'mm-picked':''}"><h3>${esc(spec.title)}</h3>
-      ${compact?'':`<p class="mm-small">현재 기술 ${o.tech[kind]} / ${MAX_TECH}단계</p>`}${limits}<p class="mm-small">${esc(effect)}</p>
+      <p class="mm-small">현재 기술 ${o.tech[kind]} / ${MAX_TECH}단계</p>${limits}${risk}
+      ${capped?'':`<p class="mm-small">${esc(effect)}</p>`}
+      <p class="mm-small">당사 인증 ${qualification.generation}세대 · 업계 최고 ${qualification.frontier}세대 · 입찰 가능 수요 ${pct(100*qualification.eligibleDemand)}</p>
+      ${rollout?`<p class="mm-small"><b>${rollout}</b></p>`:''}
       <div class="mm-actions">${picker('research',kind,label,selected,s.status!=='playing'||locked||capped)}</div>
       ${tracks.filter(t=>t.kind===kind).map(t=>progressRow(t,'card')).join('')}</div>`;
   }).join('');
@@ -153,7 +181,7 @@ export function investmentDialog(s:GameState,d:Decision) {
     ${help('복수 선택 후 분기를 확정하세요. 기존 공사비를 낸 뒤 설비는 선택 순서대로 착공합니다. 서로 다른 연구는 연구 인력을 나누어 병행합니다.')}
     <section><h3>설비 착공</h3>${budgetOverview(s,d)}
     <div class="mm-grid">${facilityOptions(s,d,true)}</div></section>
-    <section><h3>연구 착수</h3>
+    <section><h3>연구 착수</h3>${note('진척률 50% 이후 시제품을 한 번 검증합니다. 재검증에는 1분기가 더 걸리며 총연구비는 같습니다. 새 세대 인증 전에는 기존 인증으로 입찰합니다.')}
     <div class="mm-grid3">${researchOptions(s,d,true)}</div></section></div>`;
   return {title:'설비 투자와 기술 연구',body,foot:'<button type="button" class="primary" data-action="close">선택 내용 확인</button>'};
 }
@@ -174,7 +202,8 @@ function investment(s:GameState,d:Decision) {
   const projects=box('건설 및 투자 약정',projectRows.length?table(['사업','착공','상태','납부 누계','잔여 약정','가동 예정·실적','누적 지연'],projectRows,true)+
     note('가동 예정일은 남은 공사비를 제때 지급했을 때의 일정입니다. 지급이 밀린 분기만큼 투자와 첫 출하가 늦어집니다.'):empty('진행 중인 설비 투자가 없습니다.'));
   const research=box('기술 연구',`<div class="mm-grid3">${researchOptions(s,d)}</div>`+
-    note('한 번에 서로 다른 과제 3종을 연구할 수 있습니다. 설비 투자와 기존 연구비를 반영한 뒤 예산이 있는 과제부터 신청 순서대로 시작합니다. 병행 과제는 연구 인력을 나눕니다. 연구 완료 후 신규 로트에 새 세대와 수율을 적용하며 진행 중인 로트는 투입 당시 사양으로 완성됩니다.')+note('Sasung Electonics는 세 제품의 판매 자격을 보유합니다. 후발업체는 수율·생산 경험과 공정 연구 수준에 따라 범용에서 모바일·고급 제품으로 진입합니다.'));
+    note('진척률 50% 이후 시제품을 한 번 검증합니다. 재검증 분기에는 해당 연구비를 다음 분기로 미루고 진척률을 유지합니다. 새 세대 인증이 끝날 때까지 기존 인증으로 입찰합니다.')+
+    note('한 번에 서로 다른 과제 3종을 연구할 수 있습니다. 설비 투자와 기존 연구비를 반영한 뒤 예산이 있는 과제부터 신청 순서대로 시작합니다. 병행 과제는 연구 인력을 나눕니다. 연구 완료 후 신규 로트에 새 세대와 수율을 적용하며 진행 중인 로트는 투입 당시 사양으로 완성됩니다.')+note('공정이 뒤처지면 판매 가능한 고객군이 줄어듭니다. 시장 정보에서 제품별 판매 자격을 확인하세요. 후발업체는 수율·생산 경험과 공정 연구 수준에 따라 범용에서 모바일·고급 제품으로 진입합니다.'));
   return title('투자·연구','생산능력을 늘리고 공정 수율을 개선합니다.',q)+`<div class="mm-grid">${draft}${fiscal}</div>`+spending+projects+research;
 }
 const directiveStatus:Record<string,string>={open:'응답 대기',accepted:'수용',revised:'수정안 채택',rejected:'거절',met:'이행 완료',missed:'미이행',expired:'만료'};
@@ -187,7 +216,7 @@ function inbox(s:GameState,d:Decision) {
     const stateText=pending?`${replyLabels[pick]} 선택 · 확정 대기`:directiveStatus[x.status];
     return `<button type="button" class="mm-directive" data-action="directives" data-id="${esc(x.id)}">
       <span class="mm-inline"><strong>${esc(x.title)}</strong>${chip(x.hard?'승인 조건':x.office?.optional?'선택 제안':'권고 목표',x.hard?'mm-warning-chip':'')}</span>
-      <span class="mm-directive-detail">${esc(x.detail)}</span>
+      <span class="mm-directive-detail">${esc(directiveDetail(x))}</span>
       <span class="mm-directive-date">${date(x.issued)} 발행 · ${date(x.deadline)} 기한</span>
       <span class="mm-directive-foot"><span>${esc(stateText)}</span><span>${x.status==='open'&&!stop?(pick?'선택한 회신 보기':'내용과 회신안 보기'):'처리 내용 보기'}</span></span></button>`;
   }).join('');
@@ -196,14 +225,15 @@ function inbox(s:GameState,d:Decision) {
   const prior=completed.length?`<details><summary>종료된 지시 ${completed.length}건</summary>${table(['지시','기한','처리 결과'],completed.map(x=>[
     `<button type="button" class="mm-text-link" data-action="directives" data-id="${esc(x.id)}">${esc(x.title)}</button>`,
     date(x.deadline),esc(directiveStatus[x.status])]))}</details>`:'';
-  const groupStats=box('그룹 현황',kv('그룹 기조',org.posture)+kv('연간 투자 승인 한도',cash(org.budget))+kv('연간 투자 약정액',cash(org.committed))+kv('그룹 가용 자금',cash(org.treasury))+prior);
+  const level=trustLevel(org);
+  const groupStats=box('그룹 현황',kv('경영 권한',level.label)+note(level.description)+kv('그룹 기조',org.posture)+kv('연간 투자 승인 한도',cash(org.budget))+kv('연간 투자 약정액',cash(org.committed))+kv('그룹 가용 자금',cash(org.treasury))+prior);
   const people=org.workforce, flow=people.lastFlow;
   const staffing=flow ? kv('이번 분기 채용 / 유출',`${numeric(flow.hires)}명 / ${numeric(flow.exits)}명`)+
     kv('숙련 인력 / 전체 인력',`${numeric(flow.skilled)}명 / ${numeric(flow.closing)}명`)+
     kv('보상 매력도 · 당사 / 동종사',`${numeric(flow.offer,1)} / ${numeric(flow.peerOffer,1)}`)+
     kv('생산인력 충족 효과 / 연구 속도',`${pct(flow.capacityFactor*100)} / ${pct(flow.researchFactor*100)}`) :
     people.migrated?note('이전 버전의 결산에는 채용·유출 인원이 기록되지 않았습니다.'):kv('취임 시 인원',numeric(people.headcount)+'명');
-  const hr=box('인력 현황',staffing+kv('분기 급여',cash(payroll(c)))+kv('기본 임금지수',numeric(org.wageIndex,1))+kv('직원 사기',numeric(org.morale,1)+' / 100')+kv('노사 상태',org.conflict?'협상 갈등':'안정')+note('동종사 대비 임금과 성과급 지급 실적은 채용·이탈에 영향을 줍니다. 숙련 인력은 생산 수율과 연구 진척에 반영됩니다.'));
+  const hr=box('인력 현황',staffing+kv('분기 급여',cash(payroll(c)))+kv('기본 임금지수',numeric(org.wageIndex,1))+kv('직원 사기',numeric(org.morale,1)+' / 100')+kv('노사 긴장도',numeric(org.laborTension??0)+' / 100')+kv('노사 상태',org.conflict?'협상 갈등':'합의 유지')+kv('노사 갈등에 따른 생산 차질',pct(100*(flow?.slowdown??0)))+note('동종사 대비 임금과 성과급 지급 실적은 채용·이탈에 영향을 줍니다. 숙련 인력은 생산 수율과 연구 진척에 반영됩니다.'));
 
   const annual=isAnnualQuarter(q)&&!stop;
   const pay=annual?kv('다음 해 기본 임금 인상 제안',pct(d.wageRaise))+kv('올해 성과급 지급률 제안',pct(d.bonusRate))+
@@ -251,7 +281,7 @@ function ledger(s:GameState) {
   const changes=valuation?kv('제품별 재고 평가비용',PRODUCTS.map(p=>`${p} ${cash(valuation[p])}`).join(' · ')):'';
   const nonCash=kv('재고 평가비용 (음수는 환입)',revaluation===null?'기록 없음':cash(revaluation))+changes+
     kv('설비 감가상각 발생액 (비현금)',cash(op.depreciation))+note('감가상각은 생산원가와 유휴 비용에 배분됩니다. 재고 평가비용과 감가상각에는 당기 현금 지급이 없습니다.');
-  const finance=box('손익 원장',kv('외부 매출',cash(a.revenue))+kv('매출원가',cash(a.cogs))+kv('분기 급여',cash(a.payroll))+kv('연구비',cash(op.researchCash))+kv('유휴 비용',cash(op.idleExpense))+kv('성과급 차감 전 영업이익',cash(a.preBonusProfit))+kv('당기 확정 성과급',cash(a.bonusExpense))+kv('영업이익',cash(a.operatingProfit))+nonCash);
+  const finance=box('손익 원장',kv('외부 매출',cash(a.revenue))+kv('매출원가',cash(a.cogs))+kv('분기 급여',cash(a.payroll))+kv('연구비',cash(op.researchCash))+kv('유휴 비용',cash(op.idleExpense))+kv('재고 보관비',cash(op.carryingCash))+kv('성과급 차감 전 영업이익',cash(a.preBonusProfit))+kv('당기 확정 성과급',cash(a.bonusExpense))+kv('영업이익',cash(a.operatingProfit))+nonCash);
   const treasury=box('현금흐름',kv('기초 현금',cash(a.openingCash))+kv('영업현금흐름',cash(a.opCash))+kv('설비 투자 지출',cash(op.capex))+kv('그룹 이전 순유입',cash(a.transfer))+kv('지원금 수입',cash(a.subsidy))+kv('신규 차입 / 상환',`${cash(a.borrowed)} / ${cash(a.repaid)}`)+kv('이자 지급',cash(a.interest))+kv('기말 현금',cash(a.cash)));
   const past=s.history.slice().reverse().map(r=>{
     const hist=s.decisions[r.q],b=r.accounts[c.id];
@@ -298,7 +328,7 @@ function report(s:GameState) {
   const left=kv('잔여 설비 투자 약정',cash(remaining))+kv('진행 연구 잔여 예산',cash(activeResearch(o).reduce((sum,r)=>sum+Math.max(0,r.total-r.paid),0)))+kv('미지급 성과급',cash(outstandingAwards(org)))+kv('차기 임금 약정',award && !award.applied?`+${award.year+1}년 · 지수 ${numeric(award.nextWage,1)}${award.agreed?' · 합의':' · 동결'}`:'미적용 약정 없음');
   const tech=(Object.keys(RESEARCH_SPECS) as (keyof typeof RESEARCH_SPECS)[]).map(k=>kv(RESEARCH_SPECS[k].title,`${o.tech[k]}단계`)).join('')+activeResearch(o).map(r=>progressRow(researchTrack(r),'inspector')).join('');
   const head=title('캠페인 성과표',s.reason || (s.status==='complete'?`${s.campaignLength}분기 경영을 마쳤습니다.`:'지급 의무를 이행할 수 없어 경영을 종료했습니다.'),q);
-  const balance=box(s.status==='complete'?`${s.campaignLength}분기 완주`:'지급불능 종료',facts([['완료 분기',`${s.history.length} / ${s.campaignLength}`],['현금',cash(c.cash)],['누적 영업현금',cash(cum)],['부채',cash(c.debt)]]));
+  const balance=box(s.status==='complete'?`${s.campaignLength}분기 완주`:s.status==='dismissed'?'CEO 해임':'지급불능 종료',facts([['완료 분기',`${s.history.length} / ${s.campaignLength}`],['현금',cash(c.cash)],['누적 영업현금',cash(cum)],['부채',cash(c.debt)]]));
   const h=handoverMetrics(s);
   let handover='';
   if(h) {

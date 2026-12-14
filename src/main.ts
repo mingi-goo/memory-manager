@@ -3,8 +3,11 @@ import type { Decision, GameState, Product } from './engine/types.ts';
 import { toggleProject, PRODUCTS } from './engine/types.ts';
 import { resultsBoard } from './ui/results-board.ts';
 import { mountNewsTicker } from './ui/market-news.ts';
-import { recommendedSales } from './ui/dashboard-controls.ts';
+import { rivalWatch } from './ui/rival-watch.ts';
+import { recommendedSales, objectiveNames, priceObjective } from './ui/dashboard-controls.ts';
 import { OPENING_SEED } from './engine/scenario.ts';
+import { DIFFICULTIES, isDifficulty } from './engine/difficulty.ts';
+import { campaignSetup, seedButton, randomSeed, parseSeed } from './ui/campaign-setup.ts';
 import { activeDirectives, isAnnualQuarter } from './engine/organization.ts';
 import { renderPage, investmentDialog } from './ui/pages.ts';
 import type { Facility } from './ui/campus.ts';
@@ -141,7 +144,7 @@ function render(){
   const c=state.companies[0],ready=state.status==='playing',q=state.quarterIndex;
   const nav=groups.map(([name,items])=>`<div class="nav-group"><p class="side-label">${name}</p>${items.map(([id,ico,label])=>`<button data-page="${id}" ${page===id?'aria-current="page"':''}>${icon(ico,18)}${label}${id==='inbox'&&activeDirectives(c.org).length?`<small class="side-count">${activeDirectives(c.org).length}</small>`:''}</button>`).join('')}</div>`).join('');
   app.innerHTML=`<div class="app-shell ${mobile?'menu-open':''}"><button class="shade" data-action="menu" aria-label="메뉴 닫기"></button><aside class="sidebar"><button class="wordmark" data-page="home" aria-label="Memory Manager 홈"><img class="mark" src="./assets/favicon.svg" alt=""><span><b>Memory Manager</b><small>메모리 회사 타이쿤</small></span></button><div class="company"><i class="company-logo">${icon('building',19)}</i><div><b>Sasung Electonics</b><small>최고경영자 · CEO</small></div></div><nav aria-label="경영 메뉴">${nav}${!ready?`<div class="nav-group"><button data-page="report" ${page==='report'?'aria-current="page"':''}>${icon('flag')}성과표</button></div>`:''}</nav><div class="side-foot"><div class="campaign-label"><span>캠페인 진행률</span><b>${state.history.length} / ${state.campaignLength}</b></div><div class="campaign-track"><i style="width:${100*state.history.length/state.campaignLength}%"></i></div><button class="guide-button" data-action="guide">${icon('help',17)} 경영 가이드</button></div></aside>
-  <div class="workspace"><header class="topbar"><div class="crumb"><button class="mobile-menu icon-btn" data-action="menu" aria-label="경영 메뉴 열기" aria-expanded="${mobile}">${icon('menu')}</button><span class="optional">${icon('home',15)}</span><span class="optional">경영실</span><span class="optional">/</span><b>${names[page]}</b></div><div class="bar-actions"><span class="top-quarter">${quarterLabel(q)}</span><span class="seed">SEED ${state.seed}</span><i class="bar-rule"></i><button class="outline" data-action="saves">${icon('disk',15)} 저장 관리</button>${ready?`<button class="primary" data-action="advance" data-q="${q}">${icon('play',14)} 분기 확정</button>`:`<button class="primary" data-action="new-game">${icon('new',15)} 새 게임</button>`}</div></header>
+  <div class="workspace"><header class="topbar"><div class="crumb"><button class="mobile-menu icon-btn" data-action="menu" aria-label="경영 메뉴 열기" aria-expanded="${mobile}">${icon('menu')}</button><span class="optional">${icon('home',15)}</span><span class="optional">경영실</span><span class="optional">/</span><b>${names[page]}</b></div><div class="bar-actions"><span class="top-quarter">${quarterLabel(q)}</span>${seedButton(state)}<i class="bar-rule"></i><button class="outline" data-action="saves" aria-label="저장 관리" title="저장 관리">${icon('disk',15)}<span>저장 관리</span></button>${ready?`<button class="primary" data-action="advance" data-q="${q}">${icon('play',14)} 분기 확정</button>`:`<button class="primary" data-action="new-game">${icon('new',15)} 새 게임</button>`}</div></header>
   <div class="content" id="content" tabindex="-1">${page==='home'?dashboard(state,draft,mode,activeProduct,facility):renderPage(page,state,draft,activeProduct)}</div></div></div>`;
   mountNewsTicker(app);
   app.setAttribute('aria-busy','false');
@@ -172,9 +175,9 @@ async function showSaves(){
       if(items.length)backups='<p>교체 전 자동 저장 원본</p>'+items.map(b=>`<button class="dialog-row" data-action="download-backup" data-key="${esc(b.key)}">${icon('download')}<span>${esc(new Date(b.time).toLocaleString('ko-KR'))}<small>교체 전 원본 JSON 내려받기</small></span></button>`).join('');
     }catch{backups='<p>보관한 원본 목록을 읽을 수 없습니다.</p>'}
   }
-  dialog('저장 관리',`<p>${quarterLabel(state.quarterIndex)} · 시드 ${state.seed} · ${esc(saveStatus)}</p><div class="dialog-rows">
+  dialog('저장 관리',`<p>${quarterLabel(state.quarterIndex)} · 시드 ${state.seed} · ${DIFFICULTIES[state.difficulty].label} · ${esc(saveStatus)}</p><div class="dialog-rows">
   <button class="dialog-row" data-action="export">${icon('download')}<span>JSON 내보내기<small>진행 상태와 확정 전 결정까지 파일에 담습니다.</small></span></button>
-  <button class="dialog-row" data-action="import">${icon('upload')}<span>JSON 가져오기<small>시드와 결정 기록을 검증한 후 복원합니다.</small></span></button>
+  <button class="dialog-row" data-action="import">${icon('upload')}<span>JSON 가져오기<small>시드·난이도와 결정 기록을 검증한 후 복원합니다.</small></span></button>
   <button class="dialog-row" data-action="new-game">${icon('new')}<span>새 게임<small>32분기 또는 60분기 캠페인을 시작합니다.</small></span></button>${backups}</div>${replayPreferenceControl()}`);
 }
 async function replaceCampaign(s:GameState,d:Decision,review:AnnualReview|null,step:string|null) {
@@ -192,10 +195,34 @@ async function replaceCampaign(s:GameState,d:Decision,review:AnnualReview|null,s
     return true;
   }finally{locked=false}
 }
-function newSetup(){
-  const seed=crypto.getRandomValues(new Uint32Array(1))[0];
-  dialog('새 게임',`<p>Sasung Electonics의 CEO로 취임합니다. 같은 시드와 같은 선택으로 캠페인을 재현할 수 있습니다.</p><label>게임 시드<input id="seed-input" type="number" inputmode="numeric" min="0" max="4294967295" step="1" value="${seed}"></label><label>캠페인 길이<select id="campaign-length"><option value="32" selected>32분기 · 8년</option><option value="60">60분기 · 15년</option></select></label><p>${temporary?'임시 게임의 현재 진행을 교체합니다. 보관할 게임은 먼저 JSON으로 내보내세요.':'현재 자동 저장은 원본으로 보관하고 새 캠페인을 시작합니다.'}</p><div class="dialog-error" role="alert"></div>`,`<button class="outline" data-action="saves">돌아가기</button><button class="primary" data-action="start">캠페인 시작</button>`);
+function newSetup(editing=false){
+  if(locked)return;
+  const view=campaignSetup(state,editing,temporary);
+  dialog(view.title,view.body,view.foot);
+  if(editing)modal.querySelector<HTMLInputElement>('#seed-input')!.select();
 }
+function seedError(message=''){
+  const input=modal.querySelector<HTMLInputElement>('#seed-input')!;
+  input.setAttribute('aria-invalid',String(!!message));
+  modal.querySelector('#seed-error')!.textContent=message;
+  if(message)input.focus();
+}
+modal.addEventListener('submit',async event=>{
+  event.preventDefault();
+  const form=event.target;
+  if(!(form instanceof HTMLFormElement)||form.id!=='campaign-setup'||locked)return;
+  const seed=parseSeed(form.querySelector<HTMLInputElement>('#seed-input')!.value);
+  if(seed===null){seedError('0부터 4294967295까지의 정수를 입력하세요.');return}
+  const difficulty=new FormData(form).get('difficulty');
+  if(!isDifficulty(difficulty))return;
+  const length=form.querySelector<HTMLSelectElement>('#campaign-length')!.value==='60'?60:32;
+  try{
+    const next=createGame(seed,length,difficulty);
+    await replaceCampaign(next,defaultDecision(next),null,'welcome');
+  }catch(error){
+    dialog('새 게임을 시작하지 못했습니다','<p>'+esc((error as Error).message)+'</p>');
+  }
+});
 function applyPolicy(input:HTMLInputElement){
   const key=input.dataset.policy!,v=Number(input.value);
   if(key==='wageRaise'||key==='bonusRate') draft[key]=v;
@@ -239,12 +266,17 @@ async function settleQuarter(expected:number){
 }
 document.addEventListener('input',e=>{
   const t=e.target as HTMLInputElement;
+  if(t.id==='seed-input'){seedError();return}
   if(t.matches('[data-policy]')&&state.status==='playing'){
     applyPolicy(t);livePreview();
   }
 });
 document.addEventListener('change',e=>{
   const t=e.target as HTMLInputElement;
+  if(t.name==='difficulty' && isDifficulty(t.value)){
+    modal.querySelector('#level-info')!.textContent=DIFFICULTIES[t.value].description;
+    return;
+  }
   if(t.matches('[data-replay-mode]')){
     setReplayPreference(t.value);return;
   }
@@ -287,14 +319,15 @@ document.addEventListener('click',async e=>{
       selectFacility(button.dataset.campusBuilding as Facility);
       return;
     }
+    if(action==='view-rivals'){dialog('경쟁사 동향',`<div class="mm-page">${rivalWatch(state)}</div>`);return}
     if(action==='view-results'){showResults(Number(button.dataset.q),button.dataset.scope==='year'?'year':'quarter');return}
     if(button.dataset.recommend && state.status==='playing'){
       if(button.getAttribute('aria-disabled')==='true')return;
-      const target=button.dataset.recommend, objective=button.dataset.objective==='grossProfit'?'grossProfit':'revenue';
+      const target=button.dataset.recommend, objective=priceObjective(button.dataset.objective);
       const prices=recommendedSales(state,objective);
       for(const product of PRODUCTS)if(target==='all'||target===product)draft.policy.sales[product]=prices[product];
       updateDraftChoice();
-      toast(`${target==='all'?'세 제품':target} 판매가에 ${objective==='grossProfit'?'매출총이익':'매출'} 최대안을 반영했습니다.`);return;
+      toast(`${target==='all'?'세 제품':target} 판매가에 ${objectiveNames[objective]}안을 반영했습니다.`);return;
     }
     if(action==='annual'){showAnnual('plan');return}
     if(action==='directives'){showDirectives(id);return}
@@ -344,12 +377,11 @@ document.addEventListener('click',async e=>{
     if(action==='temporary'&&recovery?.original===null){recovery=null;temporary=true;saveStatus='임시 게임 · JSON으로 직접 저장';close();changeTutorial('welcome',false);return}
     if(action==='saves'){await queue;await showSaves();return}
     if(action==='new-game'){newSetup();return}
-    if(action==='start'){
-      const f=modal.querySelector<HTMLInputElement>('#seed-input')!;
-      if(!f.value || !f.checkValidity()){modal.querySelector('.dialog-error')!.textContent='0~4294967295 사이의 정수를 입력하세요.';return}
-      const length=modal.querySelector<HTMLSelectElement>('#campaign-length')?.value==='60'?60:32;
-      const next=createGame(Number(f.value),length);
-      await replaceCampaign(next,defaultDecision(next),null,'welcome');
+    if(action==='change-seed'||action==='intro-setup'){newSetup(true);return}
+    if(action==='random-seed'){
+      const input=modal.querySelector<HTMLInputElement>('#seed-input')!;
+      input.value=String(randomSeed(parseSeed(input.value)));
+      seedError();
       return;
     }
     if(action==='export'){
@@ -370,7 +402,7 @@ fileInput.addEventListener('change',async()=>{
   try{
     if(f.size>16*1024*1024)throw Error('저장 파일 크기가 16MB를 초과합니다.');
     pendingFile=unpack(await f.text());const s=pendingFile.s;
-    dialog('저장 게임 복원',`<p>시드 ${s.seed} · ${quarterLabel(s.quarterIndex)} · ${s.history.length}분기 결산 기록을 검증했습니다. ${temporary?'임시 게임을 이 진행으로 교체합니다.':'기존 자동 저장은 원본으로 보관하고 이 게임으로 교체합니다.'}</p>`,`<button class="outline" data-action="close">취소</button><button class="primary" data-action="restore-file">복원하기</button>`);
+    dialog('저장 게임 복원',`<p>시드 ${s.seed} · ${DIFFICULTIES[s.difficulty].label} · ${quarterLabel(s.quarterIndex)} · ${s.history.length}분기 결산 기록을 검증했습니다. ${temporary?'임시 게임을 이 진행으로 교체합니다.':'기존 자동 저장은 원본으로 보관하고 이 게임으로 교체합니다.'}</p>`,`<button class="outline" data-action="close">취소</button><button class="primary" data-action="restore-file">복원하기</button>`);
   }catch(e){pendingFile=null;dialog('가져오기 실패','<p>'+esc((e as Error).message)+'</p><p>선택한 파일과 기존 자동 저장을 그대로 보관했습니다.</p>',`<button class="outline" data-action="import">다른 파일 선택</button><button class="primary" data-action="close">돌아가기</button>`)}
 });
 modal.addEventListener('cancel',event=>{event.preventDefault();dismiss()});

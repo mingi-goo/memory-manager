@@ -10,6 +10,7 @@ export const PEOPLE = {
 
 export const MANDATE = {
   openingTrust: 66,
+  lossReviewQuarters: 4,
   reserveFloor: 250,
   supportBelow: 600,
   transferAbove: 6000,
@@ -21,7 +22,7 @@ export const MANDATE = {
 export const STAFF: Record<string, [number, number]> = {
   // Base quarterly salary bill, then the total committed external credit facility.
   sasung: [165, 4600], kynix: [140, 3700], nanocron: [115, 3100],
-  hioxia: [62, 1750], hmtc: [35, 1000], gxmt: [35, 1000],
+  hioxia: [62, 1750], hmtc: [19, 1000], gxmt: [33, 1000],
 };
 
 export const LABOR = {
@@ -30,6 +31,8 @@ export const LABOR = {
   initialQuarterlyTraining: 0.19, campusHireLimit: 0.045, expansionStaffWeight: 0.55,
   bonusEarnedWeight: 0.25, bonusPaidWeight: 0.75,
   arrearsPenalty: 0.04, stressLimit: 4,
+  tensionPerDispute: 18, tensionPerArrears: 6, tensionRecovery: 4,
+  slowdownThreshold: 35, maximumSlowdown: 0.15,
 } as const;
 
 // Optional experiments and operating requests share the single non-budget inbox slot.

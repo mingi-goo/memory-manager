@@ -52,6 +52,7 @@ test('감산 두 분기 후 제조 발언과 완료된 연구의 착수 시점�
   assert.equal(research.topic,'completed-yield');
   assert.match(research.speech,/\+0년 1분기에 착수/);
   assert.match(research.evidence,/100%/);
+  assert.match(research.speech,/고객 인증에 2분기/);
 });
 
 test('반복되는 안건은 기록에 남고 주요 발언은 교대한다. 비교하는 재고는 해당 분기 기록이다',()=>{

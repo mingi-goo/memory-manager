@@ -1,5 +1,6 @@
 import type { GameState } from '../engine/types.ts';
 import { quarterLabel } from '../engine/types.ts';
+import { DIFFICULTIES } from '../engine/difficulty.ts';
 import { campaignMetrics } from '../engine/campaign-metrics.ts';
 import type { EndFirm } from '../engine/campaign-metrics.ts';
 export { campaignMetrics } from '../engine/campaign-metrics.ts';
@@ -16,7 +17,7 @@ const chart='<svg viewBox="0 0 24 24" aria-hidden="true" shape-rendering="crispE
 // A restored archive may include quarters settled with more than one engine.
 function ledgerVersions(s:GameState) {
   const ends:[string,number|undefined][]=[
-    ['0.3.0',s.legacyQuarters],['0.4.0',s.v04Quarters],['0.4.1',s.v041Quarters],[s.engineVersion,s.history.length],
+    ['0.3.0',s.legacyQuarters],['0.4.0',s.v04Quarters],['0.4.1',s.v041Quarters],['0.5.0',s.v05Quarters],['0.7.0',s.v07Quarters],['0.8.0',s.v08Quarters],[s.engineVersion,s.history.length],
   ];
   const segments:{version:string;count:number}[]=[];
   let start=0;
@@ -31,7 +32,7 @@ function ledgerVersions(s:GameState) {
 
 export function campaignScore(s:GameState):string {
   const b=campaignMetrics(s),own=b.own;
-  const stopped=s.status==='insolvent';
+  const stopped=s.status==='insolvent'||s.status==='dismissed';
   const headline=stopped?'경영 중단 · 성과 기록':s.status==='playing'?'현재까지의 경영 성적':own.profit< -EPS?'완주 · 누적 적자':own.profit>EPS?'완주 · 누적 흑자':'완주 · 손익분기';
   const winner=s.status==='complete'&&own.rank===1&&own.profit>EPS;
   const card=(label:string,value:string,detail:string)=>`<div class="mm-score-card"><span>${esc(label)}</span><strong>${esc(value)}</strong><small>${esc(detail)}</small></div>`;
@@ -47,7 +48,7 @@ export function campaignScore(s:GameState):string {
     <p class="mm-note">격차가 양수이면 가장 높은 누적 영업이익을 낸 경쟁사보다 앞섭니다. 영업이익률은 회사 규모 차이를 함께 살펴보는 지표입니다.</p>
     <div class="mm-table-scroll" tabindex="0" role="region" aria-label="전체 회사 누적 경영 성적"><table class="mm-table mm-table--wide mm-score-table"><thead><tr><th scope="col">회사</th><th scope="col">영업이익 순위</th><th scope="col">누적 영업이익</th><th scope="col">누적 매출</th><th scope="col">영업이익률</th><th scope="col">종료 시점 상태</th></tr></thead><tbody>${rows}</tbody></table></div>
     <p class="mm-note">영업이익률 = 누적 영업이익 ÷ 누적 매출. 주요 2사는 Kynix·Nanocron이며 두 회사의 이익과 매출을 각각 합산해 비교합니다. Liquidigm은 Kynix 그룹에 포함됩니다. 첫 판매 전 후발업체는 순위에서 제외하고, 판매를 시작하면 준비 기간의 손익도 모두 포함합니다.</p>
-    <p class="mm-note">누적 영업이익은 재고 평가손익과 성과급 비용이 반영된 회계이익이며 현금 잔액과 다릅니다. 투자 약정과 미지급 의무는 아래에서 함께 확인하세요. ${stopped?'중도 종료 기록은 완주 기록과 구분합니다. ':''}다른 플레이와 비교할 때는 시드·캠페인 길이·엔진 버전을 맞추세요.</p>
-    <p class="mm-score-meta">시드 ${esc(s.seed)} · ${esc(period)} · ${b.quarters}/${s.campaignLength}분기 · 결산 엔진 ${esc(ledgerVersions(s))}</p>
+    <p class="mm-note">누적 영업이익은 재고 평가손익과 성과급 비용이 반영된 회계이익이며 현금 잔액과 다릅니다. 투자 약정과 미지급 의무는 아래에서 함께 확인하세요. ${stopped?'중도 종료 기록은 완주 기록과 구분합니다. ':''}다른 플레이와 비교할 때는 시드·난이도·캠페인 길이·엔진 버전을 맞추세요.</p>
+    <p class="mm-score-meta">시드 ${esc(s.seed)} · ${DIFFICULTIES[s.difficulty].label} · ${esc(period)} · ${b.quarters}/${s.campaignLength}분기 · 결산 엔진 ${esc(ledgerVersions(s))}</p>
   </section>`;
 }

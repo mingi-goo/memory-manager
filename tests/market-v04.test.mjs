@@ -6,7 +6,8 @@ import { clearMarket, projectSales, rivalDecision, suggestSalesPrices } from '..
 import { near } from './checks.mjs';
 
 function hbmMarket(availablePerFirm, previousSupply) {
-  const s = createGame(42);
+  // Keep every seller qualified for both HBM segments in these price tests.
+  const s = createGame(42,32,'easy');
   s.world.prices = goods(15,34,10);
   s.world.demand.HBM = 100;
   s.world.initialSupply.HBM = previousSupply;
@@ -49,7 +50,8 @@ test('대안 공급 부족 시에도 모든 구매자가 높은 제시가를 받
 });
 
 test('상위 구간 공급 소진 후에도 가격을 올려 판매량이 뛰지 않는다 (기존 2턴 DRAM 경계)', () => {
-  const s = createGame(42);
+  // Keep every seller qualified for both HBM segments in these price tests.
+  const s = createGame(42,32,'easy');
   s.world.prices.DRAM = 14.520807382347535;
   s.world.demand.DRAM = 153.87778986748472;
   s.world.initialSupply.DRAM = 141.773808;

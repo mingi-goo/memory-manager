@@ -166,7 +166,8 @@ export function createTutorial(app: HTMLElement, move: (id: string | null) => vo
     footer.innerHTML = current
       ? `<button data-tour-action="back">이전</button>${practiceAction(current)}
          <button class="tour-primary" data-tour-action="${last ? 'finish' : 'next'}">${last ? '안내 마치기' : '다음'}${icon(last ? 'check' : 'chevron', 16)}</button>`
-      : `<button class="tour-primary" data-tour-action="next">튜토리얼 시작 ${icon('chevron', 17)}</button>`;
+      : `<button type="button" data-action="intro-setup" aria-haspopup="dialog">시드·난이도</button>
+         <button class="tour-primary" data-tour-action="next">튜토리얼 시작 ${icon('chevron', 17)}</button>`;
     card.style.cssText = '';
     root.querySelector('.tour-copy')!.scrollTop = 0;
     isolate();

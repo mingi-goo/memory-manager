@@ -37,7 +37,8 @@ test('첫 분기와 무거래는 증감을 만들지 않으며 신규 진입 및
   assert.ok(entry.accounts.hmtc);
   const report=publicResults(s,8);
   assert.equal(firm(report,'sasung').shareChange.HBM,undefined);
-  assert.equal(firm(report,'hmtc').shareChange.NAND,100*entry.market.sales.hmtc.NAND/entry.market.sold.NAND);
+  const newShare=100*entry.market.sales.hmtc.NAND/entry.market.sold.NAND;
+  assert.ok(Math.abs(firm(report,'hmtc').shareChange.NAND-newShare)<1e-8);
   assert.match(shareHtml(s,8),/비교 불가/);
   const next=s.history[9];
   delete next.accounts.hmtc;

@@ -27,7 +27,15 @@ export const RESEARCH_SPECS = {
   nand: {title:'NAND 셀 신뢰성', cost: 230, minQuarters: 3}
 } as const;
 export const MAX_TECH = 5;
+// Each stage is priced relative to the first program. A failed pilot review
+// holds work for one quarter without charging a second time for the same work.
+export const RESEARCH_RISK = {
+  linearCost:0.20, quadraticCost:0.04, delayBase:0.20, delayPerLevel:0.07,
+  initialLoss:{yield:0.045,stack:0.035,nand:0.045}, lossPerLevel:0.005,
+  ramp:[1,0.5], qualification:{yield:2,stack:2,nand:2},
+} as const;
 export const TECH_EFFECT = {
+  bitsPerLevel: { DRAM: 0.04, HBM: 0.03, NAND: 0.04 },
   incumbentYieldPerLevel: 0.021, entrantYieldPerLevel: 0.071,
   stackYieldPerLevel: 0.014, maximumStackYield: 0.985
 } as const;

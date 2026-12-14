@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { createGame, defaultDecision } from '../src/engine/index.ts'
-import { closeOrg, initOrg, isAnnualQuarter, openOrg, outstandingAwards, payroll, resolveGroup } from '../src/engine/organization.ts'
+import { advance, createGame, defaultDecision, restore, serialize } from '../src/engine/index.ts'
+import { choose } from './policies.mjs'
+import { closeOrg, initOrg, isAnnualQuarter, openOrg, outstandingAwards, payroll, resolveGroup, dismissalReason, trustLevel, directiveDetail } from '../src/engine/organization.ts'
 import { near } from './checks.mjs'
 
 function fixture(id = 'sasung') {
@@ -13,6 +14,85 @@ function fixture(id = 'sasung') {
   d.bonusRate = 10
   return { c, d }
 }
+
+test('그룹 신뢰 구간은 투자 한도·수정안 심사·개입 빈도에 적용된다', () => {
+  const budgets=[]
+  for(const [trust,label,threshold,interval] of [
+    [19,'경영개선 명령',64,2],[20,'경영 개입',60,2],[40,'심사 강화',58,3],
+    [60,'일반 경영',52,3],[80,'투자 자율',46,3]
+  ]) {
+    const {c}=fixture()
+    c.org.trust=trust
+    openOrg(c,0,42)
+    const level=trustLevel(c.org)
+    assert.equal(level.label,label)
+    assert.equal(level.approval,threshold)
+    assert.equal(level.requestInterval,interval)
+    budgets.push(c.org.budget)
+  }
+  assert(budgets.every((budget,i)=>i===0 || budget>budgets[i-1]))
+})
+
+test('신뢰 위험과 연속 영업적자가 겹쳐야 해임되며 흑자와 신뢰 회복이 각각 심사를 해제한다', () => {
+  const {c,d}=fixture()
+  c.org.trust=19
+  c.org.treasury=0
+  for(let q=0;q<8;q++){
+    openOrg(c,q,31)
+    c.org.directives=[]
+    closeOrg(c,d,q,q<4?200:-100)
+    if(q<7)assert.equal(dismissalReason(c),null)
+    if(q===6){
+      for(const [trust,profit] of [[19,1],[20,-1]]){
+        const recovered=structuredClone(c)
+        recovered.org.trust=trust
+        closeOrg(recovered,{...d,bonusRate:0},7,profit)
+        assert.equal(recovered.org.reviewQuarters,0)
+        assert.equal(dismissalReason(recovered),null)
+      }
+    }
+  }
+  assert.match(dismissalReason(c),/CEO 해임.*4분기/)
+})
+
+test('승인된 투자 한도는 발행 당시 문구 대신 현재 약정액을 안내한다', () => {
+  const s=createGame(42),c=s.companies[0],d=defaultDecision(s)
+  const mandate=c.org.directives.find(x=>x.kind==='budget')
+  const original=mandate.amount
+  d.investment='packaging'
+  d.responses[mandate.id]='amend'
+  resolveGroup(c,d,0,s.seed)
+  assert.equal(mandate.status,'revised')
+  assert(c.org.budget>original)
+  assert(directiveDetail(mandate).includes(c.org.budget.toLocaleString('ko-KR')))
+  assert(!directiveDetail(mandate).includes(original.toLocaleString('ko-KR')))
+})
+
+test('해임 결산은 지급불능과 구별되고 저장·복원 뒤에도 추가 분기를 열지 않는다', () => {
+  let s=createGame(42,60)
+  while(s.status==='playing'){
+    const c=s.companies[0]
+    const d=choose(s,'balanced')
+    d.investment=null
+    d.research=null
+    d.responses={}
+    for(const m of c.org.directives){
+      if(m.status==='open' && m.kind==='budget')d.responses[m.id]='reject'
+    }
+    if(c.org.trust<20){
+      d.policy.dramUtil=0
+      d.policy.nandUtil=0
+      d.policy.sales={DRAM:50,HBM:50,NAND:50}
+    }
+    s=advance(s,d,s.quarterIndex)
+  }
+  assert.equal(s.status,'dismissed')
+  assert(s.companies[0].cash>0)
+  assert.equal(s.companies[0].org.liquidity.defaultQ,null)
+  assert(s.history.slice(-4).every(row=>row.accounts.sasung.operatingProfit<0 && row.accounts.sasung.groupClose.trust<20))
+  assert.deepEqual(restore(serialize(s)),s)
+  assert.throws(()=>advance(s,defaultDecision(s),s.quarterIndex))
+})
 
 test('연간 실적에는 적자 분기를 포함하고, 성과급 확정·임금 적용·현금 지급은 각 한 번만 한다', () => {
   const { c, d } = fixture()
