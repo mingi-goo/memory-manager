@@ -37,7 +37,7 @@ test('개시 혜택은 기존 경쟁 3사에만 적용하고 시장과 전임자
       assert.equal(certifiedLevel(c.ops,track),c.ops.tech[track]);
       assert.deepEqual(c.ops.opening.completed,original.ops.opening.completed);
       assert.deepEqual(c.ops.wip.filter(lot=>lot.start<0),original.ops.wip.filter(lot=>lot.start<0));
-      assert.equal(c.researchBoost,key==='hell'?.1:undefined);
+      assert.equal(c.researchBoost,({hard:.05,hell:.15})[key]);
     }
   }
 });
@@ -56,17 +56,21 @@ test('보통부터 Kynix가 첫 분기 최신 HBM 인증을 보유하고 Sasung�
   assert.ok(latest.kynix>0);
 });
 
-test('지옥은 연구 효율만 10% 높이고 인력 및 과제별 진척 상한과 비용을 지킨다',()=>{
-  const hard=createGame(42,60,'hard'),hell=createGame(42,60,'hell');
-  for(const id of Object.keys(tracks)) {
-    const standard=workforceFactors(company(hard,id));
-    assert.deepEqual(workforceFactors(company(hell,id)),{...standard,researchFactor:standard.researchFactor*1.1});
-  }
+test('어려움 +5%와 지옥 +15%는 경쟁 3사 연구에만 적용하고 진척 상한과 비용을 지킨다',()=>{
+  const normal=createGame(42,60,'normal'),hell=createGame(42,60,'hell');
   const start=(c,researches)=>runOps(c,0,{...baseDecision(c),researches},{seed:42,...workforceFactors(c)});
   const pair=['yield','nand'];
-  const a=start(company(hard,'kynix'),pair), b=start(company(hell,'kynix'),pair);
-  for(const [i,r] of a.researchSpending.entries())close(b.researchSpending[i].progress,r.progress*1.1);
-  close(b.researchCash,a.researchCash*1.1);
+  const a=start(company(normal,'kynix'),pair);
+  for(const [level,rate] of [['hard',1.05],['hell',1.15]]){
+    const s=createGame(42,60,level);
+    for(const id of Object.keys(tracks)) {
+      const standard=workforceFactors(company(normal,id));
+      assert.deepEqual(workforceFactors(company(s,id)),{...standard,researchFactor:Math.min(1.15,standard.researchFactor*rate)});
+    }
+    const b=start(company(s,'kynix'),pair);
+    for(const [i,r] of a.researchSpending.entries())close(b.researchSpending[i].progress,r.progress*rate);
+    close(b.researchCash,a.researchCash*rate);
+  }
   const single=company(hell,'nanocron');
   const spec=researchTerms(single.ops,'stack');
   const capped=start(single,['stack']);

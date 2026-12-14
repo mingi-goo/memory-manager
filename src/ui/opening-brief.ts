@@ -1,4 +1,4 @@
-import { DIFFICULTIES } from '../engine/difficulty.ts';
+import { DIFFICULTIES, rivalResearchBoost } from '../engine/difficulty.ts';
 import { productQualification } from '../engine/market.ts';
 import { FAB_INSTALLMENTS, FAB_RAMP } from '../engine/ops-config.ts';
 import { quarterLabel } from '../engine/types.ts';
@@ -40,7 +40,8 @@ export function openingBrief(s:GameState, campus:Pick<ReturnType<typeof campusSt
   const payment=fab?`<span class="camp-opening-wide">승계 팹 납부액 <b>${num(campus.payment)}억 원</b></span>`:'';
   const construction=fab?`<dt>승계 팹</dt><dd>남은 공사비 ${num(fab.total-fab.paid)}억 원 중 이번 분기에 ${num(campus.payment)}억 원을 냅니다. 제때 납부하면 ${quarterLabel(FAB_INSTALLMENTS.length-fab.paidStages)}부터 DRAM 계열 투입 한도가 ${num(fab.units*FAB_RAMP[0],1)}천 장 늘어납니다.</dd>`:'';
   const difficulty=DIFFICULTIES[s.difficulty];
-  const advantages=difficulty?.cashBonus?`<dt>${difficulty.label}</dt><dd>경쟁 3사의 시작 현금은 기본 금액보다 ${num(100*difficulty.cashBonus)}% 많습니다.${difficulty.researchBoost?' 연구 효율도 '+num(100*difficulty.researchBoost)+'% 높습니다.':''}</dd>`:'';
+  const boost=rivalResearchBoost(s);
+  const advantages=difficulty?.cashBonus?`<dt>${difficulty.label}</dt><dd>경쟁 3사의 시작 현금은 기본 금액보다 ${num(100*difficulty.cashBonus)}% 많습니다.${boost?' 연구 효율도 '+num(100*boost)+'% 높습니다.':''}</dd>`:'';
   return `<details class="camp-opening">
     <summary>
       <strong>취임 보고</strong>

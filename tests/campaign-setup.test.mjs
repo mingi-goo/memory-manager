@@ -19,6 +19,8 @@ test('오른쪽 위 시드를 열면 현재 시드, 난이도, 길이를 유지�
   const {body,foot}=campaignSetup(s,true,false);
   assert.match(body,/id="seed-input"[^>]*value="0"/);
   assert.match(body,/value="hard" checked/);
+  assert.match(body,/시작 현금 \+20%, 연구 효율 \+5%/);
+  assert.match(campaignSetup(createGame(0,60,'hell'),true,false).body,/시작 현금 \+40%, 연구 효율 \+15%/);
   assert.match(body,/value="60" selected/);
   assert.match(body,/원본으로 보관/);
   assert.match(body,/data-action="random-seed"/);

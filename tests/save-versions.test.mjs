@@ -90,7 +90,7 @@ for(const [name,q03,q04] of [['v040-native',undefined,7],['v040-migrated-v03',3,
     assert.equal(ledger.engineVersion,'0.4.0');
     assert.equal(frozen.serialize(frozen.restore(JSON.stringify(ledger))),JSON.stringify(ledger));
     const imported=restore(JSON.stringify(ledger));
-    assert.equal(imported.engineVersion,'0.9.0');
+    assert.equal(imported.engineVersion,'0.9.1');
     assert.equal(imported.legacyQuarters,q03);
     assert.equal(imported.v04Quarters,q04);
     assert.equal(imported.quarterIndex,q04);
@@ -152,7 +152,7 @@ for(const [name,q03,q040,q041] of [
     const verified=previous.restore(JSON.stringify(ledger));
     assert.deepEqual(previous.restore(previous.serialize(verified)),verified);
     const initial=restore(JSON.stringify(ledger));
-    assert.equal(initial.engineVersion,'0.9.0');
+    assert.equal(initial.engineVersion,'0.9.1');
     assert.equal(initial.legacyQuarters,q03);
     assert.equal(initial.v04Quarters,q040);
     assert.equal(initial.v041Quarters,q041);

@@ -26,6 +26,9 @@ function openQuarter(s:GameState) {
   }
 }
 export function createGame(seed:number,campaignLength:32|60=32,difficulty:Difficulty=DEFAULT_DIFFICULTY):GameState {
+  return initialState({seed,campaignLength,difficulty,engineVersion:ENGINE_VERSION});
+}
+function initialState({seed,campaignLength,difficulty,engineVersion}:Pick<GameState,'seed'|'campaignLength'|'difficulty'|'engineVersion'>):GameState {
   if(!isDifficulty(difficulty))throw Error('유효하지 않은 난이도입니다.');
   if(campaignLength!==32 && campaignLength!==60)throw Error('캠페인 길이는 32분기 또는 60분기입니다.');
   if(!Number.isSafeInteger(seed) || seed<0 || seed>4294967295) throw Error('시드는 0부터 4294967295 사이의 정수여야 합니다.');
@@ -34,10 +37,10 @@ export function createGame(seed:number,campaignLength:32|60=32,difficulty:Diffic
     policy:{dramUtil:88,nandUtil:94,hbmMix:r.mix,sales:goods()},entryStage:i<4?3:0,
     subsidy:i<4?0:6500,bias:(draw(seed,-1,'outlook',r.id)-0.5)*0.12
   }));
-  const s:GameState={schemaVersion:SCHEMA_VERSION,engineVersion:ENGINE_VERSION,seed,campaignLength,difficulty,quarterIndex:0,
+  const s:GameState={schemaVersion:SCHEMA_VERSION,engineVersion,seed,campaignLength,difficulty,quarterIndex:0,
     status:'playing',reason:'',companies,world:initWorld(companies,seed),history:[],decisions:[],grants:[]};
   // Keep the starting market size and inherited lots identical across settings.
-  applyDifficulty(companies,difficulty);
+  applyDifficulty(s);
   openQuarter(s);
   return s;
 }
@@ -168,7 +171,7 @@ export function advance(previous:GameState, raw:Decision, expectedQuarter:number
   return s;
 }
 export function validateState(s:GameState) {
-  if(!s || typeof s!=='object'||s.schemaVersion!==SCHEMA_VERSION || s.engineVersion!==ENGINE_VERSION) throw Error('호환되지 않는 저장 버전입니다.');
+  if(!s || typeof s!=='object'||s.schemaVersion!==SCHEMA_VERSION || ![ENGINE_VERSION,'0.9.0'].includes(s.engineVersion)) throw Error('호환되지 않는 저장 버전입니다.');
   if(!isDifficulty(s.difficulty))throw Error('저장된 난이도가 올바르지 않습니다.');
   if(!Array.isArray(s.history)||!Array.isArray(s.companies)||!Array.isArray(s.decisions)||![32,60].includes(s.campaignLength)||s.decisions.length>s.campaignLength||s.history.length!==s.decisions.length||s.quarterIndex!==(s.status==='playing'?s.history.length:s.history.length-1)) throw Error('분기와 결정 기록이 일치하지 않습니다.');
   for(const c of s.companies){
@@ -191,7 +194,7 @@ export function restore(json:string):GameState {
   validateState(saved);
   validateBoundaries(saved);
   const boundary=saved.v07Quarters;
-  let replay=boundary===undefined?createGame(saved.seed,saved.campaignLength,saved.difficulty):replayArchivePrefix(saved,boundary);
+  let replay=boundary===undefined?initialState(saved):replayArchivePrefix(saved,boundary);
   if(saved.v08Quarters!==undefined){
     const end=saved.v08Quarters;
     replay.v08Quarters=end;

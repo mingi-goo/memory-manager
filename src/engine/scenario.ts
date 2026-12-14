@@ -7,6 +7,6 @@ export const COMPANIES = [
   {id:'hmtc', name:'Huanghe HMTC', cash:0, debt:0, mix:0},
   {id:'gxmt', name:'Gengxin (GXMT)', cash:0, debt:0, mix:0}
 ] as const;
-export const ENGINE_VERSION = '0.9.0';
+export const ENGINE_VERSION = '0.9.1';
 export const SCHEMA_VERSION = 1;
 export const OPENING_SEED = 42;

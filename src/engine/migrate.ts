@@ -39,5 +39,5 @@ export function replayArchivePrefix(saved:GameState,boundary:number):GameState {
   const history=saved.history.slice(0,boundary) as v07.GameState['history'];
   verifyVintage(archive.history,history,false);
   archive.history=history;
-  return upgrade(archive);
+  return {...upgrade(archive),engineVersion:saved.engineVersion};
 }

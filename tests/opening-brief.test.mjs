@@ -25,7 +25,8 @@ test('취임 보고는 펼치기 전에도 세 경쟁사의 인증 격차와 실
     assert.match(detail,/HBM 적층 수율.*2세대 고객 인증/);
     assert.ok(tutorialSteps(s,defaultDecision(s))[0].body.includes(access+'%'));
     assert.equal(detail.includes('시작 현금'),mode!=='normal');
-    assert.equal(detail.includes('연구 효율'),mode==='hell');
+    if(mode==='normal')assert.doesNotMatch(detail,/연구 효율/);
+    else assert.ok(detail.includes('연구 효율도 '+(mode==='hard'?5:15)+'% 높습니다.'));
     assert.equal(serialize(s),before);
   }
 });
@@ -39,6 +40,27 @@ test('쉬움과 이전 버전에서 복원한 취임 분기는 경쟁사에 가�
     assert.match(summary,/HBM 입찰 가능 수요 100%/);
     assert.match(tutorialSteps(s,defaultDecision(s))[0].body,/모든 HBM 주문/);
     assert.doesNotMatch(detail,/2세대 고객 인증|시작 현금|연구 효율/);
+  }
+});
+
+test('0.9.0의 어려움과 지옥은 당시 연구 효율로 취임 보고, 재생, 다음 결산을 이어간다',()=>{
+  for(const mode of ['hard','hell']){
+    let s=createGame(42,60,mode);
+    s.engineVersion='0.9.0';
+    for(const c of s.companies.filter(c=>c.researchBoost)){
+      if(mode==='hard')delete c.researchBoost;
+      else c.researchBoost=.1;
+    }
+    const detail=report(restore(serialize(s))).detail;
+    if(mode==='hard')assert.doesNotMatch(detail,/연구 효율/);
+    else assert.match(detail,/연구 효율도 10% 높습니다/);
+    for(let q=0;q<6;q++)s=advance(s,defaultDecision(s),q);
+    const loaded=restore(serialize(s));
+    assert.deepEqual(loaded,s);
+    const next=advance(loaded,defaultDecision(loaded),6);
+    assert.deepEqual(restore(serialize(next)),next);
+    next.companies[1].researchBoost=.2;
+    assert.throws(()=>restore(serialize(next)),/원장/);
   }
 });
 
