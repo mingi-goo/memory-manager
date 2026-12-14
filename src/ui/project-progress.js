@@ -1,6 +1,6 @@
-import { activeResearch } from '../engine/operations.js?v=0.6.1';
-import { FAB_INSTALLMENTS, PACKAGE_INSTALLMENTS, RESEARCH_SPECS } from '../engine/ops-config.js?v=0.6.1';
-import { investmentsOf, quarterLabel, researchesOf } from '../engine/types.js?v=0.6.1';
+import { activeResearch, rampLoss } from '../engine/operations.js?v=0.9.1';
+import { FAB_INSTALLMENTS, PACKAGE_INSTALLMENTS, RESEARCH_SPECS } from '../engine/ops-config.js?v=0.9.1';
+import { investmentsOf, quarterLabel, researchesOf } from '../engine/types.js?v=0.9.1';
 const facilities = {
     fab: 'DRAM 팹 신설',
     packaging: 'HBM 패키징 증설'
@@ -24,14 +24,23 @@ export function constructionTrack(p, q) {
     };
 }
 export function researchTrack(r) {
+    const review = r.delay ? ` · 시제품 재검증으로 ${r.delay}분기 지연` : r.reviewed ? ' · 시제품 검증 통과' : '';
     return {
         kind: r.kind,
         area: 'research',
         name: RESEARCH_SPECS[r.kind].title,
-        status: `${date(r.started)} 착수 · 연구 중`,
+        status: `${date(r.started)} 착수 · 연구 중${review}`,
         detail: `집행 ${amount(r.paid)} / ${amount(r.total)}억 원`,
         percent: Math.min(99.9, Math.round(1000 * r.progress / r.target) / 10)
     };
+}
+export function rolloutNotice(o, kind) {
+    const rollout = o.rollouts?.[kind];
+    if (!rollout || rollout.qualifies < o.opening.q) return '';
+    const label = `${rollout.level + 1}세대 고객 인증`;
+    if (rollout.qualifies === o.opening.q) return label + ' 완료';
+    const loss = rampLoss(o, kind);
+    return `${label} 중 · ${date(rollout.qualifies)}부터 입찰` + (loss > 0 ? ` · 이번 신규 투입 수율 −${amount(100 * loss)}%p` : '');
 }
 export function pendingConstruction(d) {
     return investmentsOf(d).map((kind)=>({
@@ -54,7 +63,7 @@ export function projectTracks(s, d) {
             area: 'research',
             name: RESEARCH_SPECS[r.kind].title,
             status: `${date(last.q)} 완료 · 기술 ${ops.tech[r.kind]}단계`,
-            detail: '',
+            detail: rolloutNotice(ops, r.kind),
             percent: 100
         });
     }
@@ -76,9 +85,10 @@ export function progressBar(t) {
 }
 export function progressRow(t, view) {
     const title = view === 'card' ? t.status : t.name;
+    const showDetail = view !== 'overview' && !(view === 'card' && t.area === 'research' && t.percent === 100);
     const notes = [
         view !== 'card' && t.status,
-        view !== 'overview' && t.detail
+        showDetail && t.detail
     ].filter(Boolean).join(' · ');
     return `<div class="project-row"><div><b>${title}</b><strong>${t.percent}%</strong></div>
     ${progressBar(t)}${notes ? `<small>${notes}</small>` : ''}</div>`;

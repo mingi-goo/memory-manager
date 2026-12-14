@@ -75,7 +75,33 @@ export const RESEARCH_SPECS = {
     }
 };
 export const MAX_TECH = 5;
+export const RESEARCH_RISK = {
+    linearCost: 0.20,
+    quadraticCost: 0.04,
+    delayBase: 0.20,
+    delayPerLevel: 0.07,
+    initialLoss: {
+        yield: 0.045,
+        stack: 0.035,
+        nand: 0.045
+    },
+    lossPerLevel: 0.005,
+    ramp: [
+        1,
+        0.5
+    ],
+    qualification: {
+        yield: 2,
+        stack: 2,
+        nand: 2
+    }
+};
 export const TECH_EFFECT = {
+    bitsPerLevel: {
+        DRAM: 0.04,
+        HBM: 0.03,
+        NAND: 0.04
+    },
     incumbentYieldPerLevel: 0.021,
     entrantYieldPerLevel: 0.071,
     stackYieldPerLevel: 0.014,

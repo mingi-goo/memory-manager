@@ -1,7 +1,7 @@
-import { quarterLabel } from '../engine/types.js?v=0.6.1';
-import { activeDirectives, closeOrg, isAnnualQuarter, officeTerms, payroll } from '../engine/organization.js?v=0.6.1';
-import { PEOPLE } from '../engine/org-config.js?v=0.6.1';
-import { icon } from './icons.js?v=0.6.1';
+import { quarterLabel } from '../engine/types.js?v=0.9.1';
+import { activeDirectives, closeOrg, isAnnualQuarter, officeTerms, payroll, peerOffers } from '../engine/organization.js?v=0.9.1';
+import { LABOR, PEOPLE } from '../engine/org-config.js?v=0.9.1';
+import { icon } from './icons.js?v=0.9.1';
 const number = (n)=>n.toLocaleString('ko-KR', {
         maximumFractionDigits: 1
     });
@@ -12,12 +12,17 @@ function annualProjection(state, decision) {
     const quarters = state.history.filter((row)=>Math.floor(row.q / 4) === year).map((row)=>row.accounts[company.id].preBonusProfit);
     const estimate = quarters.at(-1) ?? 0;
     const projected = structuredClone(company);
-    closeOrg(projected, decision, state.quarterIndex, estimate);
+    const peerOffer = peerOffers(state.companies)[company.id];
+    const { people } = closeOrg(projected, decision, state.quarterIndex, estimate, {
+        peerOffer,
+        seed: state.seed
+    });
     const award = projected.org.awards.at(-1);
     return {
         quarters,
         estimate,
         award,
+        people,
         currentWage: company.org.wageIndex,
         proposedWage: company.org.wageIndex * (1 + decision.wageRaise / 100),
         accrued: company.org.yearProfit,
@@ -33,7 +38,10 @@ function rate(field, label, value, max) {
   </label>`;
 }
 function previewValues(view) {
+    const slowdown = view.people.slowdown ?? 0;
     return {
+        tension: number(view.people.laborTension ?? 0) + ' / 100',
+        slowdown: slowdown ? `생산능력 ${number(slowdown * 100)}% 감소 예상` : '생산 차질 없음',
         nextPayroll: money(view.nextPayroll),
         currentWage: number(view.currentWage),
         proposedWage: number(view.proposedWage),
@@ -113,6 +121,13 @@ export function annualDialog(state, decision, stage = 'plan') {
           <div class="annual-key"><span>예상 확정액</span>${value('payout', output.payout)}</div>
         </div>
         <p class="annual-cap-note">연간 적자 시 0원 · 상한은 현재 분기 급여 ${PEOPLE.maximumAnnualBonusInPayrolls}회분입니다.</p>
+        ${q === state.campaignLength - 1 ? '<p class="annual-cap-note">마지막 해가 흑자면 성과급 배분율 0~5%에 따라 CEO 조직 평가에 최대 2점이 반영됩니다.</p>' : ''}
+        <div class="annual-figures">
+          <div><span>현재 보상지수 · 당사 / 동종사</span><strong>${number(view.people.offer)} / ${number(view.people.peerOffer)}</strong></div>
+          <div><span>예상 노사 긴장도</span>${value('tension', output.tension)}</div>
+          <div><span>가용 인력 기준</span>${value('slowdown', output.slowdown)}</div>
+        </div>
+        <p class="annual-cap-note">협상 결렬, 성과급 체불, 동종사 대비 낮은 보상이 누적되면 숙련 인력이 이탈합니다. 노사 긴장도 ${LABOR.slowdownThreshold}부터 생산능력이 줄어듭니다.</p>
       </section>
     </div>
     <p class="annual-calendar">${icon('calendar', 18)}<span>${calendar}</span></p>

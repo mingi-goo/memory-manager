@@ -1,4 +1,4 @@
-import { PRODUCTS, quarterLabel, total } from '../engine/types.js?v=0.6.1';
+import { PRODUCTS, quarterLabel, total } from '../engine/types.js?v=0.9.1';
 const preferenceKey = 'memory-manager-quarter-replay';
 const timings = {
     normal: 3600,

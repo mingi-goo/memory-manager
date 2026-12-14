@@ -175,9 +175,15 @@
 .price-compare td small,.price-compare th small{display:block;font-size:.66rem;font-weight:400;color:#5e7163}
 .price-compare :is(td,th):nth-child(2){background:#f0f4eb}
 .price-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
-.price-options button{min-height:40px;border:1px solid #8eaa98;border-bottom:2px solid #6e8d7c;color:#354c3e;background:#e3efdf;padding:5px 3px;line-height:1.35;font-size:.77rem;font-weight:650;word-break:keep-all}
-.price-options button[aria-disabled=true]{color:#546458;background:#f2f4ec;border-color:#bac6b6}
-.price-options button:focus-visible{outline:2px solid #5b4a84;outline-offset:2px}
+:is(.price-options,.price-strategy) button{min-height:40px;border:1px solid #8eaa98;border-bottom:2px solid #6e8d7c;color:#354c3e;background:#e3efdf;padding:5px 3px;line-height:1.35;font-size:.77rem;font-weight:650;word-break:keep-all}
+:is(.price-options,.price-strategy) button[aria-disabled=true]{color:#546458;background:#f2f4ec;border-color:#bac6b6}
+:is(.price-options,.price-strategy) button:focus-visible{outline:2px solid #5b4a84;outline-offset:2px}
+.price-strategies{margin:12px 0;font-size:.76rem;line-height:1.45;word-break:keep-all;font-variant-numeric:tabular-nums}
+.price-strategies header{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;justify-content:space-between;padding-bottom:4px}
+.price-strategy{display:grid;grid-template-columns:minmax(98px,30%) minmax(0,1fr);align-items:center;gap:8px;padding:6px 0;border-top:1px solid #94aa9359}
+.price-strategies span{display:block;font-size:.72rem}
+.price-strategy button{min-height:46px}
+.price-bulk{display:flex;flex-wrap:wrap;gap:5px}
 .price-note,.price-assumption{margin:6px 0 0;font-size:.73rem;line-height:1.55;color:#52685a;word-break:keep-all;overflow-wrap:anywhere}
 .price-note{font-weight:650}
 @container desk (max-width:360px){.price-compare table{font-size:.7rem}.price-compare th,.price-compare td{padding:5px 3px}.price-options button{font-size:.73rem}}

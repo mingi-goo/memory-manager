@@ -8,6 +8,7 @@ export const PEOPLE = {
 };
 export const MANDATE = {
     openingTrust: 66,
+    lossReviewQuarters: 4,
     reserveFloor: 250,
     supportBelow: 600,
     transferAbove: 6000,
@@ -33,11 +34,11 @@ export const STAFF = {
         1750
     ],
     hmtc: [
-        35,
+        19,
         1000
     ],
     gxmt: [
-        35,
+        33,
         1000
     ]
 };
@@ -51,7 +52,12 @@ export const LABOR = {
     bonusEarnedWeight: 0.25,
     bonusPaidWeight: 0.75,
     arrearsPenalty: 0.04,
-    stressLimit: 4
+    stressLimit: 4,
+    tensionPerDispute: 18,
+    tensionPerArrears: 6,
+    tensionRecovery: 4,
+    slowdownThreshold: 35,
+    maximumSlowdown: 0.15
 };
 export const OFFICE = {
     firstOperatingOrder: 3,

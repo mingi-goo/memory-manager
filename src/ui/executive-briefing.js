@@ -1,6 +1,6 @@
-import { officeText } from '../engine/organization.js?v=0.6.1';
-import { PRODUCTS, quarterLabel, total } from '../engine/types.js?v=0.6.1';
-import { RESEARCH_SPECS } from '../engine/ops-config.js?v=0.6.1';
+import { officeText } from '../engine/organization.js?v=0.9.1';
+import { PRODUCTS, quarterLabel, total } from '../engine/types.js?v=0.9.1';
+import { RESEARCH_SPECS } from '../engine/ops-config.js?v=0.9.1';
 const roles = [
     '회장(장사지원실)',
     '전략마케팅실장',
@@ -173,12 +173,14 @@ function support(row, order, pastAnnual, pastAnnualQ) {
 }
 function development(row, earlier) {
     const a = row.accounts.sasung, tracks = a.ops.researchSpending ?? [];
-    const project = tracks.find((r)=>r.completed) ?? tracks.find((r)=>r.started) ?? tracks[0];
+    const project = tracks.find((r)=>r.completed) ?? tracks.find((r)=>r.delayed) ?? tracks.find((r)=>r.started) ?? tracks[0];
     if (project) {
         const name = RESEARCH_SPECS[project.kind].title;
         const start = project.started ? row : earlier.findLast((x)=>x.accounts.sasung.ops.researchSpending?.some((r)=>r.kind === project.kind && r.started));
         const focus = project.kind === 'stack' ? '신규 HBM 패키징' : '신규 웨이퍼 투입';
-        return remark(roles[4], (project.completed ? 'completed-' : project.started ? 'start-' : 'continue-') + project.kind, project.completed ? 89 : project.started ? 69 : 42, `${name} ${project.completed ? '연구를 마쳤습니다' : project.started ? '연구에 착수했습니다' : '연구가 진행 중입니다'}`, project.completed ? `${start ? quarterLabel(start.q) + '에 착수한 ' : ''}과제를 완료했습니다. 개선된 수율은 다음 ${focus}부터 반영됩니다.` : tracks.length > 1 ? `현재 ${tracks.length}개 과제가 연구 인력을 나눠 쓰고 있습니다. 먼저 양산에 적용할 기술의 일정을 확인해 주세요.` : '확보한 연구비를 집행했습니다. 수율 개선은 과제를 마친 뒤 시작하는 로트에서 확인할 수 있습니다.', `${name} 진척 ${n(project.progress / project.target * 100)}% · 당기 해당 과제 집행 ${won(project.cash)}`);
+        if (project.delayed) return remark(roles[4], 'pilot-' + project.kind, 82, `${name} 시제품을 다시 검증합니다`, '이 과제는 한 분기 동안 진척률을 유지하고 연구비 집행을 다음 분기로 미룹니다. 총연구비는 그대로입니다.', `${name} 진척 ${n(project.progress / project.target * 100)}% · 당기 해당 과제 집행 ${won(project.cash)}`);
+        const rollout = a.ops.notes.find((x)=>x.startsWith(name) && x.includes('고객 인증'));
+        return remark(roles[4], (project.completed ? 'completed-' : project.started ? 'start-' : 'continue-') + project.kind, project.completed ? 89 : project.started ? 69 : 42, `${name} ${project.completed ? '연구를 마쳤습니다' : project.started ? '연구에 착수했습니다' : '연구가 진행 중입니다'}`, project.completed ? rollout ? `${start ? quarterLabel(start.q) + '에 착수한 ' : ''}${rollout}` : `${start ? quarterLabel(start.q) + '에 착수한 ' : ''}과제를 완료했습니다. 개선된 수율은 다음 ${focus}부터 반영됩니다.` : tracks.length > 1 ? `현재 ${tracks.length}개 과제가 연구 인력을 나눠 쓰고 있습니다. 먼저 양산에 적용할 기술의 일정을 확인해 주세요.` : '확보한 연구비를 집행했습니다. 수율 개선은 과제를 마친 뒤 시작하는 로트에서 확인할 수 있습니다.', `${name} 진척 ${n(project.progress / project.target * 100)}% · 당기 해당 과제 집행 ${won(project.cash)}`);
     }
     const old = a.ops.notes.find((note)=>note.includes('연구') && note.includes('완료'));
     return remark(roles[4], old ? 'legacy-completion' : 'research-spend', old ? 78 : 22, old ? '공정 연구를 완료했습니다' : a.ops.researchCash > 0 ? '연구비를 집행했습니다' : '이번 분기 연구비 집행은 없었습니다', old ?? (a.ops.researchCash > 0 ? '이 결산에는 과제별 진척률 기록이 없습니다.' : '원가와 수율을 개선할 제품을 정하면 과제별 소요 기간과 연구비를 제시하겠습니다.'), `연구비 집행 ${won(a.ops.researchCash)}`);

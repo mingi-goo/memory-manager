@@ -1,20 +1,24 @@
-import { PRODUCTS, quarterLabel } from '../engine/types.js?v=0.6.1';
-import { forecastMarket, projectSales } from '../engine/market.js?v=0.6.1';
-import { colors, num, priceControls, supplyControls, productTabs, packageQueue, productionEstimate } from './dashboard-controls.js?v=0.6.1';
-import { campusInspector, campusMap, campusState } from './campus.js?v=0.6.1';
-import { activeDirectives, officeTerms, officeText, workAchieved } from '../engine/organization.js?v=0.6.1';
-import { icon } from './icons.js?v=0.6.1';
-import { marketBalance, rivalPrices } from './market-insight.js?v=0.6.1';
-import { renderNewsTicker } from './market-news.js?v=0.6.1';
-import { GUIDE } from './guide.js?v=0.6.1';
-import { latestExecutiveBriefing } from './executive-briefing.js?v=0.6.1';
-import { progressRow, projectTracks } from './project-progress.js?v=0.6.1';
-export { num } from './dashboard-controls.js?v=0.6.1';
+import { PRODUCTS, quarterLabel } from '../engine/types.js?v=0.9.1';
+import { forecastMarket, projectSales } from '../engine/market.js?v=0.9.1';
+import { colors, num, priceControls, supplyControls, productTabs, packageQueue, productionEstimate } from './dashboard-controls.js?v=0.9.1';
+import { campusInspector, campusMap, campusState } from './campus.js?v=0.9.1';
+import { activeDirectives, officeTerms, officeText, trustLevel, workAchieved } from '../engine/organization.js?v=0.9.1';
+import { icon } from './icons.js?v=0.9.1';
+import { marketBalance, rivalPrices } from './market-insight.js?v=0.9.1';
+import { renderNewsTicker } from './market-news.js?v=0.9.1';
+import { GUIDE } from './guide.js?v=0.9.1';
+import { openingBrief } from './opening-brief.js?v=0.9.1';
+import { latestExecutiveBriefing } from './executive-briefing.js?v=0.9.1';
+import { progressRow, projectTracks } from './project-progress.js?v=0.9.1';
+export { num } from './dashboard-controls.js?v=0.9.1';
 const go = (page, label)=>`<button class="text-link" data-page="${page}">${label}${icon('chevron', 14)}</button>`;
-function chart(s, p, offers, sales) {
+function chart(s, p, offers, d, starts) {
     const q = s.quarterIndex, closed = s.status !== 'playing';
     const past = s.history.slice(closed ? -6 : -4);
-    const forecasts = closed ? [] : forecastMarket(s.world, s.companies, q, sales).filter((f)=>f.q < s.campaignLength);
+    const forecasts = closed ? [] : forecastMarket(s.world, s.companies, q, d.policy.sales, starts ? {
+        policy: d.policy,
+        starts
+    } : undefined).filter((f)=>f.q < s.campaignLength);
     const rows = [
         ...past.map((r)=>({
                 q: r.q,
@@ -72,7 +76,7 @@ function reportLinks(s) {
     if (!last) return '';
     const endYear = s.history.filter((r)=>r.q % 4 === 3).at(-1);
     const year = endYear ? `<button type="button" class="outline" data-action="view-results" data-scope="year" data-q="${endYear.q}">+${Math.floor(endYear.q / 4)}년 연간 결산</button>` : '';
-    return `<section class="panel desk-invest"><div class="panel-heading"><div class="icon-heading">${icon('book', 18)}<h2>결산 보고서</h2></div></div><div class="desk-report-actions"><button type="button" class="outline" data-action="view-results" data-scope="quarter" data-q="${last.q}">${quarterLabel(last.q)} 결산</button><button class="outline" data-action="replay-quarter" data-q="${last.q}">분기 다시 보기</button>${year}</div></section>`;
+    return `<section class="panel desk-invest"><div class="panel-heading"><div class="icon-heading">${icon('book', 18)}<h2>결산 보고서</h2></div></div><div class="desk-report-actions"><button type="button" class="outline" data-action="view-results" data-scope="quarter" data-q="${last.q}">${quarterLabel(last.q)} 결산</button><button class="outline" data-action="replay-quarter" data-q="${last.q}">분기 다시 보기</button><button class="outline" type="button" data-action="view-rivals" aria-haspopup="dialog">경쟁사 동향</button>${year}</div></section>`;
 }
 function guidePanel(s) {
     const q = s.quarterIndex;
@@ -150,7 +154,7 @@ const firstSentence = (text)=>text.split(/(?<=[.!?])\s+/u)[0];
 export function mobileExecutiveBrief(s, d) {
     const c = s.companies[0], q = s.quarterIndex, last = s.history.at(-1);
     if (s.status !== 'playing') {
-        const message = s.status === 'insolvent' ? '필수 지출을 지급하지 못해 영업을 마쳤습니다. 최종 장부에서 현금과 차입금을 확인하세요.' : `${s.history.length}분기 경영을 마쳤습니다. 마지막 분기 영업이익은 ${num(last?.accounts.sasung.operatingProfit ?? 0, 1)}억 원입니다.`;
+        const message = s.status === 'dismissed' ? s.reason : s.status === 'insolvent' ? '필수 지출을 지급하지 못해 영업을 마쳤습니다. 최종 장부에서 현금과 차입금을 확인하세요.' : `${s.history.length}분기 경영을 마쳤습니다. 마지막 분기 영업이익은 ${num(last?.accounts.sasung.operatingProfit ?? 0, 1)}억 원입니다.`;
         return brief('경영지원총괄', message, reportAction);
     }
     if (q % 4 === 3) {
@@ -246,7 +250,7 @@ export function dashboard(s, d, mode, p = 'DRAM', facility) {
     const pricing = f === 'market' || f === 'warehouse', factory = f === 'front' || f === 'nand' || f === 'package';
     const knobs = pricing || factory ? `<div class="camp-switch"><div class="segmented" role="group" aria-label="경영 결정"><button data-mode="price" aria-pressed="${pricing}">판매가격</button><button data-mode="supply" aria-pressed="${factory}">생산 투입</button></div>${productTabs(p)}</div>` : '';
     const controls = !playing ? '' : pricing && offers ? priceControls(s, d, offers, projectSales(s, c.policy.sales), p) : factory && estimate ? supplyControls(s, d, p, estimate) : '';
-    const analyst = f === 'market' ? `<section class="panel chart-card camp-chart"><div class="panel-heading"><div class="icon-heading">${icon('chart', 19)}<h2>${p} 시장 가격·수급</h2></div>${go('market', '시장 상세')}</div>${chart(s, p, offers, d.policy.sales)}${marketBalance(s, p, d.policy.sales)}</section>` : '';
+    const analyst = f === 'market' ? `<section class="panel chart-card camp-chart"><div class="panel-heading"><div class="icon-heading">${icon('chart', 19)}<h2>${p} 시장 가격·수급</h2></div>${go('market', '시장 상세')}</div>${chart(s, p, offers, d, estimate?.funded.starts)}${marketBalance(s, p, d.policy.sales)}</section>` : '';
     const reports = reportLinks(s);
     const tracks = projectTracks(s, d).filter((t)=>t.area !== f);
     const progress = tracks.length ? `<section class="camp-progress"><header><h2>건설·연구 진행 현황</h2>${playing ? '<button type="button" data-action="invest-plan" aria-haspopup="dialog">계획 열기 ›</button>' : ''}</header>
@@ -254,7 +258,9 @@ export function dashboard(s, d, mode, p = 'DRAM', facility) {
     const completed = campus.newBuildings.map((project)=>`<p class="camp-commission">${project.kind === 'fab' ? '전공정 팹' : 'HBM 패키징'} +${num(project.units)} 준공 · 현재 가동 능력 ${num(c.ops.capacity[project.line], 1)}${project.kind === 'fab' ? '천 장 (단계 가동)' : '천 스택'}</p>`).join('');
     const resource = (label, value, unit, theme, ico)=>`<div class="camp-resource ${theme}">${icon(ico, 16)}<span>${label}</span><b>${value}<small>${unit}</small></b></div>`;
     return `<main class="camp-dashboard"><header class="camp-heading"><div><p>SASUNG ELECTONICS</p><h1>메모리 캠퍼스</h1></div><div class="camp-date"><strong>${quarterLabel(q)}</strong><span>${playing ? '경영 중' : '경영 종료'} · ${q + 1} / ${s.campaignLength}분기</span></div></header>
-    <section class="camp-resources" aria-label="경영 자원">${resource('가용 현금', num(c.cash), '억', 'coin', 'wallet')}${resource('차입금', num(c.debt), '억', 'debt', 'brief')}${resource('최근 영업이익', last ? num(last.operatingProfit) : '—', last ? '억' : '', 'income', 'profit')}${resource('그룹 신뢰', num(c.org.trust), '/100', 'trust', 'trust')}</section>
+    <div class="camp-intro"><section class="camp-resources" aria-label="경영 자원">${resource('가용 현금', num(c.cash), '억', 'coin', 'wallet')}${resource('차입금', num(c.debt), '억', 'debt', 'brief')}${resource('최근 영업이익', last ? num(last.operatingProfit) : '—', last ? '억' : '', 'income', 'profit')}${resource('그룹 신뢰', num(c.org.trust), '/100', 'trust', 'trust')}</section>
+    ${openingBrief(s, campus)}</div>
+    ${playing && c.org.trust < 40 ? `<section class="camp-risk" role="status"><div><strong>${trustLevel(c.org).label}</strong> · ${trustLevel(c.org).description}</div>${go('inbox', '그룹 지시 확인')}</section>` : ''}
     ${renderMobileBrief(s, d)}
     <div class="camp-layout"><div class="camp-world"><section class="camp-map-frame"><div class="camp-map-caption"><h2>산업단지</h2><span>건물을 눌러 운영</span></div>${campusMap(s, campus, f, p)}<div class="camp-map-key"><span><i></i> 선택한 시설</span><span>${playing ? '전공정은 이번 지시의 예상 투입 · 패키징은 개장 시 처리 실적' : '최종 결산 가동 실적'}</span></div>${completed}</section>
     <div class="camp-dispatch">${renderNewsTicker(s)}${progress}${urgentBriefing(s, d)}</div></div>

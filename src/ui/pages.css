@@ -19,6 +19,30 @@
 .mm-page .mm-chip{display:inline-block;color:#3c5269;background:#eef2f7;border-radius:5px;padding:3px 8px;font-size:.78rem;white-space:nowrap;line-height:1.45;font-weight:620}
 .mm-page .mm-active-chip{color:#2445bd;background:#eaf0ff}
 .mm-page .mm-warning-chip{color:#83561b;background:#fff1cf}
+#dialog:has(.rival-watch){width:min(740px,calc(100vw - 28px))}
+.rival-watch{container-type:inline-size;color:#26334e;font-size:.9rem;line-height:1.55;word-break:keep-all}
+.rival-watch>p{font-size:.85rem;color:#5b687a;padding-bottom:12px}
+.rival-firm{border-top:1px solid #e2e7ee}
+.mm-page .rival-firm>summary{display:grid;align-items:center;gap:5px 12px;grid-template-columns:1.1fr 1fr 108px 2.6fr 18px;padding:14px 0;list-style:none}
+.rival-firm>summary::-webkit-details-marker{display:none}
+.rival-firm>summary:after{content:'';width:7px;height:7px;transform:rotate(45deg);border:solid #697898;border-width:0 2px 2px 0}
+.rival-firm[open]>summary:after{transform:rotate(225deg)}
+.rival-firm .mm-chip{justify-self:start}
+.rival-reason,.rival-leader{font-size:.84rem;font-weight:450;color:#4a5b75}
+.rival-history{border-radius:8px;background:#f5f7fb;padding:14px;margin-bottom:12px;font-size:.84rem}
+.rival-history ol{padding:0;margin:4px 0 0;list-style:none}
+.rival-history li{display:grid;grid-template-columns:82px auto;gap:6px;padding-top:8px}
+.rival-history b{color:#314580;font-weight:650}
+@container (max-width:760px){
+  .mm-page .rival-firm>summary{grid-template-columns:1fr auto auto 14px;gap:5px 8px}
+  .rival-firm>summary:after{grid-column:4;grid-row:1}
+  .rival-reason{grid-column:1/-1}
+}
+@container (max-width:430px){
+  .mm-page .rival-firm>summary{grid-template-columns:1fr auto 16px}
+  .rival-firm>summary:after{grid-column:3}
+  .rival-leader{grid-column:1/-1;grid-row:2}
+}
 .mm-table-scroll{overflow-x:auto;max-width:100%;scrollbar-width:thin}
 .mm-table{width:100%;border-spacing:0;border-collapse:collapse;font-size:.92rem}
 .mm-table th{background:#f5f7fa;color:var(--mm-sub);font-size:.8rem;font-weight:600}

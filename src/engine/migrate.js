@@ -1,69 +1,43 @@
-import * as v041 from '../legacy-v041/index.js?v=0.6.1';
-import { replayArchivePrefix as replayThrough040 } from '../legacy-v041/migrate.js?v=0.6.1';
-import { initializeMandates } from './organization.js?v=0.6.1';
-import { ENGINE_VERSION } from './scenario.js?v=0.6.1';
-import { verifyReplay } from './replay.js?v=0.6.1';
-function validBoundary(earlier, later) {
-    return earlier === undefined || Number.isInteger(earlier) && earlier >= 0 && later !== undefined && earlier <= later;
-}
+import { seatExecutives } from './leadership.js?v=0.9.1';
+import * as v07 from '../legacy-v070/index.js?v=0.9.1';
+import { replayArchivePrefix as through05, validateBoundaries as validateVintage } from '../legacy-v070/migrate.js?v=0.9.1';
+import { verifyReplay as verifyVintage } from '../legacy-v070/replay.js?v=0.9.1';
+import { ENGINE_VERSION } from './scenario.js?v=0.9.1';
 export function validateBoundaries(saved) {
-    const { legacyQuarters: q03, v04Quarters: q040, v041Quarters: q041 } = saved;
-    if (!validBoundary(q041, saved.history.length) || !validBoundary(q040, q041) || !validBoundary(q03, q040) || q03 !== undefined && saved.campaignLength !== 60) {
+    const end = saved.v07Quarters, prior = saved.v08Quarters;
+    if (prior !== undefined && (saved.difficulty !== 'easy' || !Number.isInteger(prior) || prior < (end ?? 0) || prior > saved.history.length)) throw Error('저장된 엔진 전환 분기가 결정 기록에 일치하지 않습니다.');
+    if (end === undefined && saved.v05Quarters !== undefined || end !== undefined && (!Number.isInteger(end) || end < 0 || end > saved.history.length || (saved.v05Quarters ?? 0) > end)) {
         throw Error('저장된 엔진 전환 분기가 결정 기록에 일치하지 않습니다.');
     }
+    validateVintage(saved);
 }
 function upgrade(archive) {
     const state = {
         ...archive,
         engineVersion: ENGINE_VERSION,
-        v041Quarters: archive.decisions.length
+        difficulty: 'easy',
+        v07Quarters: archive.history.length
     };
-    if (state.status === 'playing') {
-        for (const company of state.companies)initializeMandates(company, state.campaignLength);
-    }
+    if (state.status === 'playing') seatExecutives(state);
     return state;
 }
-function replay041(previous, boundary) {
-    const start = previous.v04Quarters;
-    let archive = start === undefined ? v041.createGame(previous.seed, previous.campaignLength) : replayThrough040(previous, start);
-    for (const order of previous.decisions.slice(start ?? 0, boundary)){
-        archive = v041.advance(archive, order, archive.quarterIndex);
-    }
-    const original = previous.history.slice(0, boundary);
-    for (const row of archive.history.slice(start ?? 0)){
-        for (const [id, expected] of Object.entries(row.accounts)){
-            const actual = original[row.q]?.accounts?.[id];
-            const report = actual?.liquidity, reference = expected.liquidity;
-            if (!actual || !report || !reference || report.interestCoverage === reference.interestCoverage) continue;
-            if (!(actual.interest >= 0 && actual.interest < 1e-8 && expected.interest >= 0 && expected.interest < 1e-8)) continue;
-            const ratio = actual.interest === 0 ? null : actual.opCash / actual.interest;
-            if (ratio !== report.interestCoverage || ratio !== null && !Number.isFinite(ratio)) continue;
-            reference.interestCoverage = ratio;
-            const company = archive.companies.find((c)=>c.id === id);
-            if (company && company.org.lastClosed === row.q) company.org.liquidity.interestCoverage = ratio;
-        }
-    }
-    verifyReplay(archive.history, original, false);
-    archive.history = original;
-    return archive;
-}
 export function restoreArchive(json) {
-    const saved = JSON.parse(json);
-    let archive;
-    if (saved.engineVersion === '0.4.1') {
-        v041.validateState(saved);
-        validateBoundaries({
-            ...saved,
-            v041Quarters: saved.history.length
-        });
-        archive = replay041(saved, saved.history.length);
-        verifyReplay(archive, saved, false);
-    } else {
-        archive = v041.restore(json);
-        archive.history = saved.history;
-    }
+    const original = JSON.parse(json);
+    const archive = v07.restore(json);
+    archive.history = original.history;
     return upgrade(archive);
 }
 export function replayArchivePrefix(saved, boundary) {
-    return upgrade(replay041(saved, boundary));
+    const start = saved.v05Quarters;
+    let archive = start === undefined ? v07.createGame(saved.seed, saved.campaignLength) : through05(saved, start);
+    for (const decision of saved.decisions.slice(start ?? 0, boundary)){
+        archive = v07.advance(archive, decision, archive.quarterIndex);
+    }
+    const history = saved.history.slice(0, boundary);
+    verifyVintage(archive.history, history, false);
+    archive.history = history;
+    return {
+        ...upgrade(archive),
+        engineVersion: saved.engineVersion
+    };
 }

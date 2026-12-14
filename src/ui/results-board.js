@@ -1,9 +1,9 @@
-import { officeText } from '../engine/organization.js?v=0.6.1';
-import { executiveBriefing } from './executive-briefing.js?v=0.6.1';
-import { finalScoreSummary } from './scorecard.js?v=0.6.1';
-import { COMPANIES } from '../engine/scenario.js?v=0.6.1';
-import { RESEARCH_SPECS } from '../engine/ops-config.js?v=0.6.1';
-import { PRODUCTS, goods, total, quarterLabel } from '../engine/types.js?v=0.6.1';
+import { officeText } from '../engine/organization.js?v=0.9.1';
+import { executiveBriefing } from './executive-briefing.js?v=0.9.1';
+import { finalScoreSummary } from './scorecard.js?v=0.9.1';
+import { COMPANIES } from '../engine/scenario.js?v=0.9.1';
+import { RESEARCH_SPECS } from '../engine/ops-config.js?v=0.9.1';
+import { PRODUCTS, goods, total, quarterLabel } from '../engine/types.js?v=0.9.1';
 const fmt = (value, digits = 1)=>value.toLocaleString('ko-KR', {
         maximumFractionDigits: digits
     });

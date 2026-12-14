@@ -1,10 +1,10 @@
-import { PRODUCTS, goods, total, draw, quarterLabel, baseDecision } from './types.js?v=0.6.1';
-import { COMPANIES, ENGINE_VERSION, SCHEMA_VERSION } from './scenario.js?v=0.6.1';
-import { initOps, openOps, runOps, sellGoods, planProduction, projection } from './operations.js?v=0.6.1';
-import { initOrg, openOrg, payroll, resolveGroup, recordWork, closeOrg, activeDirectives } from './organization.js?v=0.6.1';
-import { initWorld, openWorld, clearMarket, rivalDecision } from './market.js?v=0.6.1';
-import { PEOPLE } from './org-config.js?v=0.6.1';
-import { PRICE_ADJUSTMENT_LIMIT } from './market-config.js?v=0.6.1';
+import { PRODUCTS, goods, total, draw, quarterLabel, baseDecision } from './types.js?v=0.9.1';
+import { COMPANIES, ENGINE_VERSION, SCHEMA_VERSION } from './scenario.js?v=0.9.1';
+import { initOps, openOps, runOps, sellGoods, planProduction, projection } from './operations.js?v=0.9.1';
+import { initOrg, openOrg, payroll, resolveGroup, recordWork, closeOrg, activeDirectives } from './organization.js?v=0.9.1';
+import { initWorld, openWorld, clearMarket, rivalDecision } from './market.js?v=0.9.1';
+import { PEOPLE } from './org-config.js?v=0.9.1';
+import { PRICE_ADJUSTMENT_LIMIT } from './market-config.js?v=0.9.1';
 export { quarterLabel };
 function openQuarter(s) {
     const q = s.quarterIndex;

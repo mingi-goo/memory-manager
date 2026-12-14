@@ -1,22 +1,34 @@
-import { PRODUCTS, baseDecision, draw, goods } from './types.js?v=0.6.1';
-import { allocateCustomerOrders, MARKET_RULES, pricePressure } from './marketRules.js?v=0.6.1';
-import { BUYER_BUDGETS, CUSTOMER_RETENTION, CUSTOMER_SWITCHING, ENTRANT_PROGRAM, EVENT_TEMPLATES, PRICE_ADJUSTMENT_LIMIT, PRODUCT_MARKETS, STOCK_OVERHANG_WEIGHT } from './market-config.js?v=0.6.1';
-import { FACTORY, FRONT_COST, FAB_COST, PACKAGE_COST, MAX_TECH } from './ops-config.js?v=0.6.1';
+import { PRODUCTS, baseDecision, draw, goods } from './types.js?v=0.9.1';
+import { payroll, debtInterest, workforceFactors } from './organization.js?v=0.9.1';
+import { allocateCustomerOrders, MARKET_RULES, pricePressure } from './marketRules.js?v=0.9.1';
+import { BUYER_BUDGETS, CUSTOMER_RETENTION, CUSTOMER_SWITCHING, ENTRANT_PROGRAM, EVENT_TEMPLATES, GROWTH_RANGE, PRICE_ADJUSTMENT_LIMIT, PRODUCT_MARKETS, STOCK_OVERHANG_WEIGHT } from './market-config.js?v=0.9.1';
+import { FACTORY, FRONT_COST, FAB_COST, FAB_INSTALLMENTS, FAB_UNITS, PACKAGE_COST, PACKAGE_INSTALLMENTS, PACKAGE_UNITS, MAX_TECH } from './ops-config.js?v=0.9.1';
+import { activeResearch, researchTerms, bitFactor, projection, certifiedLevel, packagingYield } from './operations.js?v=0.9.1';
+import { RIVAL_PROFILES, rivalOutlook } from './rival-planning.js?v=0.9.1';
 export { pricePressure, MARKET_RULES };
 const clamp = (n, a, b)=>Math.min(b, Math.max(a, n));
 const byProduct = (f)=>goods(f('DRAM'), f('HBM'), f('NAND'));
 const programOf = (c)=>ENTRANT_PROGRAM[c.id];
 const entrant = (c)=>Boolean(programOf(c));
-const currentOpsSupply = (c)=>{
+function stackYield(c) {
+    return packagingYield(c.ops);
+}
+function currentOpsSupply(c) {
     const k = c.ops.capacity, y = c.ops.yields, p = c.policy;
-    return goods(k.dram * p.dramUtil / 100 * (1 - p.hbmMix / 100) * y.DRAM, Math.min(k.packaging, k.dram * p.dramUtil / 100 * p.hbmMix / 100 * y.HBM) * FACTORY.packageYield, k.nand * p.nandUtil / 100 * y.NAND);
-};
+    const staff = c.org.retention;
+    const front = k.dram * p.dramUtil / 100;
+    return goods(front * (1 - p.hbmMix / 100) * y.DRAM * bitFactor(c.ops, 'DRAM') * staff, Math.min(k.packaging, front * p.hbmMix / 100 * y.HBM * bitFactor(c.ops, 'HBM')) * stackYield(c) * staff, k.nand * p.nandUtil / 100 * y.NAND * bitFactor(c.ops, 'NAND') * staff);
+}
 export function initWorld(companies, seed) {
     const incumbents = companies.filter((c)=>c.active && !entrant(c));
     const installed = incumbents.map(currentOpsSupply);
     const initialStock = byProduct((p)=>incumbents.reduce((sum, c)=>sum + c.ops.inventory[p], 0));
     const initialSupply = byProduct((p)=>installed.reduce((sum, s)=>sum + s[p], 0));
     const baseDemand = byProduct((p)=>Math.max(1, initialSupply[p]) * PRODUCT_MARKETS[p].openingLoad);
+    const trend = byProduct((p)=>{
+        const [low, high] = GROWTH_RANGE[p];
+        return low + (high - low) * draw(seed, -1, 'structural', p);
+    });
     return {
         q: -1,
         prices: byProduct((p)=>PRODUCT_MARKETS[p].openingQuote),
@@ -24,6 +36,7 @@ export function initWorld(companies, seed) {
             ...baseDemand
         },
         baseDemand,
+        trend,
         initialSupply,
         initialStock,
         macro: (draw(seed, -1, 'macro') - 0.5) * 0.05,
@@ -90,18 +103,22 @@ function entrantOpening(w, company, q, grants) {
     const hasSample = ops.inventory[p] > 0 || due.some((l)=>l.quantity > 0);
     const oldStage = company.entryStage;
     if (q >= plan.entry && ops.yields[p] >= 0.50 && completed >= 2 && hasSample && company.entryStage === 0) company.entryStage = 1;
-    if (company.entryStage === 1 && q >= plan.entry + 2 && ops.tech[plan.research] >= 1 && completed >= 24 && ops.yields[p] >= 0.55) company.entryStage = 2;
-    if (company.entryStage === 2 && q >= plan.entry + 6 && ops.tech[plan.research] >= 2 && completed >= 80 && ops.yields[p] >= 0.60) company.entryStage = 3;
+    if (company.entryStage === 1 && q >= plan.entry + 2 && certifiedLevel(ops, plan.research, q) >= 1 && completed >= 24 && ops.yields[p] >= 0.55) company.entryStage = 2;
+    if (company.entryStage === 2 && q >= plan.entry + 6 && certifiedLevel(ops, plan.research, q) >= 2 && completed >= 80 && ops.yields[p] >= 0.60) company.entryStage = 3;
     if (company.entryStage > oldStage) {
         w.notes.push(company.name + ' · ' + (company.entryStage === 1 ? '범용' : company.entryStage === 2 ? '모바일' : p === 'NAND' ? '기업용 SSD' : '서버 DRAM') + ' 판매 자격 취득');
     }
     if (oldStage >= 1) install('commercial', 1000, '초도 양산 검증 지원');
     if (ops.projects.some((i)=>i.kind === 'fab' && i.paidStages >= 2)) install('foundation', 1950, '팹 건설 진척 지원');
     if (oldStage >= 2) install('mobile', 1100, '모바일 적격성 지원');
-    if (oldStage >= 3 && ops.projects.some((i)=>i.kind === 'fab' && i.ready !== null && i.ready <= q)) install('advanced', 1000, '고도화 투자 지원');
+    if (oldStage >= 3 && ops.projects.some((i)=>i.kind === 'fab' && i.ready !== null && i.ready <= q)) install('advanced', plan.advancedGrant, '고도화 투자 지원');
+    if (company.id === 'gxmt' && oldStage >= 3 && certifiedLevel(ops, 'stack', q) >= 2 && (w.last?.sales.gxmt?.HBM ?? 0) > 0) install('stack', 400, 'HBM 양산 검증 지원');
+}
+export function demandGrowth(world, p) {
+    return world.trend?.[p] ?? PRODUCT_MARKETS[p].quarterlyGrowth;
 }
 export function baselineDemand(world, q) {
-    return byProduct((p)=>world.baseDemand[p] * (1 + PRODUCT_MARKETS[p].quarterlyGrowth) ** q);
+    return byProduct((p)=>world.baseDemand[p] * (1 + demandGrowth(world, p)) ** q);
 }
 function marketableStock(row, p) {
     return row.effectiveInventory?.[p] ?? Math.max(0, row.offered[p] - row.sold[p]);
@@ -135,32 +152,57 @@ export function openWorld(world, companies, seed, q) {
     for (const c of companies)entrantOpening(world, c, q, grants);
     return grants;
 }
-function salesTier(c, p) {
+function generation(c, p) {
+    return 1 + certifiedLevel(c.ops, p === 'HBM' ? 'stack' : p === 'NAND' ? 'nand' : 'yield');
+}
+function salesTier(c, p, frontier = generation(c, p)) {
     if (!c.active) return -1;
-    if (!entrant(c)) {
-        if (p === 'DRAM' && c.ops.capacity.dram <= 0 || p === 'HBM' && c.ops.capacity.packaging <= 0 || p === 'NAND' && c.ops.capacity.nand <= 0) return -1;
-        return p === 'HBM' ? 0 : 2;
+    const lag = frontier - generation(c, p);
+    if (p === 'HBM') {
+        if (c.ops.capacity.packaging <= 0 || entrant(c) && (programOf(c).product !== 'DRAM' || c.entryStage !== 3 || certifiedLevel(c.ops, 'stack') < 1)) return -1;
+        return lag > 0 ? 0 : 1;
     }
-    const plan = programOf(c);
-    if (p === 'HBM') return plan.product === 'DRAM' && c.entryStage === 3 && c.ops.tech.stack >= 1 && c.ops.capacity.packaging > 0 ? 0 : -1;
-    return p === plan.product ? c.entryStage - 1 : -1;
+    if ((p === 'DRAM' ? c.ops.capacity.dram : c.ops.capacity.nand) <= 0) return -1;
+    const certified = entrant(c) ? p === programOf(c).product ? c.entryStage - 1 : -1 : 2;
+    return Math.min(certified, lag > MARKET_RULES.mobileMaxLag ? 0 : lag > MARKET_RULES.enterpriseMaxLag ? 1 : 2);
+}
+function qualifiedSuppliers(companies, p) {
+    const firms = companies.filter((c)=>salesTier(c, p) >= 0);
+    return {
+        count: firms.length,
+        frontier: Math.max(1, ...firms.map((c)=>generation(c, p)))
+    };
+}
+export function productQualification(companies, company, p) {
+    const { frontier } = qualifiedSuppliers(companies, p);
+    const tier = salesTier(company, p, frontier);
+    return {
+        generation: generation(company, p),
+        frontier,
+        tier,
+        eligibleDemand: productSegments(p).slice(0, tier + 1).reduce((sum, share)=>sum + share, 0)
+    };
 }
 function productSegments(p) {
-    return p === 'HBM' ? [
-        1
-    ] : MARKET_RULES.exposure;
+    return p === 'HBM' ? MARKET_RULES.hbmExposure : MARKET_RULES.exposure;
 }
 function customerHistory(world, p) {
     const last = world.last;
     if (!last) return undefined;
     const segments = productSegments(p);
     let sold = last.salesByTier?.[p];
-    if (!sold) {
+    if (sold && sold.length === 1 && p === 'HBM') {
+        const prior = sold[0];
+        sold = segments.map((share)=>Object.fromEntries(Object.entries(prior).map(([id, n])=>[
+                    id,
+                    n * share
+                ])));
+    } else if (!sold) {
         const previous = world.previousOffers?.[p] ?? [];
         const known = Object.entries(last.sales).map(([id, values])=>({
                 id,
                 remaining: values[p],
-                tier: previous.find((o)=>o.id === id)?.tier ?? segments.length - 1
+                tier: p === 'HBM' ? segments.length - 1 : previous.find((o)=>o.id === id)?.tier ?? segments.length - 1
             })).sort((a, b)=>a.tier - b.tier || a.id.localeCompare(b.id));
         sold = segments.map(()=>({}));
         const room = segments.map((weight)=>last.demand[p] * weight);
@@ -174,8 +216,13 @@ function customerHistory(world, p) {
             }
         }
     }
+    const premiums = Object.fromEntries(Object.keys(last.sales).map((id)=>[
+            id,
+            previousPremium(world, id, p)
+        ]));
     return {
         demand: last.demand[p],
+        premiums,
         salesByTier: sold,
         ...CUSTOMER_SWITCHING[p]
     };
@@ -191,7 +238,8 @@ function previousPremium(world, id, p) {
     const volume = row.sales[id]?.[p] ?? 0;
     return volume > 1e-8 ? 100 * (row.byProductRevenue[id][p] / (row.quotes[p] * volume) - 1) : 0;
 }
-function commercialUnits(quantity, premium, p, demand) {
+function commercialUnits(quantity, premium, p, demand, lag = 0) {
+    premium += lag * CUSTOMER_SWITCHING[p].technologyValue;
     if (quantity <= 0 || premium <= 0) return Math.max(0, quantity);
     const b = BUYER_BUDGETS[p];
     const relativeAcceptance = (1 + Math.exp(-b.medianPremium / b.dispersion)) / (1 + Math.exp((premium - b.medianPremium) / b.dispersion));
@@ -203,28 +251,30 @@ function budgetMedian(world, p, scarcity) {
     return budgets.medianPremium + budgets.scarcityLift * scarcity - affordability;
 }
 function productBook(world, companies, p) {
-    const eligible = companies.filter((c)=>salesTier(c, p) >= 0);
-    const neutralShare = 1 / Math.max(1, eligible.length);
+    const { frontier, count } = qualifiedSuppliers(companies, p);
+    const neutralShare = 1 / Math.max(1, count);
     const offers = companies.map((c)=>{
-        const tier = salesTier(c, p);
+        const tier = salesTier(c, p, frontier);
         const capacity = p === 'NAND' ? c.ops.capacity.nand : p === 'HBM' ? c.ops.capacity.packaging : c.ops.capacity.dram;
         const quality = entrant(c) ? 0.77 + Math.max(0, c.entryStage - 1) * 0.09 : 1;
-        const tech = p === 'HBM' ? c.ops.tech.stack : p === 'NAND' ? c.ops.tech.nand : c.ops.tech.yield;
+        const lag = Math.max(0, frontier - generation(c, p));
         const share = world.last ? knownCustomerShare(world, c.id, p) : neutralShare;
         const preference = clamp(1 + CUSTOMER_RETENTION.preferenceStrength * (share - neutralShare), CUSTOMER_RETENTION.minWeight, CUSTOMER_RETENTION.maxWeight);
         return {
             id: c.id,
             tier,
+            generation: generation(c, p),
             quantity: tier < 0 ? 0 : c.ops.inventory[p],
-            qualityValue: (quality - 1) * 32 + CUSTOMER_SWITCHING[p].technologyValue * tech,
-            baseWeight: Math.sqrt(Math.max(0.1, capacity)) * quality * (1 + 0.05 * tech) * preference,
+            lag,
+            qualityValue: (quality - 1) * 32 - CUSTOMER_SWITCHING[p].technologyValue * lag,
+            baseWeight: Math.sqrt(Math.max(0.1, capacity)) * quality * preference,
             premium: clamp(c.policy.sales[p], -PRICE_ADJUSTMENT_LIMIT, PRICE_ADJUSTMENT_LIMIT)
         };
     });
     const available = offers.reduce((n, o)=>n + o.quantity, 0);
     const demand = world.demand[p];
     const supply = world.last?.effectiveProduction?.[p] ?? world.last?.supply[p] ?? world.initialSupply[p];
-    const standingAvailable = offers.reduce((n, o)=>n + commercialUnits(o.quantity, previousPremium(world, o.id, p), p, demand), 0);
+    const standingAvailable = offers.reduce((n, o)=>n + commercialUnits(o.quantity, previousPremium(world, o.id, p), p, demand, o.lag), 0);
     const scale = Math.max(1e-6, demand);
     const scarcity = clamp(0.56 * (1 - supply / scale) + 0.44 * (1 - standingAvailable / (1.2 * scale)), -0.70, 0.82);
     const median = budgetMedian(world, p, scarcity);
@@ -243,20 +293,29 @@ export function availableOffers(state) {
 export function effectiveOffers(state, playerSales) {
     return byProduct((p)=>{
         const book = productBook(state.world, state.companies, p);
-        return book.offers.reduce((sum, o)=>sum + commercialUnits(o.quantity, o.id === 'sasung' && playerSales ? playerSales[p] : o.premium, p, book.demand), 0);
+        return book.offers.reduce((sum, o)=>sum + commercialUnits(o.quantity, o.id === 'sasung' && playerSales ? playerSales[p] : o.premium, p, book.demand, o.lag), 0);
     });
 }
 function ordersAt(book, playerPremium, sellerId = 'sasung') {
     const budgets = BUYER_BUDGETS[book.p];
     const offers = book.offers.map((o)=>{
         const premium = o.id === sellerId && playerPremium !== undefined ? playerPremium : o.premium;
+        const valuePrice = premium - (o.qualityValue ?? 0);
+        const lagCost = (o.lag ?? 0) * CUSTOMER_SWITCHING[book.p].technologyValue;
+        const willingness = (price)=>1 / (1 + Math.exp((price + lagCost - book.median) / budgets.dispersion));
+        const last = book.history?.premiums?.[o.id];
+        const standing = last === undefined ? undefined : {
+            valuePrice: last - (o.qualityValue ?? 0),
+            willing: willingness(last)
+        };
         return {
             id: o.id,
             tier: o.tier,
             quantity: o.quantity,
-            valuePrice: premium - (o.qualityValue ?? 0),
-            weight: o.baseWeight * Math.exp(-premium * budgets.relativeSensitivity),
-            willing: 1 / (1 + Math.exp((premium - book.median) / budgets.dispersion))
+            valuePrice,
+            standing,
+            weight: o.baseWeight * Math.exp(-valuePrice * budgets.relativeSensitivity),
+            willing: willingness(premium)
         };
     });
     return allocateCustomerOrders(book.demand, offers, productSegments(book.p), book.history);
@@ -294,13 +353,14 @@ function calculateMarket(world, companies, q, completed) {
             const n = Math.min(c.ops.inventory[p], orders.sales[c.id] ?? 0);
             retainedSales[c.id][p] = Math.min(n, orders.retained[c.id] ?? 0);
             contestedSales[c.id][p] = n - retainedSales[c.id][p];
-            if (salesTier(c, p) >= 0) {
+            const offer = book.offers.find((o)=>o.id === c.id);
+            if (offer.tier >= 0) {
                 const start = c.ops.inventory[p], end = Math.max(0, start - n), premium = c.policy.sales[p];
-                const near = commercialUnits(start, premium, p, book.demand);
-                const leftover = commercialUnits(end, premium, p, book.demand);
+                const near = commercialUnits(start, premium, p, book.demand, offer.lag);
+                const leftover = commercialUnits(end, premium, p, book.demand, offer.lag);
                 const arrival = c.ops.opening.q === q ? Math.min(start, c.ops.opening.completed[p]) : 0;
                 effectiveOffered[p] += near;
-                effectiveProduction[p] += near - commercialUnits(Math.max(0, start - arrival), premium, p, book.demand);
+                effectiveProduction[p] += near - commercialUnits(Math.max(0, start - arrival), premium, p, book.demand, offer.lag);
                 effectiveInventory[p] += leftover;
                 overhang[p] += end - leftover;
             }
@@ -411,6 +471,7 @@ export function projectSales(state, premiums) {
             cogs,
             grossProfit: revenue - cogs,
             remaining: available - quantity,
+            share: market.sold[p] > 1e-10 ? quantity / market.sold[p] : 0,
             retained: market.retainedSales[player.id][p],
             contested: market.contestedSales[player.id][p]
         };
@@ -424,229 +485,311 @@ function closestMaximum(candidates, objective, current) {
         if (maximum - candidate[objective] > 1e-7) continue;
         if (!best || Math.abs(candidate.premium - current) < Math.abs(best.premium - current)) best = candidate;
     }
-    return best.premium;
+    return best;
+}
+function strategyContext(world, book) {
+    const { p, offers, demand } = book;
+    const priorSales = world.last?.sold[p] ?? 0;
+    const priorShare = priorSales > 1e-10 ? (world.last?.sales.sasung[p] ?? 0) / priorSales : 0;
+    const equalShare = 1 / Math.max(1, offers.filter((o)=>o.tier >= 0).length);
+    const segments = productSegments(p);
+    const playerTier = offers.find((o)=>o.id === 'sasung').tier;
+    let shortage = false, remaining = 0;
+    for(let tier = segments.length - 1; tier >= 0; tier--){
+        remaining += offers.reduce((sum, o)=>sum + (o.tier === tier ? o.quantity : 0), 0);
+        if (tier <= playerTier && remaining < demand * segments[tier] - 1e-10) shortage = true;
+        remaining = Math.max(0, remaining - demand * segments[tier]);
+    }
+    return {
+        targetShare: priorShare || equalShare,
+        hasPriorShare: priorShare > 0,
+        shortage
+    };
+}
+export function salesStrategyContext(state, p) {
+    return strategyContext(state.world, productBook(state.world, state.companies, p));
 }
 export function recommendSalesPrices(state) {
     const player = state.companies.find((c)=>c.id === 'sasung');
     if (!player) throw Error('판매 제안을 위한 회사를 찾을 수 없습니다.');
     const result = {
         revenue: goods(),
-        grossProfit: goods()
+        grossProfit: goods(),
+        shareDefense: goods(),
+        clearance: goods(),
+        scarcity: goods()
     };
     for (const p of PRODUCTS){
         const current = Math.round(player.policy.sales[p]);
-        result.revenue[p] = result.grossProfit[p] = current;
+        for (const prices of Object.values(result))prices[p] = current;
         const available = player.ops.inventory[p];
         if (available <= 1e-10) continue;
         const book = productBook(state.world, state.companies, p);
         const candidates = [];
         for(let premium = -PRICE_ADJUSTMENT_LIMIT; premium <= PRICE_ADJUSTMENT_LIMIT; premium++){
-            const quantity = Math.min(available, ordersAt(book, premium).sales[player.id]);
+            const sales = ordersAt(book, premium).sales;
+            const quantity = Math.min(available, sales[player.id]);
+            const sold = Object.values(sales).reduce((sum, n)=>sum + n, 0);
             const revenue = quantity * state.world.prices[p] * (1 + premium / 100);
             candidates.push({
                 premium,
                 revenue,
-                grossProfit: revenue - projectedCostOfSales(player, p, quantity)
+                grossProfit: revenue - projectedCostOfSales(player, p, quantity),
+                quantity,
+                share: sold > 1e-10 ? quantity / sold : 0
             });
         }
-        result.revenue[p] = closestMaximum(candidates, 'revenue', current);
-        result.grossProfit[p] = closestMaximum(candidates, 'grossProfit', current);
+        const maxQuantity = Math.max(...candidates.map((c)=>c.quantity));
+        if (maxQuantity <= 1e-10) continue;
+        const revenue = closestMaximum(candidates, 'revenue', current);
+        result.revenue[p] = revenue.premium;
+        result.grossProfit[p] = closestMaximum(candidates, 'grossProfit', current).premium;
+        const { targetShare, shortage } = strategyContext(state.world, book);
+        const attainable = Math.min(targetShare, Math.max(...candidates.map((c)=>c.share)));
+        const defending = candidates.filter((c)=>c.share >= attainable - 1e-10);
+        result.shareDefense[p] = closestMaximum(defending, 'grossProfit', current).premium;
+        const clearing = candidates.filter((c)=>c.quantity >= maxQuantity - 1e-10);
+        result.clearance[p] = closestMaximum(clearing, 'revenue', current).premium;
+        result.scarcity[p] = shortage ? candidates.findLast((c)=>c.quantity >= .9 * revenue.quantity).premium : result.grossProfit[p];
     }
     return result;
 }
 export function suggestSalesPrices(state) {
     return recommendSalesPrices(state).revenue;
 }
-export function rivalDecision(c, world, q, _seed) {
+function observedFrontier(c, w, p) {
+    const offers = w.previousOffers?.[p] ?? [];
+    const own = offers.find((o)=>o.id === c.id);
+    const prior = (own?.generation ?? generation(c, p)) + (own?.lag ?? 0);
+    return Math.max(generation(c, p), prior, ...offers.filter((o)=>o.tier >= 0).map((o)=>o.generation ?? 1));
+}
+export function rivalPremium(c, w, p, tight, coverage, distress, strategy = 'balance', priorMarkets = []) {
+    const frontier = observedFrontier(c, w, p), tier = salesTier(c, p, frontier);
+    if (tier < 0) return 0;
+    const profile = RIVAL_PROFILES[c.id], stock = c.ops.inventory[p], posted = w.previousOffers?.[p];
+    const anchor = Math.round(clamp(22 * tight - 8 * Math.tanh((coverage - 1.15) / 1.3) + 6 * (profile.margin - .58), -30, 36));
+    if (!posted?.length || stock < 1e-8) return anchor;
+    const previous = posted.find((o)=>o.id === c.id);
+    const sales = w.last?.sales[c.id]?.[p] ?? 0;
+    const soldOut = sales > 0 && sales + 1e-7 >= (previous?.quantity ?? Infinity);
+    const prior = priorMarkets.at(-1), priorSales = prior?.sales[c.id]?.[p] ?? 0;
+    const share = knownCustomerShare(w, c.id, p);
+    const priorShare = priorSales / Math.max(1e-6, prior?.sold[p] ?? 0);
+    const demand = w.demand[p], lag = frontier - generation(c, p);
+    const quality = entrant(c) ? .77 + Math.max(0, c.entryStage - 1) * .09 : 1;
+    const capacity = p === 'HBM' ? c.ops.capacity.packaging : p === 'DRAM' ? c.ops.capacity.dram : c.ops.capacity.nand;
+    const peers = posted.filter((o)=>o.id !== c.id && o.tier >= 0);
+    const preference = clamp(1 + CUSTOMER_RETENTION.preferenceStrength * (share - 1 / (1 + peers.length)), CUSTOMER_RETENTION.minWeight, CUSTOMER_RETENTION.maxWeight);
+    const offers = [
+        ...peers,
+        {
+            id: c.id,
+            quantity: stock,
+            tier,
+            lag,
+            premium: c.policy.sales[p],
+            qualityValue: (quality - 1) * 32 - CUSTOMER_SWITCHING[p].technologyValue * lag,
+            baseWeight: Math.sqrt(Math.max(.1, capacity)) * quality * preference
+        }
+    ];
+    const available = offers.reduce((sum, o)=>sum + o.quantity, 0);
+    const effective = offers.reduce((sum, o)=>sum + commercialUnits(o.quantity, o.premium, p, demand, o.lag), 0);
+    const supply = w.last?.effectiveProduction?.[p] ?? w.last?.supply[p] ?? w.initialSupply[p];
+    const scarcity = clamp(.56 * (1 - supply / Math.max(1e-6, demand)) + .44 * (1 - effective / Math.max(1e-6, 1.2 * demand)), -.70, .82);
+    const book = {
+        p,
+        offers,
+        available,
+        demand,
+        median: budgetMedian(w, p, scarcity),
+        history: customerHistory(w, p)
+    };
+    const shortage = coverage < 1 || soldOut && coverage < 1.3;
+    const margin = strategy === 'margin' || c.leadership?.style === 'finance';
+    const liquidation = strategy === 'survival' ? .8 : 0;
+    const recovery = clamp(.20 * (coverage - 1.5) + distress + liquidation, 0, .95);
+    const cost = c.ops.inventoryValue[p] / stock;
+    const protectedCost = cost * (shortage || margin ? 1 : profile.margin) * (1 - recovery);
+    const shareLoss = clamp((priorShare - share) * 4, 0, .35);
+    const protect = strategy === 'defense' ? .22 : c.id === 'hmtc' ? .16 : c.id === 'kynix' && p === 'HBM' ? .10 : .03;
+    const loyalty = shortage || margin || strategy === 'survival' ? 0 : protect + shareLoss + (c.leadership?.style === 'share' ? .07 : 0);
+    const targetUnits = demand * Math.max(share, profile.shareTarget);
+    let best = anchor, bestScore = -Infinity;
+    function bid(premium) {
+        if (Math.abs(premium) > PRICE_ADJUSTMENT_LIMIT) return;
+        const units = ordersAt(book, premium, c.id).sales[c.id];
+        const gain = units * (w.prices[p] * (1 + premium / 100) - protectedCost);
+        const score = gain + Math.min(units, targetUnits) * loyalty * w.prices[p];
+        if (score > bestScore + 1e-7 || Math.abs(score - bestScore) <= 1e-7 && Math.abs(premium - anchor) < Math.abs(best - anchor)) {
+            bestScore = score;
+            best = premium;
+        }
+    }
+    for(let n = -PRICE_ADJUSTMENT_LIMIT; n <= PRICE_ADJUSTMENT_LIMIT; n += 10)bid(n);
+    bid(anchor);
+    for (const step of [
+        5,
+        2,
+        1
+    ]){
+        const center = best;
+        bid(center - step);
+        bid(center + step);
+    }
+    return best;
+}
+export function planRivalResearch(c, w, q, d, strategy = 'balance', campaignLength = 60) {
+    const profile = RIVAL_PROFILES[c.id], o = c.ops, active = activeResearch(o);
+    const newcomer = entrant(c), scale = o.capacity.dram + o.capacity.nand;
+    const reserve = Math.max(70, scale * profile.reserve);
+    const factors = workforceFactors(c);
+    if (!c.active || factors.researchFactor < .45 || strategy === 'survival' && !newcomer) return;
+    const pilot = c.id === 'gxmt' && o.capacity.packaging === 0;
+    const fabReady = scale >= 24 || o.projects.some((project)=>project.kind === 'fab' && project.paidStages >= 4);
+    const diversify = c.entryStage >= 2 && o.tech.yield >= 2 && fabReady;
+    const packageReserve = pilot && diversify ? PACKAGE_COST * .75 : 0;
+    const candidates = profile.research.flatMap((kind, i)=>{
+        if (o.tech[kind] >= MAX_TECH || active.some((r)=>r.kind === kind)) return [];
+        if (c.id === 'gxmt' && kind === 'stack' && (!diversify || pilot && o.tech.stack > 0)) return [];
+        if (pilot && kind === 'yield' && o.tech.yield >= 2 && scale < 24) return [];
+        const p = kind === 'stack' ? 'HBM' : kind === 'yield' ? 'DRAM' : 'NAND';
+        const spec = researchTerms(o, kind), lag = observedFrontier(c, w, p) - generation(c, p);
+        const wholesale = w.last?.prices[p] ?? w.prices[p], units = w.last?.sales[c.id]?.[p] ?? 0;
+        const cost = o.inventory[p] > 1e-8 ? o.inventoryValue[p] / o.inventory[p] : FRONT_COST[p] / o.yields[p];
+        const upside = units * Math.max(0, wholesale - cost) / spec.cost;
+        const urgent = lag > (p === 'HBM' ? 0 : MARKET_RULES.enterpriseMaxLag);
+        const strategic = kind === 'stack' && c.id === 'gxmt' && o.tech.stack === 0;
+        const focus = kind === 'stack' && c.id === 'kynix' ? .65 : 0;
+        const value = focus + (urgent ? 1.3 : 0) + .4 * lag + .45 * Math.min(1.4, upside) - .70 * o.tech[kind] - .27 * i + (strategic ? 2 : 0) - .4 * spec.delayRisk;
+        return [
+            {
+                kind,
+                spec,
+                urgent,
+                value
+            }
+        ];
+    }).sort((a, b)=>b.value - a.value);
+    const tech = strategy === 'technology' || c.leadership?.style === 'technology';
+    const parallel = !newcomer && factors.researchFactor >= .85 && c.cash > reserve + 1300 && (tech || strategy === 'expansion' || candidates.filter((t)=>t.urgent).length > 1);
+    const limit = parallel ? 2 : 1;
+    const construction = o.projects.reduce((sum, project)=>{
+        if (project.ready !== null) return sum;
+        const schedule = project.kind === 'fab' ? FAB_INSTALLMENTS : PACKAGE_INSTALLMENTS;
+        return sum + project.total * schedule[project.paidStages];
+    }, d.investment === 'fab' ? FAB_COST * FAB_INSTALLMENTS[0] : d.investment === 'packaging' ? PACKAGE_COST * PACKAGE_INSTALLMENTS[0] : 0);
+    let funds = c.cash - reserve - packageReserve - construction - payroll(c) - debtInterest(c) - active.reduce((sum, r)=>sum + Math.min(r.total - r.paid, r.total / r.minQuarters), 0);
+    const orders = [];
+    for (const { kind, spec, urgent } of candidates){
+        const busy = active.length + orders.length;
+        if (busy >= limit) break;
+        if (busy && !tech && !urgent && candidates[0].urgent) continue;
+        const time = Math.ceil(spec.minQuarters * Math.max(1, busy + 1) / factors.researchFactor) + spec.qualificationQuarters;
+        if (q + time >= campaignLength) continue;
+        const provision = spec.cost * (newcomer || urgent ? .5 : strategy === 'margin' ? 1 : .75);
+        if (funds < provision) continue;
+        orders.push(kind);
+        funds -= provision;
+    }
+    if (orders.length) {
+        d.research = orders[0];
+        d.researches = orders;
+    }
+}
+import { planStrategy, evaluateOptions } from './rival-strategy.js?v=0.9.1';
+export function rivalDecision(c, world, q, seed, builds = [], priorMarkets = [], campaignLength = 60) {
     const d = baseDecision(c);
     if (!c.active) return d;
-    const k = c.ops.capacity;
-    const previous = world.last;
+    const profile = RIVAL_PROFILES[c.id];
+    const k = c.ops.capacity, previous = world.last;
+    const outlook = rivalOutlook(c, world, q, seed, builds);
     const scale = k.dram + k.nand;
-    const reserve = Math.max(85, scale * 4);
+    const reserve = Math.max(70, scale * profile.reserve);
+    const distress = clamp((reserve - c.cash) / reserve, 0, 1);
     const tight = byProduct((p)=>{
         const supply = previous?.effectiveProduction?.[p] ?? previous?.supply[p] ?? world.initialSupply[p];
         const inventory = previous ? marketableStock(previous, p) : world.initialStock[p];
         const demand = Math.max(1, world.demand[p]);
-        return clamp(0.85 * (1 - supply / demand) - 0.24 * Math.asinh(inventory / demand / MARKET_RULES.targetCoverage - 1), -1, 1);
+        const current = .85 * (1 - supply / demand) - .24 * Math.asinh(inventory / demand / MARKET_RULES.targetCoverage - 1);
+        return clamp(.68 * current + .32 * outlook.pressure[p], -1, 1);
     });
     const ownRun = currentOpsSupply(c);
-    const coverage = byProduct((p)=>c.ops.inventory[p] / Math.max(1, 0.50 * ownRun[p], previous?.sales[c.id]?.[p] ?? ownRun[p]));
-    const distress = clamp((reserve - c.cash) / reserve, 0, 1);
-    const variable = byProduct((p)=>p === 'HBM' ? (FRONT_COST.HBM / c.ops.yields.HBM + FACTORY.packageVariable) / FACTORY.packageYield : FRONT_COST[p] / Math.max(0.20, c.ops.yields[p]));
-    const margin = byProduct((p)=>world.prices[p] * (1 + c.policy.sales[p] / 100) / variable[p] - 1);
-    const target = (p)=>clamp(85 + 48 * tight[p] - Math.min(37, 9 * Math.max(0, coverage[p] - 1.1)) + 22 * Math.min(0, margin[p]) + clamp(c.bias * 100, -7, 7) - 30 * distress, 22, 100);
+    const coverage = byProduct((p)=>c.ops.inventory[p] / Math.max(1, .50 * ownRun[p], previous?.sales[c.id]?.[p] ?? ownRun[p]));
+    const bits = byProduct((p)=>c.ops.yields[p] * bitFactor(c.ops, p));
+    const variable = byProduct((p)=>FRONT_COST[p] / bits[p]);
+    variable.HBM = (variable.HBM + FACTORY.packageVariable) / stackYield(c);
+    const margin = byProduct((p)=>outlook.prices[p] / variable[p] - 1);
+    const share = byProduct((p)=>world.last ? knownCustomerShare(world, c.id, p) : profile.shareTarget);
+    function target(p) {
+        const excess = Math.max(0, coverage[p] - 1.1);
+        const caution = c.id === 'nanocron' ? 1.35 : 1;
+        const cut = caution * (Math.min(37, 10 * excess) + 32 * Math.max(0, .34 - margin[p]));
+        const regain = clamp((profile.shareTarget - share[p]) * 20, -5, 5);
+        return clamp(profile.utilization + 43 * tight[p] - cut + regain + c.bias * 75 - 34 * distress, 18, 100);
+    }
     const hbmEligible = k.dram > 0 && (!entrant(c) || c.entryStage >= 3 && c.ops.tech.stack > 0);
     const hbmAllowed = hbmEligible && k.packaging > 0;
-    const desiredMix = hbmEligible ? clamp(16 + (c.id === 'kynix' ? 13 : 0) + 32 * (tight.HBM - tight.DRAM) + 4 * (Math.min(3, coverage.DRAM) - Math.min(3, coverage.HBM)), 4, 65) : 0;
-    const dieOutput = k.dram * Math.max(0.22, c.policy.dramUtil / 100) * c.ops.yields.HBM;
-    const mixCeiling = hbmAllowed ? Math.min(100, 100 * k.packaging / Math.max(1e-6, dieOutput)) : 0;
-    const hbmTarget = Math.min(desiredMix, mixCeiling);
-    const dramTarget = clamp((1 - hbmTarget / 100) * target('DRAM') + hbmTarget / 100 * target('HBM'), 22, 100);
-    const nandTarget = target('NAND');
+    const contribution = outlook.prices.HBM * bits.HBM * stackYield(c) - FRONT_COST.HBM - FACTORY.packageVariable * bits.HBM;
+    const displacedMargin = Math.max(0, outlook.prices.DRAM * bits.DRAM - FRONT_COST.DRAM);
+    const advantage = clamp((contribution - displacedMargin) / Math.max(5, displacedMargin), -1, 1);
+    const premiumMix = advantage * (c.id === 'kynix' ? 6 : 3);
+    const desiredMix = hbmEligible ? clamp(profile.hbmMix + premiumMix + 26 * (tight.HBM - tight.DRAM) + 5 * (Math.min(3, coverage.DRAM) - Math.min(3, coverage.HBM)), 4, 70) : 0;
+    const dieOutput = k.dram * target('DRAM') / 100 * bits.HBM;
+    const hbmTarget = hbmAllowed ? Math.min(desiredMix, 100 * k.packaging / Math.max(.1, dieOutput)) : 0;
+    const dramTarget = k.dram ? (1 - hbmTarget / 100) * target('DRAM') + hbmTarget / 100 * target('HBM') : 0;
+    const nandTarget = k.nand ? target('NAND') : 0;
     const hasBuild = c.ops.projects.some((i)=>i.ready === null || i.ready > q);
     const recentlyExpanded = c.ops.projects.some((i)=>i.ready !== null && i.ready > q - 4);
     const cashHistory = c.org.liquidity?.recentServiceCash ?? [];
     const operatingCover = cashHistory.length ? cashHistory.reduce((x, y)=>x + y, 0) / cashHistory.length : 0;
-    const mainProduct = c.id === 'hioxia' || c.id === 'hmtc' ? 'NAND' : 'DRAM';
-    const qualifiedPilot = entrant(c) && c.entryStage >= 2 && scale < 24;
-    const sparePackaging = hbmAllowed && k.packaging > dieOutput * desiredMix / 100 * 1.1;
-    const fabPressure = mainProduct === 'DRAM' ? Math.max(tight.DRAM, sparePackaging ? tight.HBM * 0.40 : -1) : tight.NAND;
-    const commercialCase = fabPressure > 0.17 && coverage[mainProduct] < 1.8 && margin[mainProduct] > 0.22;
-    const fabNeed = !hasBuild && !recentlyExpanded && (entrant(c) && scale < 24 ? qualifiedPilot : commercialCase);
-    const fabFunding = FAB_COST * (qualifiedPilot ? 0.52 : 0.45) + reserve + Math.max(0, -operatingCover) * 3;
-    const pkgNeed = hbmEligible && tight.HBM > 0.10 && coverage.HBM < 1.8 && margin.HBM > 0.22 && dieOutput * desiredMix / 100 > k.packaging * 1.12;
-    const targetPrice = byProduct((p)=>{
-        const lastPremium = previous && previous.sold[p] > 0 ? (previous.prices[p] / previous.quotes[p] - 1) * 100 : 0;
-        const missed = previous ? clamp((previous.demand[p] - previous.sold[p]) / Math.max(1, previous.demand[p]), 0, 1) : 0;
-        const normalizedStock = Math.tanh((coverage[p] - 1.15) / 1.3);
-        const target = clamp(22 * tight[p] + 7 * missed + 0.23 * lastPremium - 9 * normalizedStock + (p === 'HBM' ? 2 : 0), -28, 32);
-        const sold = previous?.sales[c.id]?.[p] ?? 0;
-        const priorEnd = Math.max(0, c.ops.inventory[p] - c.ops.opening.completed[p]);
-        const posted = world.previousOffers?.[p];
-        if (!posted || sold <= 0 || sold / (sold + priorEnd) < 0.90 || c.ops.inventory[p] <= 0) return target;
-        const offers = posted.map((o)=>o.id === c.id ? {
-                ...o,
-                tier: salesTier(c, p),
-                quantity: c.ops.inventory[p]
-            } : o);
-        const median = budgetMedian(world, p, tight[p]);
-        const book = {
-            p,
-            offers,
-            available: offers.reduce((v, o)=>v + o.quantity, 0),
-            demand: world.demand[p],
-            median,
-            history: customerHistory(world, p)
-        };
-        let best = target, revenue = 0;
-        for (const premium of [
-            target,
-            -20,
-            -10,
-            0,
-            6,
-            12,
-            20,
-            28,
-            32
-        ]){
-            const candidate = ordersAt(book, premium, c.id).sales[c.id] * (1 + premium / 100);
-            if (candidate > revenue + 1e-6) {
-                best = premium;
-                revenue = candidate;
-            }
-        }
-        return 0.25 * target + 0.75 * best;
-    });
-    const options = [
-        {
-            dram: c.policy.dramUtil,
-            nand: c.policy.nandUtil,
-            hbm: c.policy.hbmMix,
-            price: 0,
-            investment: null
-        },
-        {
-            dram: dramTarget,
-            nand: nandTarget,
-            hbm: hbmTarget,
-            price: 0,
-            investment: null
-        },
-        {
-            dram: dramTarget - 9,
-            nand: nandTarget - 9,
-            hbm: hbmTarget,
-            price: -3,
-            investment: null
-        },
-        {
-            dram: dramTarget + 5,
-            nand: nandTarget - 7,
-            hbm: hbmTarget - 3,
-            price: 1,
-            investment: null
-        },
-        {
-            dram: dramTarget - 7,
-            nand: nandTarget + 5,
-            hbm: hbmTarget,
-            price: -2,
-            investment: null
-        },
-        {
-            dram: dramTarget,
-            nand: nandTarget,
-            hbm: hbmTarget,
-            price: 1,
-            investment: 'packaging'
-        },
-        {
-            dram: dramTarget,
-            nand: nandTarget,
-            hbm: hbmTarget,
-            price: 1,
-            investment: 'fab'
-        },
-        {
-            dram: dramTarget,
-            nand: nandTarget,
-            hbm: hbmTarget + 5,
-            price: 2,
-            investment: null
-        }
-    ];
-    let best = options[0], bestScore = -Infinity;
-    for (const o of options){
-        if (o.investment && (hasBuild || (o.investment === 'packaging' ? !pkgNeed || c.cash < PACKAGE_COST * 0.65 + reserve : !fabNeed || c.cash < fabFunding))) continue;
-        const gapD = k.dram ? ((o.dram - dramTarget) / 30) ** 2 : 0;
-        const gapN = k.nand ? ((o.nand - nandTarget) / 30) ** 2 : 0;
-        const mixGap = hbmAllowed ? ((o.hbm - hbmTarget) / 32) ** 2 : 0;
-        const changeCost = 0.0015 * (Math.abs(o.dram - c.policy.dramUtil) + Math.abs(o.nand - c.policy.nandUtil));
-        const investmentValue = o.investment === 'packaging' ? pkgNeed ? 1.55 : -1.0 : o.investment === 'fab' ? qualifiedPilot ? 2.3 : 1.4 : 0;
-        const score = -gapD - gapN - mixGap - changeCost + investmentValue - (k.nand * Math.abs(o.price - targetPrice.NAND) + k.dram * Math.abs(o.price - targetPrice.DRAM)) / Math.max(1, scale) * 0.008;
-        if (score > bestScore) {
-            bestScore = score;
-            best = o;
-        }
-    }
+    const main = k.dram ? 'DRAM' : 'NAND';
+    const pilot = entrant(c) && scale < 24;
+    const fabCash = FAB_UNITS * (.85 * (outlook.prices[main] * bits[main] - FRONT_COST[main]) - FACTORY.facilitiesCash - .55);
+    const matchingGrant = pilot && !world.grantsPaid.includes(c.id + '-foundation') ? Math.min(c.subsidy, 1950) : 0;
+    const fabCost = FAB_COST - matchingGrant;
+    const fabPressure = main === 'DRAM' && k.packaging > dieOutput * desiredMix / 100 * 1.1 ? Math.max(tight.DRAM, tight.HBM * .4) : tight[main];
+    const fabNeed = !hasBuild && !recentlyExpanded && fabCash * profile.payback > fabCost && (pilot ? c.entryStage >= 2 : fabPressure > .14 && coverage[main] < 1.8);
+    const fabFunding = FAB_COST * (pilot ? .48 : .47) + reserve + Math.max(0, -operatingCover) * 3;
+    const pkgCash = PACKAGE_UNITS * (.85 * (outlook.prices.HBM * stackYield(c) - FACTORY.packageVariable - (FRONT_COST.HBM + displacedMargin) / bits.HBM) - FACTORY.packageFixedCash - .8);
+    const packageThreshold = c.id === 'kynix' ? -.08 : c.id === 'gxmt' ? -.03 : .02;
+    const pkgNeed = hbmEligible && coverage.HBM < 1.8 && pkgCash * profile.payback > PACKAGE_COST && dieOutput * desiredMix / 100 > k.packaging * 1.10 && tight.HBM > packageThreshold;
+    const canFundFab = fabNeed && c.cash >= fabFunding;
+    const canFundPackage = pkgNeed && !hasBuild && c.cash >= PACKAGE_COST * .75 + reserve;
+    const direction = planStrategy(c, world, q, priorMarkets, builds, tight, distress);
     d.policy = {
-        dramUtil: k.dram ? Math.round(clamp(best.dram, 0, 100)) : 0,
-        nandUtil: k.nand ? Math.round(clamp(best.nand, 0, 100)) : 0,
-        hbmMix: hbmAllowed ? Math.round(clamp(best.hbm, 0, mixCeiling)) : 0,
-        sales: byProduct((p)=>Math.round(clamp(0.33 * c.policy.sales[p] + 0.67 * targetPrice[p] + (c.id === 'nanocron' ? 0.8 : 0), -28, 32)))
+        dramUtil: Math.round(dramTarget),
+        nandUtil: Math.round(nandTarget),
+        hbmMix: Math.round(hbmTarget),
+        sales: byProduct((p)=>rivalPremium(c, world, p, tight[p], coverage[p], distress, direction.strategy, priorMarkets))
     };
-    d.investment = best.investment;
-    if (!c.ops.research && c.cash > reserve + 300) {
-        const canDiversify = c.entryStage === 3 && scale >= 24 && c.cash > reserve + PACKAGE_COST + 360 && !hasBuild;
-        const priority = c.id === 'gxmt' ? canDiversify ? [
-            'yield',
-            'stack'
-        ] : [
-            'yield'
-        ] : c.id === 'hmtc' || c.id === 'hioxia' ? [
-            'nand'
-        ] : c.id === 'kynix' ? [
-            'stack',
-            'yield',
-            'nand'
-        ] : [
-            'yield',
-            'nand',
-            'stack'
-        ];
-        const eligible = priority.filter((r)=>c.ops.tech[r] < MAX_TECH);
-        eligible.sort((a, b)=>c.ops.tech[a] - c.ops.tech[b]);
-        d.research = eligible[0] ?? null;
-    }
+    planRivalResearch(c, world, q, d, direction.strategy, campaignLength);
+    const fabValue = canFundFab ? 2 * fabCash / fabCost : 0;
+    const packageValue = canFundPackage ? 3.5 * pkgCash / PACKAGE_COST : 0;
+    const selection = evaluateOptions({
+        c,
+        world,
+        q,
+        outlook,
+        direction,
+        bits,
+        variable,
+        stackYield: stackYield(c),
+        reserve,
+        order: d,
+        fabValue,
+        packageValue,
+        matchingGrant
+    });
+    d.policy = selection.policy;
+    d.investment = selection.investment;
+    d.plan = selection.plan;
     if (q % 4 === 3) {
         d.wageRaise = c.cash < reserve ? 1 : c.org.morale < 58 ? 5 : 3;
         d.bonusRate = c.cash < reserve ? 2 : 6;
     }
     return d;
 }
-export function forecastMarket(world, companies, q, playerSales) {
+export function forecastMarket(world, companies, q, playerSales, plan) {
     const output = [
         {
             q,
@@ -679,19 +822,16 @@ export function forecastMarket(world, companies, q, playerSales) {
     const incoming = expected.effectiveProduction ?? expected.supply;
     const liquidity = byProduct((p)=>expected.supply[p] > 1e-6 ? clamp(incoming[p] / expected.supply[p], 0, 1) : 1);
     const currentEvents = eventFactors(world.events, q);
-    const playerRate = player ? currentOpsSupply(player) : goods();
+    const ownSupply = player ? projection(player, q, plan?.policy ?? player.policy, plan?.starts) : [];
     const playerStock = player?.ops.opening.completed ?? goods();
     const reference = expected.quotes;
     for(let h = 1; h <= 4; h++){
         if (h > 1) {
             const offset = h - 1, known = eventFactors(world.events, q + offset);
-            const demand = byProduct((p)=>world.demand[p] * (1 + PRODUCT_MARKETS[p].quarterlyGrowth) ** offset * known[p] / currentEvents[p] * (quotes[p] / reference[p]) ** -PRODUCT_MARKETS[p].elasticity);
+            const demand = byProduct((p)=>world.demand[p] * (1 + demandGrowth(world, p)) ** offset * known[p] / currentEvents[p] * (quotes[p] / reference[p]) ** -PRODUCT_MARKETS[p].elasticity);
             const receipts = byProduct((p)=>{
-                let ours = playerRate[p];
-                if (player && offset <= (p === 'HBM' ? 1 : 2)) {
-                    const due = player.ops.wip.filter((l)=>l.product === p && l.due === q + offset && (p === 'HBM' ? l.stage === 'packaging' : l.stage === 'frontEnd'));
-                    if (due.length || offset === 1) ours = due.reduce((a, l)=>a + l.quantity, 0);
-                }
+                const arrivals = ownSupply[offset - 1];
+                const ours = arrivals ? arrivals.committed[p] + arrivals.planned[p] : 0;
                 return Math.max(0, expected.supply[p] - playerStock[p] + ours);
             });
             quotes = byProduct((p)=>{
@@ -705,13 +845,16 @@ export function forecastMarket(world, companies, q, playerSales) {
             });
         }
         const band = 0.045 + 0.035 * h;
+        const previous = output[h - 1], limit = MARKET_RULES.maxQuarterMove;
+        const low = byProduct((p)=>Math.max(previous.low[p] * (1 - limit), quotes[p] * (1 - band)));
+        const high = byProduct((p)=>Math.min(previous.high[p] * (1 + limit), quotes[p] * (1 + band)));
         output.push({
             q: q + h,
             prices: {
                 ...quotes
             },
-            low: byProduct((p)=>quotes[p] * (1 - band)),
-            high: byProduct((p)=>quotes[p] * (1 + band))
+            low,
+            high
         });
     }
     return output;

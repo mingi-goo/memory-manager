@@ -1,4 +1,18 @@
 export const PRICE_ADJUSTMENT_LIMIT = 50;
+export const GROWTH_RANGE = {
+    DRAM: [
+        0.001,
+        0.021
+    ],
+    HBM: [
+        0.001,
+        0.029
+    ],
+    NAND: [
+        0.002,
+        0.022
+    ]
+};
 export const PRODUCT_MARKETS = {
     DRAM: {
         price: 15,
@@ -44,10 +58,10 @@ export const BUYER_BUDGETS = {
 };
 export const STOCK_OVERHANG_WEIGHT = 0.045;
 export const CUSTOMER_RETENTION = {
-    history: 0.78,
-    preferenceStrength: 0.78,
-    minWeight: 0.80,
-    maxWeight: 1.26
+    history: 0.66,
+    preferenceStrength: 1.15,
+    minWeight: 0.66,
+    maxWeight: 1.46
 };
 export const EVENT_TEMPLATES = [
     {
@@ -140,34 +154,36 @@ export const ENTRANT_PROGRAM = {
     hmtc: {
         product: 'NAND',
         entry: 8,
-        research: 'nand'
+        research: 'nand',
+        advancedGrant: 1000
     },
     gxmt: {
         product: 'DRAM',
         entry: 16,
-        research: 'yield'
+        research: 'yield',
+        advancedGrant: 600
     }
 };
 export const CUSTOMER_SWITCHING = {
     DRAM: {
         newBuyerRate: 0.12,
-        repeatRate: 0.60,
-        toleratedGap: 6,
-        switchSpan: 18,
+        repeatRate: 0.73,
+        toleratedGap: 4,
+        switchSpan: 16,
         technologyValue: 2.2
     },
     HBM: {
         newBuyerRate: 0.08,
-        repeatRate: 0.76,
-        toleratedGap: 10,
-        switchSpan: 23,
-        technologyValue: 3.0
+        repeatRate: 0.86,
+        toleratedGap: 7,
+        switchSpan: 19,
+        technologyValue: 3.5
     },
     NAND: {
         newBuyerRate: 0.16,
-        repeatRate: 0.44,
-        toleratedGap: 4,
-        switchSpan: 15,
+        repeatRate: 0.58,
+        toleratedGap: 3,
+        switchSpan: 12,
         technologyValue: 1.8
     }
 };

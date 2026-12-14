@@ -1,8 +1,8 @@
-import { availableOffers } from '../engine/market.js?v=0.6.1';
-import { DIES_PER_STACK, FAB_INSTALLMENTS, PACKAGE_INSTALLMENTS } from '../engine/ops-config.js?v=0.6.1';
-import { campusState } from './campus.js?v=0.6.1';
-import { num, productionEstimate } from './dashboard-controls.js?v=0.6.1';
-import { factoryOutlook } from './operations-forecast.js?v=0.6.1';
+import { availableOffers, productQualification } from '../engine/market.js?v=0.9.1';
+import { DIES_PER_STACK, FAB_INSTALLMENTS, PACKAGE_INSTALLMENTS } from '../engine/ops-config.js?v=0.9.1';
+import { campusState } from './campus.js?v=0.9.1';
+import { num, productionEstimate } from './dashboard-controls.js?v=0.9.1';
+import { factoryOutlook } from './operations-forecast.js?v=0.9.1';
 export function tutorialSteps(state, draft) {
     const company = state.companies[0];
     const { policy } = draft;
@@ -16,15 +16,16 @@ export function tutorialSteps(state, draft) {
     const premium = `${change > 0 ? '+' : ''}${change}%`;
     const supply = availableOffers(state).NAND;
     const demand = state.world.demand.NAND;
+    const hbmAccess = productQualification(state.companies, company, 'HBM').eligibleDemand;
     return [
         {
             id: 'resources',
             facility: 'front',
             product: 'DRAM',
-            target: '.camp-resources',
-            title: '지금 쓸 수 있는 돈은 얼마일까요?',
-            body: '가용 현금으로 급여와 생산비를 냅니다. 차입금은 갚아야 할 돈입니다. 최근 영업이익은 첫 결산 후에 표시됩니다.',
-            hint: `현금 ${num(company.cash)}억 원 · 차입금 ${num(company.debt)}억 원. 그룹 신뢰는 투자 한도에 영향을 줍니다.`
+            target: '.camp-intro',
+            title: '취임 보고를 펼쳐 보세요',
+            body: hbmAccess < 1 ? `경쟁사의 인증 세대와 비교하세요. 지금은 HBM 수요의 ${num(100 * hbmAccess)}%에만 입찰할 수 있어요. 가격을 내려도 최신 인증이 필요한 주문은 받지 못합니다.` : '경쟁사의 인증 세대와 비교하세요. 지금은 모든 HBM 주문에 입찰할 자격이 있습니다. 실제 판매량은 가격과 재고에 따라 달라집니다.',
+            hint: `현금 ${num(company.cash)}억 원 · 차입금 ${num(company.debt)}억 원. 급여와 생산비 외에 이번 공사비 ${num(campus.payment)}억 원도 남겨 두세요.`
         },
         {
             id: 'map',
@@ -76,7 +77,7 @@ export function tutorialSteps(state, draft) {
             facility: 'market',
             product: 'NAND',
             target: '.price-compare',
-            title: '두 추천가를 직접 적용해 보세요',
+            title: '판매 목표별 추천가를 적용해 보세요',
             body: '현금 회수가 목표라면 ‘매출 최대’, 판매 원가를 뺀 이익이 목표라면 ‘매출총이익 최대’를 눌러 보세요. 경쟁사 가격에 따라 실적은 달라집니다.',
             hint: `현재안 ${premium} · 예상 회수액 ${num(nand.revenue, 1)}억 원 · 판매 후 재고 ${num(nand.remaining, 1)}천 단위`
         },
@@ -149,7 +150,7 @@ export function tutorialSteps(state, draft) {
             product: 'HBM',
             target: '.camp-facts',
             title: '연구소에서 수율을 높이세요',
-            body: '수율은 투입한 물량에서 양품이 나오는 비율입니다. ‘연구 과제 선택’에서 기술을 개발하면 완료 후 새로 투입하는 물량부터 효과가 납니다.',
+            body: '수율은 투입한 물량에서 양품이 나오는 비율입니다. 새 공정을 도입하면 첫 두 분기는 수율이 낮아질 수 있어요. 고객 인증 전에는 기존 세대로 입찰합니다.',
             hint: '여러 과제를 동시에 시작하면 연구 인력이 나뉘어 개별 과제의 진척이 느려질 수 있습니다.'
         },
         {

@@ -10,6 +10,12 @@ export const MARKET_RULES = {
         0.34,
         0.28
     ],
+    hbmExposure: [
+        0.70,
+        0.30
+    ],
+    mobileMaxLag: 3,
+    enterpriseMaxLag: 1,
     macroInertia: 0.81,
     macroInnovation: 0.045,
     priceElasticity: 0.22
@@ -67,6 +73,7 @@ export function allocateCustomerOrders(demand, offers, segments, history) {
         released: 0,
         unfilled: 0
     };
+    const reserved = zero();
     const renewalScale = prior > 0 && history ? continuing / prior * history.repeatRate : 0;
     for(let tier = segments.length - 1; tier >= 0; tier--){
         const segment = size * segments[tier];
@@ -80,21 +87,23 @@ export function allocateCustomerOrders(demand, offers, segments, history) {
         customerDemand.repeat += Object.values(priorSales).reduce((sum, n)=>sum + n, 0) * renewalScale;
         const renewals = zero(), tierSales = salesByTier[tier];
         for (const o of eligible){
-            const wanted = (priorSales[o.id] ?? 0) * renewalScale;
+            const room = Math.min(o.quantity, ceiling);
+            const wanted = Math.min(room, (priorSales[o.id] ?? 0) * renewalScale);
             if (!history || wanted <= 0) continue;
             let strongestSwitch = 0;
             const alternatives = eligible.reduce((sum, alt)=>{
                 if (alt.id === o.id) return sum;
-                const gap = (o.valuePrice ?? 0) - (alt.valuePrice ?? 0) - history.toleratedGap;
-                const switchFraction = bound(gap / history.switchSpan, 0, 1) * acceptance(alt);
+                const gap = (o.valuePrice ?? 0) - (alt.standing?.valuePrice ?? alt.valuePrice ?? 0) - history.toleratedGap;
+                const booked = alt.standing ? reserved[alt.id] : sales[alt.id];
+                const available = Math.min(alt.quantity - booked, ceiling, wanted);
+                if (available <= 1e-10) return sum;
+                const switchFraction = bound(gap / history.switchSpan, 0, 1) * (alt.standing?.willing ?? acceptance(alt));
                 strongestSwitch = Math.max(strongestSwitch, switchFraction);
-                return sum + Math.min(alt.quantity, ceiling, wanted) * switchFraction;
+                return sum + available * switchFraction;
             }, 0);
-            const keep = wanted - Math.min(alternatives, wanted * strongestSwitch);
-            const amount = Math.min(rooms.get(o.id) ?? 0, keep * acceptance(o));
-            renewals[o.id] = amount;
-            retained[o.id] += amount;
-            rooms.set(o.id, (rooms.get(o.id) ?? 0) - amount);
+            const spareFraction = Math.max(0, 1 - wanted / room);
+            const keep = wanted - Math.min(alternatives, wanted * strongestSwitch) * spareFraction;
+            renewals[o.id] = keep;
         }
         const cuts = [
             ...new Set([
@@ -105,13 +114,21 @@ export function allocateCustomerOrders(demand, offers, segments, history) {
         ].sort((a, b)=>b - a);
         for(let i = 0; i < cuts.length - 1; i++){
             const sellers = eligible.filter((o)=>acceptance(o) >= cuts[i]);
-            const renewed = sellers.reduce((sum, o)=>sum + renewals[o.id] / acceptance(o), 0);
-            const open = (cuts[i] - cuts[i + 1]) * Math.max(0, segment - renewed);
-            distribute(open, sellers, rooms, tierSales);
+            const fraction = cuts[i] - cuts[i + 1];
+            let open = fraction * segment;
+            for (const o of sellers){
+                const room = rooms.get(o.id) ?? 0;
+                const amount = Math.min(room, renewals[o.id] * fraction);
+                retained[o.id] += amount;
+                tierSales[o.id] += amount;
+                rooms.set(o.id, room - amount);
+                open -= amount;
+            }
+            distribute(Math.max(0, open), sellers, rooms, tierSales);
         }
         for (const o of eligible){
-            tierSales[o.id] += renewals[o.id];
             sales[o.id] += tierSales[o.id];
+            if (prior > 0) reserved[o.id] += Math.min(ceiling, (priorSales[o.id] ?? 0) * size / prior);
         }
     }
     const sum = (volumes)=>Object.values(volumes).reduce((a, b)=>a + b, 0);

@@ -1,7 +1,7 @@
-import { draw, investmentsOf, researchesOf } from './types.js?v=0.6.1';
-import { LABOR, MANDATE, OFFICE, OFFICE_VOICE, PEOPLE, STAFF } from './org-config.js?v=0.6.1';
-import { activeResearch, runOps } from './operations.js?v=0.6.1';
-import { FAB_COST, FAB_INSTALLMENTS, MAX_TECH, PACKAGE_COST, PACKAGE_INSTALLMENTS, RESEARCH_SPECS } from './ops-config.js?v=0.6.1';
+import { draw, investmentsOf, researchesOf } from './types.js?v=0.9.1';
+import { LABOR, MANDATE, OFFICE, OFFICE_VOICE, PEOPLE, STAFF } from './org-config.js?v=0.9.1';
+import { activeResearch, runOps } from './operations.js?v=0.9.1';
+import { FAB_COST, FAB_INSTALLMENTS, MAX_TECH, PACKAGE_COST, PACKAGE_INSTALLMENTS, RESEARCH_SPECS } from './ops-config.js?v=0.9.1';
 export const officeText = (text)=>text.replaceAll('역삼', '장사지원실');
 const clamp = (n, lo, hi)=>Math.min(hi, Math.max(lo, n));
 const active = (d)=>[
@@ -12,6 +12,56 @@ const active = (d)=>[
 export const isAnnualQuarter = (q)=>q >= 0 && q < 60 && q % 4 === 3;
 export const outstandingAwards = (org)=>org.awards.reduce((n, a)=>n + a.awarded - a.paid, 0);
 export const activeDirectives = (org)=>org.directives.filter(active);
+const MONEY_EPSILON = 1e-8;
+export const debtInterest = (c)=>c.debt > MONEY_EPSILON ? c.debt * PEOPLE.quarterlyInterest : 0;
+function formatPayment(amount) {
+    if (amount > 0 && amount < 0.1) return '0.1억 원 미만';
+    return amount.toLocaleString('ko-KR', {
+        maximumFractionDigits: 1
+    }) + '억 원';
+}
+export function trustLevel(org) {
+    if (org.trust >= 80) return {
+        label: '투자 자율',
+        budgetFactor: 1.15,
+        approval: 46,
+        requestInterval: 3,
+        description: '다음 연간 투자 한도가 15% 늘고 투자 수정안 승인 기준이 46점으로 낮아집니다.'
+    };
+    if (org.trust >= 60) return {
+        label: '일반 경영',
+        budgetFactor: 1,
+        approval: 52,
+        requestInterval: 3,
+        description: '일반 투자 한도를 적용합니다. 투자 수정안은 52점부터 승인합니다.'
+    };
+    if (org.trust >= 40) return {
+        label: '심사 강화',
+        budgetFactor: 1,
+        approval: 58,
+        requestInterval: 3,
+        description: '그룹이 실적 개선을 요구합니다. 투자 수정안은 58점부터 승인합니다.'
+    };
+    if (org.trust >= 20) return {
+        label: '경영 개입',
+        budgetFactor: 0.8,
+        approval: 60,
+        requestInterval: 2,
+        description: '다음 연간 투자 한도가 20% 줄고 그룹 지시 간격은 최소 2분기로 짧아집니다.'
+    };
+    return {
+        label: '경영개선 명령',
+        budgetFactor: 0.6,
+        approval: 64,
+        requestInterval: 2,
+        description: `다음 연간 투자 한도가 40% 줄어듭니다. 신뢰 20 미만과 영업적자가 함께 ${MANDATE.lossReviewQuarters}분기 이어지면 CEO가 해임됩니다. 현재 ${org.reviewQuarters ?? 0}분기 연속입니다.`
+    };
+}
+export function dismissalReason(c) {
+    const duration = c.org.reviewQuarters ?? 0;
+    if (c.id !== 'sasung' || c.org.trust >= 20 || duration < MANDATE.lossReviewQuarters) return null;
+    return `CEO 해임 · 그룹 신뢰 20 미만과 영업적자가 ${duration}분기 연속 이어져 이사회가 경영진 교체를 결정했습니다.`;
+}
 function initialWorkforce(basePayroll) {
     const baseline = Math.round(basePayroll * LABOR.staffPerPayroll);
     return {
@@ -58,6 +108,8 @@ export function initOrg(id) {
         morale: PEOPLE.baseMorale,
         retention: 1,
         conflict: false,
+        laborTension: 0,
+        reviewQuarters: 0,
         directives: [],
         awards: [],
         yearProfit: 0,
@@ -214,6 +266,14 @@ export function officeTerms(d) {
             return null;
     }
 }
+export function directiveDetail(d) {
+    if (d.status === 'open') return officeText(d.detail);
+    if (d.office) return officeTerms(d).target + '.';
+    if (d.kind === 'budget') return `연간 신규 팹·패키징 약정 한도는 ${formatPayment(d.amount)}입니다. 기존 공사 분할금은 별도입니다.`;
+    if (d.kind === 'transfer') return `그룹으로 이전할 금액은 ${formatPayment(d.amount)}입니다.`;
+    if (d.kind === 'support') return `그룹의 사업부 지원액은 ${formatPayment(d.amount)}입니다.`;
+    return officeText(d.detail);
+}
 function officeCandidates(c, q, seed, limit) {
     const candidates = [];
     const o = c.org;
@@ -348,6 +408,7 @@ export function openOrg(c, q, seed, campaignLength = 60) {
     org.lastOpened = q;
     const deadline = (requested)=>Math.min(requested, campaignLength - 1);
     const year = Math.floor(q / 4);
+    const level = trustLevel(org);
     if (q % 4 === 0) {
         const prior = org.awards.find((a)=>a.year === year - 1);
         if (prior && !prior.applied) {
@@ -360,13 +421,13 @@ export function openOrg(c, q, seed, campaignLength = 60) {
         if (org.groupName) {
             org.posture = choosePosture(c, q, seed);
             const multiplier = org.posture === '성장' ? 1.5 : org.posture === '균형' ? 1.15 : 0.85;
-            org.budget = Math.round(FAB_COST * multiplier * (0.9 + org.trust / 450) / 10) * 10;
+            org.budget = Math.round(FAB_COST * multiplier * (0.9 + org.trust / 450) * level.budgetFactor / 10) * 10;
             addMandate(c, q, 'budget', org.budget, deadline(q + 3), seed);
         }
     }
     if (!org.groupName || activeDirectives(org).some((d)=>d.kind !== 'budget')) return;
     const lastNonBudget = org.directives.filter((d)=>d.kind !== 'budget').at(-1);
-    if (lastNonBudget && q - lastNonBudget.issued < 3) return;
+    if (lastNonBudget && q - lastNonBudget.issued < level.requestInterval) return;
     const world = draw(seed, q, 'group-request', c.id);
     const availableFunds = Math.max(0, org.treasury - MANDATE.reserveFloor);
     if (c.cash < MANDATE.supportBelow && availableFunds > 100 && org.trust >= 42) {
@@ -374,7 +435,7 @@ export function openOrg(c, q, seed, campaignLength = 60) {
         return;
     }
     const remittance = q > 0 && c.cash > MANDATE.transferAbove && (availableFunds < 1000 || world < 0.28);
-    const routine = q % 4 === 0 || world < 0.18;
+    const routine = q % 4 === 0 || world < (org.trust < 40 ? 0.45 : 0.18);
     const office = c.id === 'sasung' && q >= OFFICE.firstOperatingOrder && !!lastNonBudget;
     const roll = draw(seed, q, 'office-issue', c.id);
     const annualWindow = q % 4 >= 2 && roll < OFFICE.annualWindow;
@@ -396,20 +457,26 @@ export function payroll(c) {
     const w = c.org.workforce;
     return c.org.basePayroll * c.org.wageIndex / 100 * (w ? w.headcount / w.baseline : c.org.retention);
 }
+export function laborSlowdown(org) {
+    const tension = org.laborTension ?? 0;
+    if (tension < LABOR.slowdownThreshold) return 0;
+    return Math.min(LABOR.maximumSlowdown, 0.03 + (tension - LABOR.slowdownThreshold) * 0.002);
+}
 export function workforceFactors(c) {
     const w = c.org.workforce;
+    const researchMultiplier = 1 + (c.researchBoost ?? 0);
     if (!w) return {
         capacityFactor: c.org.retention,
-        researchFactor: c.org.retention * (0.83 + c.org.morale / 400),
+        researchFactor: clamp(c.org.retention * (0.83 + c.org.morale / 400) * researchMultiplier, 0, 1.15),
         yieldFactor: 1
     };
-    const capacityFactor = clamp(w.headcount / Math.max(w.target, 1), 0, 1);
+    const capacityFactor = clamp(w.headcount / Math.max(w.target, 1), 0, 1) * (1 - laborSlowdown(c.org));
     const skillShare = w.headcount ? w.skilled / w.headcount : 0;
     const normalSkill = Math.round(w.baseline * LABOR.initialSkilledShare) / w.baseline;
     const skillIndex = skillShare / normalSkill;
     return {
         capacityFactor,
-        researchFactor: clamp(capacityFactor * (0.32 + 0.68 * skillIndex) * (0.9 + 0.1 * c.org.morale / PEOPLE.baseMorale), 0, 1.15),
+        researchFactor: clamp(capacityFactor * (0.32 + 0.68 * skillIndex) * (0.9 + 0.1 * c.org.morale / PEOPLE.baseMorale) * researchMultiplier, 0, 1.15),
         yieldFactor: clamp(0.72 + 0.28 * skillIndex - 0.08 * (1 - capacityFactor), 0.70, 1.035)
     };
 }
@@ -489,13 +556,19 @@ function updateWorkforce(c, q, context, bonusExpense, bonusPaid, overdue) {
     const target = staffingTarget(c);
     const offer = offerIndex(c), peerOffer = context.peerOffer ?? offer;
     const gap = clamp(offer / Math.max(1, peerOffer) - 1, -0.5, 0.5);
+    const dispute = isAnnualQuarter(q) && org.conflict ? LABOR.tensionPerDispute : 0;
+    const payPressure = Math.max(0, -gap - 0.08) * 18;
+    const pressure = dispute + (overdue ? LABOR.tensionPerArrears : 0) + payPressure;
+    const recovery = !org.conflict && pressure === 0 ? LABOR.tensionRecovery : 0;
+    org.laborTension = clamp((org.laborTension ?? 0) + pressure - recovery, 0, 100);
+    const slowdown = laborSlowdown(org);
     const weakMorale = Math.max(0, PEOPLE.baseMorale - org.morale);
-    const departureRate = clamp(LABOR.baselineAttrition - gap * (gap < 0 ? 0.15 : 0.035) + 0.0008 * weakMorale + (org.conflict ? 0.008 : 0) + (w.overdue ? 0.01 : 0), 0.003, 0.085);
+    const departureRate = clamp(LABOR.baselineAttrition - gap * (gap < 0 ? 0.15 : 0.035) + 0.0008 * weakMorale + (org.conflict ? 0.008 : 0) + (w.overdue ? 0.01 : 0) + 0.06 * slowdown, 0.003, 0.085);
     const seed = context.seed ?? 0;
     const exitJitter = 0.93 + 0.14 * draw(seed, q, 'labor-departures', c.id);
     const ordinaryExits = Math.min(opening, Math.round(opening * departureRate * exitJitter));
     const survivors = opening - ordinaryExits;
-    const exitedSkilled = Math.min(oldSkilled, ordinaryExits, Math.max(ordinaryExits - (opening - oldSkilled), Math.round(ordinaryExits * (oldSkilled / Math.max(1, opening) + Math.max(0, -gap) * 0.25))));
+    const exitedSkilled = Math.min(oldSkilled, ordinaryExits, Math.max(ordinaryExits - (opening - oldSkilled), Math.round(ordinaryExits * (oldSkilled / Math.max(1, opening) + Math.max(0, -gap) * 0.4 + slowdown * 0.25))));
     const retainedSkills = oldSkilled - exitedSkilled;
     const stressDiscount = org.liquidity.stressQuarters > 0 ? 0.22 : 0;
     const fillRate = clamp(0.78 + 1.25 * gap + 0.004 * (org.morale - PEOPLE.baseMorale) - stressDiscount - (w.overdue ? 0.12 : 0), 0.12, 1);
@@ -534,7 +607,9 @@ function updateWorkforce(c, q, context, bonusExpense, bonusPaid, overdue) {
         staffing: w.headcount / target,
         skillShare: w.headcount ? w.skilled / w.headcount : 0,
         ...factors,
-        morale: org.morale
+        morale: org.morale,
+        laborTension: org.laborTension,
+        slowdown
     };
     return {
         ...w.lastFlow
@@ -543,7 +618,8 @@ function updateWorkforce(c, q, context, bonusExpense, bonusPaid, overdue) {
 function updateRunway(c) {
     const l = c.org.liquidity;
     const n = l.recentServiceCash.length;
-    l.operatingBurn = n ? Math.max(0, -l.recentServiceCash.reduce((a, b)=>a + b, 0) / n) : 0;
+    const average = n ? -l.recentServiceCash.reduce((a, b)=>a + b, 0) / n : 0;
+    l.operatingBurn = Math.max(0, Math.round(average * 1e8) / 1e8);
     l.cashRunway = l.operatingBurn > 1e-8 ? Math.max(0, c.cash) / l.operatingBurn : null;
     l.creditRunway = l.operatingBurn > 1e-8 ? (Math.max(0, c.cash) + l.remainingCredit) / l.operatingBurn : null;
 }
@@ -657,7 +733,7 @@ function review(c, d, decision, q, seed) {
         runOps(draft, q, order, {
             seed,
             ...workforceFactors(c),
-            cashAvailable: Math.max(0, c.cash - payroll(c) - reserve)
+            cashAvailable: Math.max(0, c.cash - payroll(c) - debtInterest(c) - reserve)
         });
         const built = draft.ops.projects.filter((p)=>p.started === q && p.paidStages > 0).map((p)=>p.kind);
         if (d.kind === 'budget') {
@@ -680,7 +756,7 @@ function review(c, d, decision, q, seed) {
         c.org.budget,
         score,
         reviewFunding
-    ]);
+    ], (_, v)=>typeof v === 'number' ? Number(v.toFixed(7)) : v);
     return {
         score,
         fingerprint,
@@ -722,11 +798,12 @@ export function resolveGroup(c, decision, q, seed = 0, campaignLength = 60) {
                 d.score = score;
                 if (reviewFunding) d.reviewFunding = reviewFunding;
                 const extend = d.kind === 'package' || d.kind === 'research';
+                const threshold = d.hard ? trustLevel(org).approval : 52;
                 if (extend && d.deadline >= campaignLength - 1) {
                     d.responseNote = '수정안 부결 · 캠페인 마지막 분기 이후로 기한을 연장할 수 없습니다.';
                 } else if (!canRevise) {
                     d.responseNote = '수정안 부결 · 수정 한도 내에 기초 현금으로 착공할 수 있는 신규 설비 계획이 없습니다.';
-                } else if (score >= 52) {
+                } else if (score >= threshold) {
                     d.status = 'revised';
                     if (d.hard) {
                         org.budget = revisedBudget(d.amount);
@@ -735,7 +812,7 @@ export function resolveGroup(c, decision, q, seed = 0, campaignLength = 60) {
                     else if (d.kind === 'transfer' || d.kind === 'support') d.amount = Math.round(d.amount * 0.7);
                     else d.deadline += 1;
                     d.responseNote = d.office ? '수정안 승인 · ' + officeTerms(d).target : d.hard ? `수정안 승인 · 올해 투자 한도 ${Math.round(org.budget)}억 원` : `수정안 승인 · ${d.kind === 'transfer' || d.kind === 'support' ? `${d.amount}억 원으로 조정` : '기한 1분기 연장'}`;
-                } else d.responseNote = `수정안 부결 · 심사 ${score}/100 (승인 기준 52). 유동성·투자 일정·전략·신뢰를 반영합니다.`;
+                } else d.responseNote = `수정안 부결 · 심사 ${score}/100 (승인 기준 ${threshold}). 유동성·투자 일정·전략·신뢰를 반영합니다.`;
             } else if (action === 'accept') {
                 d.status = 'accepted';
                 d.responseNote = '지시를 수용했습니다.';
@@ -823,7 +900,8 @@ export function closeOrg(c, decision, q, preBonusOperatingProfit, context = {}) 
     const notes = [];
     let bonusExpense = 0;
     let bonusPaid = 0;
-    const interest = c.debt * PEOPLE.quarterlyInterest;
+    if (Math.abs(c.debt) <= MONEY_EPSILON) c.debt = 0;
+    const interest = debtInterest(c);
     c.cash -= interest;
     if (org.profitYear !== year) {
         org.profitYear = year;
@@ -838,7 +916,7 @@ export function closeOrg(c, decision, q, preBonusOperatingProfit, context = {}) 
         c.cash -= payment;
         bonusPaid += payment;
     }
-    if (bonusPaid > 0) notes.push(`기확정 성과급 ${Math.round(bonusPaid)}억 원 지급`);
+    if (bonusPaid > MONEY_EPSILON) notes.push(`기확정 성과급 ${formatPayment(bonusPaid)} 지급`);
     if (isAnnualQuarter(q)) {
         const wageProposalPercent = clamp(decision.wageRaise, 0, PEOPLE.maxRaisePercent);
         const bonusPercent = clamp(decision.bonusRate, 0, PEOPLE.maxBonusPercent);
@@ -861,12 +939,20 @@ export function closeOrg(c, decision, q, preBonusOperatingProfit, context = {}) 
         org.conflict = !agreed;
         const bonusMorale = Math.min(3.2, 2 * bonusExpense / Math.max(1, payroll(c)));
         org.morale = clamp(org.morale + (agreed ? 1 + wageProposalPercent * 0.45 : -5.5) + bonusMorale, 0, 100);
-        notes.push(`연간 협상 ${agreed ? '합의' : '미합의'} · 다음 해 기본급 ${agreed ? `+${wageProposalPercent}%` : '동결'} · 성과급 ${Math.round(bonusExpense)}억 원 확정`);
+        notes.push(`연간 협상 ${agreed ? '합의' : '미합의'} · 다음 해 기본급 ${agreed ? `+${wageProposalPercent}%` : '동결'} · 성과급 ${formatPayment(bonusExpense)} 확정`);
     }
     const overdue = org.awards.filter((a)=>a.year < year).some((a)=>a.paid + 1e-8 < a.awarded);
     const moraleTarget = PEOPLE.baseMorale - (org.conflict ? 10 : 0) - (overdue ? 8 : 0);
     org.morale += (moraleTarget - org.morale) * 0.075;
     evaluateMandates(c, q, notes, decision);
+    if (c.id === 'sasung') {
+        const underReview = org.trust < 20 && preBonusOperatingProfit - bonusExpense < -MONEY_EPSILON;
+        org.reviewQuarters = underReview ? (org.reviewQuarters ?? 0) + 1 : 0;
+        if (underReview) notes.push(`경영개선 명령 · 신뢰 20 미만과 영업적자 ${org.reviewQuarters}/${MANDATE.lossReviewQuarters}분기 연속. 흑자 전환 또는 신뢰 20 회복 시 심사가 해제됩니다.`);
+        else if (org.trust < 60 && preBonusOperatingProfit - bonusExpense < -MONEY_EPSILON) {
+            notes.push(`${trustLevel(org).label} · 그룹이 다음 분기 영업손익 개선을 요구했습니다.`);
+        }
+    }
     const liquidity = org.liquidity;
     const serviceCash = (context.operatingCash ?? preBonusOperatingProfit) - bonusPaid;
     const netService = serviceCash - interest;
@@ -875,7 +961,8 @@ export function closeOrg(c, decision, q, preBonusOperatingProfit, context = {}) 
         ...liquidity.recentServiceCash.slice(-3),
         netService
     ];
-    const serviceFailure = c.cash <= 1e-8 && (c.debt > 0 || c.cash < -1e-8) && netService < -1e-8;
+    if (Math.abs(c.cash) <= MONEY_EPSILON) c.cash = 0;
+    const serviceFailure = c.cash <= 0 && (c.debt > MONEY_EPSILON || c.cash < 0) && netService < -MONEY_EPSILON;
     liquidity.stressQuarters = serviceFailure ? liquidity.stressQuarters + 1 : 0;
     const frozen = liquidity.stressQuarters >= LABOR.stressLimit;
     const creditAvailable = frozen ? 0 : Math.max(0, org.creditLimit - c.debt);
@@ -887,9 +974,7 @@ export function closeOrg(c, decision, q, preBonusOperatingProfit, context = {}) 
     c.cash -= repaid;
     c.debt -= repaid;
     const insolvent = c.cash < -1e-8;
-    if (borrowed > 1e-8) notes.push(`약정 신용한도에서 ${borrowed < 0.1 ? '0.1억 원 미만' : borrowed.toLocaleString('ko-KR', {
-        maximumFractionDigits: 1
-    }) + '억 원'} 차입`);
+    if (borrowed > MONEY_EPSILON) notes.push(`약정 신용한도에서 ${formatPayment(borrowed)} 차입`);
     liquidity.remainingCredit = insolvent || frozen ? 0 : Math.max(0, org.creditLimit - c.debt);
     if (insolvent) {
         const reason = frozen ? `이자 차감 후 영업현금 적자와 기말 현금 소진이 ${liquidity.stressQuarters}분기 지속되어 추가 차입 중단` : `약정 신용한도 ${Math.round(org.creditLimit)}억 원 소진`;
@@ -901,6 +986,9 @@ export function closeOrg(c, decision, q, preBonusOperatingProfit, context = {}) 
     }
     updateRunway(c);
     const people = updateWorkforce(c, q, context, bonusExpense, bonusPaid, overdue);
+    if (people.slowdown && !insolvent) {
+        notes.push(`노사 갈등 누적 · 가용 인력 기준 생산능력 ${tenth(100 * people.slowdown)}% 감소. 임금 합의와 보상 격차·체불 해소로 회복할 수 있습니다.`);
+    }
     if (overdue) notes.push('가용 현금 부족으로 이전 연도 미지급 성과급을 이월합니다.');
     return {
         bonusExpense,

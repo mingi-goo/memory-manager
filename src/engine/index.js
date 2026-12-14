@@ -1,23 +1,36 @@
-import { PRODUCTS, goods, total, draw, quarterLabel, baseDecision } from './types.js?v=0.6.1';
-import { COMPANIES, ENGINE_VERSION, SCHEMA_VERSION } from './scenario.js?v=0.6.1';
-import { initOps, openOps, runOps, sellGoods, markFinishedInventory, planProduction, projection } from './operations.js?v=0.6.1';
-import { initOrg, openOrg, payroll, resolveGroup, recordWork, closeOrg, activeDirectives, peerOffers, workforceFactors } from './organization.js?v=0.6.1';
-import { initWorld, openWorld, clearMarket, rivalDecision, projectSales } from './market.js?v=0.6.1';
-import { verifyReplay } from './replay.js?v=0.6.1';
-import { restoreArchive, replayArchivePrefix, validateBoundaries } from './migrate.js?v=0.6.1';
-import { investmentsOf, researchesOf } from './types.js?v=0.6.1';
-import { PEOPLE } from './org-config.js?v=0.6.1';
-import { PRICE_ADJUSTMENT_LIMIT } from './market-config.js?v=0.6.1';
+import { PRODUCTS, goods, total, draw, quarterLabel, baseDecision } from './types.js?v=0.9.1';
+import { COMPANIES, ENGINE_VERSION, SCHEMA_VERSION } from './scenario.js?v=0.9.1';
+import { initOps, openOps, runOps, sellGoods, markFinishedInventory, planProduction, projection } from './operations.js?v=0.9.1';
+import { initOrg, openOrg, payroll, debtInterest, dismissalReason, resolveGroup, recordWork, closeOrg, activeDirectives, peerOffers, workforceFactors } from './organization.js?v=0.9.1';
+import { initWorld, openWorld, clearMarket, rivalDecision, projectSales } from './market.js?v=0.9.1';
+import { verifyReplay } from './replay.js?v=0.9.1';
+import { publicBuilds } from './rival-planning.js?v=0.9.1';
+import { applyDifficulty, DEFAULT_DIFFICULTY, isDifficulty } from './difficulty.js?v=0.9.1';
+import { seatExecutives, settleBoard } from './leadership.js?v=0.9.1';
+import { restoreArchive, replayArchivePrefix, validateBoundaries } from './migrate.js?v=0.9.1';
+import { investmentsOf, researchesOf } from './types.js?v=0.9.1';
+import { PEOPLE } from './org-config.js?v=0.9.1';
+import { PRICE_ADJUSTMENT_LIMIT } from './market-config.js?v=0.9.1';
 export { quarterLabel };
 function openQuarter(s) {
     const q = s.quarterIndex;
     s.grants = openWorld(s.world, s.companies, s.seed, q);
+    seatExecutives(s);
     for (const c of s.companies.filter((c)=>c.active)){
         openOrg(c, q, s.seed, s.campaignLength);
         openOps(c, q, workforceFactors(c).capacityFactor);
     }
 }
-export function createGame(seed, campaignLength = 32) {
+export function createGame(seed, campaignLength = 32, difficulty = DEFAULT_DIFFICULTY) {
+    return initialState({
+        seed,
+        campaignLength,
+        difficulty,
+        engineVersion: ENGINE_VERSION
+    });
+}
+function initialState({ seed, campaignLength, difficulty, engineVersion }) {
+    if (!isDifficulty(difficulty)) throw Error('유효하지 않은 난이도입니다.');
     if (campaignLength !== 32 && campaignLength !== 60) throw Error('캠페인 길이는 32분기 또는 60분기입니다.');
     if (!Number.isSafeInteger(seed) || seed < 0 || seed > 4294967295) throw Error('시드는 0부터 4294967295 사이의 정수여야 합니다.');
     const companies = COMPANIES.map((r, i)=>({
@@ -37,9 +50,10 @@ export function createGame(seed, campaignLength = 32) {
         }));
     const s = {
         schemaVersion: SCHEMA_VERSION,
-        engineVersion: ENGINE_VERSION,
+        engineVersion,
         seed,
         campaignLength,
+        difficulty,
         quarterIndex: 0,
         status: 'playing',
         reason: '',
@@ -49,6 +63,7 @@ export function createGame(seed, campaignLength = 32) {
         decisions: [],
         grants: []
     };
+    applyDifficulty(s);
     openQuarter(s);
     return s;
 }
@@ -178,9 +193,11 @@ export function advance(previous, raw, expectedQuarter) {
     const firms = s.companies.filter((c)=>c.active);
     const estimate = projectSales(previous, d.policy.sales);
     const forecastRevenue = goods(...PRODUCTS.map((p)=>estimate[p].revenue));
+    const announced = publicBuilds(firms, q);
+    const priorMarkets = previous.history.slice(-5, -1).map((r)=>r.market);
     const orders = firms.map((c)=>{
         if (c.id === 'sasung') return d;
-        const order = rivalDecision(c, s.world, q, s.seed);
+        const order = rivalDecision(c, s.world, q, s.seed, announced, priorMarkets, s.campaignLength);
         for (const msg of activeDirectives(c.org).filter((i)=>i.status === 'open')){
             order.responses[msg.id] = msg.kind === 'budget' && order.investment === 'fab' ? 'amend' : msg.kind === 'transfer' && c.cash < payroll(c) * 8 ? 'reject' : 'accept';
         }
@@ -210,7 +227,8 @@ export function advance(previous, raw, expectedQuarter) {
         const ops = runOps(c, q, accepted, {
             seed: s.seed,
             ...workforceFactors(c),
-            cashAvailable: Math.max(0, c.cash + revenue - salary)
+            legacyResearch: q < (s.v08Quarters ?? 0),
+            cashAvailable: Math.max(0, c.cash + revenue - salary - debtInterest(c))
         });
         for (const project of c.ops.projects.filter((p)=>p.started === q && p.paidStages > 0))recordWork(c, q, project.kind, null);
         const cogs = sellGoods(c, sale);
@@ -272,7 +290,21 @@ export function advance(previous, raw, expectedQuarter) {
                 s.status = 'insolvent';
                 s.reason = org.insolvencyReason;
             } else c.active = false;
+        } else if (c.id === 'sasung') {
+            const reason = dismissalReason(c);
+            if (reason) {
+                s.status = 'dismissed';
+                s.reason = reason;
+                notes.push(reason);
+            }
         }
+    }
+    const industryRevenue = Object.values(accounts).reduce((sum, a)=>sum + a.revenue, 0);
+    for (const [i, c] of firms.entries()){
+        const plan = orders[i].plan;
+        if (c.id === 'sasung' || !plan) continue;
+        const a = accounts[c.id];
+        a.management = settleBoard(c, a, industryRevenue, plan, q, s.seed, s.status === 'playing' && q + 1 < s.campaignLength, previous.history.at(-1)?.accounts[c.id]?.management?.strategy);
     }
     const a = accounts.sasung;
     const prior = s.history.at(-2)?.accounts.sasung.ops.starts;
@@ -303,7 +335,11 @@ export function advance(previous, raw, expectedQuarter) {
     return s;
 }
 export function validateState(s) {
-    if (!s || typeof s !== 'object' || s.schemaVersion !== SCHEMA_VERSION || s.engineVersion !== ENGINE_VERSION) throw Error('호환되지 않는 저장 버전입니다.');
+    if (!s || typeof s !== 'object' || s.schemaVersion !== SCHEMA_VERSION || ![
+        ENGINE_VERSION,
+        '0.9.0'
+    ].includes(s.engineVersion)) throw Error('호환되지 않는 저장 버전입니다.');
+    if (!isDifficulty(s.difficulty)) throw Error('저장된 난이도가 올바르지 않습니다.');
     if (!Array.isArray(s.history) || !Array.isArray(s.companies) || !Array.isArray(s.decisions) || ![
         32,
         60
@@ -334,13 +370,32 @@ export function restore(json) {
     if ([
         '0.3.0',
         '0.4.0',
-        '0.4.1'
+        '0.4.1',
+        '0.5.0',
+        '0.7.0'
     ].includes(saved?.engineVersion)) return restoreArchive(json);
+    if (saved?.engineVersion === '0.8.0') {
+        if (Object.hasOwn(saved, 'difficulty') || Object.hasOwn(saved, 'v08Quarters')) throw Error('저장된 엔진과 난이도 기록이 일치하지 않습니다.');
+        saved = {
+            ...saved,
+            engineVersion: ENGINE_VERSION,
+            difficulty: 'easy',
+            v08Quarters: saved.history?.length
+        };
+    }
     validateState(saved);
     validateBoundaries(saved);
-    const q041 = saved.v041Quarters;
-    let replay = q041 === undefined ? createGame(saved.seed, saved.campaignLength) : replayArchivePrefix(saved, q041);
-    for (const order of saved.decisions.slice(q041 ?? 0))replay = advance(replay, order, replay.quarterIndex);
+    const boundary = saved.v07Quarters;
+    let replay = boundary === undefined ? initialState(saved) : replayArchivePrefix(saved, boundary);
+    if (saved.v08Quarters !== undefined) {
+        const end = saved.v08Quarters;
+        replay.v08Quarters = end;
+        for (const order of saved.decisions.slice(boundary ?? 0, end))replay = advance(replay, order, replay.quarterIndex);
+        const original = saved.history.slice(0, end);
+        verifyReplay(replay.history, original, false);
+        replay.history = original;
+    }
+    for (const order of saved.decisions.slice(saved.v08Quarters ?? boundary ?? 0))replay = advance(replay, order, replay.quarterIndex);
     verifyReplay(replay, saved, false);
     return replay;
 }

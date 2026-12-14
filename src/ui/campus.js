@@ -1,10 +1,10 @@
-import { researchesOf, quarterLabel } from '../engine/types.js?v=0.6.1';
-import { activeResearch } from '../engine/operations.js?v=0.6.1';
-import { FAB_INSTALLMENTS, FAB_RAMP, PACKAGE_INSTALLMENTS, RESEARCH_SPECS } from '../engine/ops-config.js?v=0.6.1';
-import { activeDirectives, officeText, payroll, workforceFactors } from '../engine/organization.js?v=0.6.1';
-import { num, productionEstimate } from './dashboard-controls.js?v=0.6.1';
-import { packagingStatus, packagingSummary } from './operations-forecast.js?v=0.6.1';
-import { constructionTrack, pendingConstruction, progressRow, projectTracks } from './project-progress.js?v=0.6.1';
+import { researchesOf, quarterLabel } from '../engine/types.js?v=0.9.1';
+import { activeResearch } from '../engine/operations.js?v=0.9.1';
+import { FAB_INSTALLMENTS, FAB_RAMP, PACKAGE_INSTALLMENTS, RESEARCH_SPECS } from '../engine/ops-config.js?v=0.9.1';
+import { activeDirectives, officeText, payroll, workforceFactors } from '../engine/organization.js?v=0.9.1';
+import { num, productionEstimate } from './dashboard-controls.js?v=0.9.1';
+import { packagingStatus, packagingSummary } from './operations-forecast.js?v=0.9.1';
+import { constructionTrack, pendingConstruction, progressRow, projectTracks } from './project-progress.js?v=0.9.1';
 export const names = {
     front: 'DRAM·HBM 전공정',
     nand: 'NAND 전공정',

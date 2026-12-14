@@ -1,12 +1,13 @@
-import { PRODUCTS, quarterLabel } from '../engine/types.js?v=0.6.1';
-import { fundedProduction, planProduction } from '../engine/operations.js?v=0.6.1';
-import { PRICE_ADJUSTMENT_LIMIT } from '../engine/market-config.js?v=0.6.1';
-import { projectSales, recommendSalesPrices } from '../engine/market.js?v=0.6.1';
-import { FACTORY } from '../engine/ops-config.js?v=0.6.1';
-import { payroll, workforceFactors } from '../engine/organization.js?v=0.6.1';
-import { directivePreview } from './directives.js?v=0.6.1';
-import { icon } from './icons.js?v=0.6.1';
-import { factoryForecastTable, packagingStatus, packagingSummary } from './operations-forecast.js?v=0.6.1';
+import { PRODUCTS, quarterLabel } from '../engine/types.js?v=0.9.1';
+import { fundedProduction, planProduction } from '../engine/operations.js?v=0.9.1';
+import { PRICE_ADJUSTMENT_LIMIT } from '../engine/market-config.js?v=0.9.1';
+import { productQualification, projectSales, recommendSalesPrices, salesStrategyContext } from '../engine/market.js?v=0.9.1';
+import { FACTORY } from '../engine/ops-config.js?v=0.9.1';
+import { debtInterest, payroll, workforceFactors } from '../engine/organization.js?v=0.9.1';
+import { directivePreview } from './directives.js?v=0.9.1';
+import { icon } from './icons.js?v=0.9.1';
+import { factoryForecastTable, packagingStatus, packagingSummary } from './operations-forecast.js?v=0.9.1';
+import { rolloutNotice } from './project-progress.js?v=0.9.1';
 export const num = (n, digits = 0)=>n.toLocaleString('ko-KR', {
         minimumFractionDigits: digits,
         maximumFractionDigits: digits
@@ -16,27 +17,30 @@ export const colors = {
     HBM: '#08a69d',
     NAND: '#ec9850'
 };
-const objectiveNames = {
+export const objectiveNames = {
     revenue: '매출 최대',
-    grossProfit: '매출총이익 최대'
+    grossProfit: '매출총이익 최대',
+    shareDefense: '점유율 방어',
+    clearance: '재고 소진',
+    scarcity: '공급 부족 대응'
 };
+const objectives = Object.keys(objectiveNames);
+export function priceObjective(value) {
+    return objectives.find((key)=>key === value) ?? 'revenue';
+}
 const suggestions = new WeakMap();
 function advisor(s) {
     let found = suggestions.get(s);
     if (!found) {
-        const { revenue, grossProfit } = recommendSalesPrices(s);
-        const revenueForecast = projectSales(s, revenue);
-        const samePrices = PRODUCTS.every((p)=>revenue[p] === grossProfit[p]);
-        found = {
-            revenue: {
-                prices: revenue,
-                projected: revenueForecast
-            },
-            grossProfit: {
-                prices: grossProfit,
-                projected: samePrices ? revenueForecast : projectSales(s, grossProfit)
-            }
-        };
+        const proposals = recommendSalesPrices(s);
+        found = {};
+        for (const objective of objectives){
+            const prices = proposals[objective];
+            found[objective] = {
+                prices,
+                projected: projectSales(s, prices)
+            };
+        }
         suggestions.set(s, found);
     }
     return found;
@@ -65,6 +69,32 @@ function stat(label, repr, delta = '') {
 }
 export function productTabs(selected) {
     return `<div class="desk-tabs" role="group" aria-label="제품 선택">${PRODUCTS.map((p)=>`<button type="button" data-focus-product="${p}" aria-pressed="${p === selected}" style="--desk-product:${colors[p]}"><i></i>${p}</button>`).join('')}</div>`;
+}
+function strategyButtons(s, d, now, p) {
+    if (now[p].available <= 0 || s.world.demand[p] <= 0) return '';
+    const advice = advisor(s);
+    const { targetShare, hasPriorShare, shortage } = salesStrategyContext(s, p);
+    const target = `${hasPriorShare ? '직전' : '균등'} 점유율 ${num(targetShare * 100, 1)}%`;
+    const defending = advice.shareDefense.projected[p].share >= targetShare - 1e-10;
+    const descriptions = {
+        shareDefense: defending ? `${target} 이상에서 총이익 최대` : `${target} 미달 · 가능한 최대 점유율`,
+        clearance: '가장 많이 팔 수 있는 가격 중 매출 최대',
+        scarcity: shortage ? '매출 최대안 판매량의 90%를 지키는 최고가' : '적격 재고 충분 · 매출총이익 최대안과 동일'
+    };
+    const rows = [
+        'shareDefense',
+        'clearance',
+        'scarcity'
+    ].map((key)=>{
+        const price = advice[key].prices[p], estimate = advice[key].projected[p];
+        const chosen = price === d.policy.sales[p];
+        const action = chosen ? '현재가' : '적용';
+        const preview = key === 'shareDefense' ? `점유율 ${num(estimate.share * 100, 1)}%` : key === 'clearance' ? `잔여 재고 ${num(estimate.remaining, 1)}천` : `판매 ${num(estimate.quantity, 1)}천`;
+        return `<div class="price-strategy"><button type="button" data-recommend="${p}" data-objective="${key}" aria-label="${p} ${objectiveNames[key]} 가격 ${action}" aria-disabled="${chosen}">${objectiveNames[key]}<span>${signed(price, 0)}% ${action}</span></button>
+      <div><b>${preview} · 총이익 ${signed(estimate.grossProfit - now[p].grossProfit, 1)}억</b><span>${descriptions[key]}</span></div></div>`;
+    }).join('');
+    return `<section class="price-strategies" aria-label="${p} 상황별 판매 전략">
+    <header><b>상황별 판매 전략</b><span>총이익은 현재안 대비</span></header>${rows}</section>`;
 }
 function comparePrices(s, d, now, p) {
     const advice = advisor(s);
@@ -104,7 +134,7 @@ function comparePrices(s, d, now, p) {
     ${metric('quantity', '판매량', '천 단위')}${metric('revenue', '매출·현금 회수', '억 원')}${metric('grossProfit', '매출총이익', '억 원 · 이익률')}${metric('remaining', '판매 후 재고', '천 단위')}
     </tbody></table><div class="price-options">${controls}</div>
     ${note ? `<p class="price-note">${note}</p>` : ''}
-    <p class="price-assumption">${quote} 당사 재고와 장부원가, 현재 시장 수요로 계산한 예상치입니다. 경쟁사가 이번 분기 제시가를 바꾸면 결산 판매량과 손익도 달라질 수 있습니다.</p></div>`;
+    <p class="price-assumption">${quote} 경쟁사의 가격이 바뀌면 실제 판매량과 손익도 달라질 수 있습니다.</p></div>`;
 }
 export function priceControls(s, d, now, previous, p) {
     const row = now[p], prior = previous[p];
@@ -119,21 +149,32 @@ export function priceControls(s, d, now, previous, p) {
     const loss = row.grossProfit < -.00001 ? `<p class="desk-alert" role="status">판매단가가 장부원가보다 낮습니다. 예상 판매 시 매출총손실 ${num(-row.grossProfit, 1)}억 원입니다.</p>` : '';
     const advice = s.status === 'playing' ? advisor(s) : null;
     const recommendation = advice ? comparePrices(s, d, now, p) : '';
+    const qualification = productQualification(s.companies, s.companies[0], p);
+    const lag = qualification.frontier - qualification.generation;
+    const pending = rolloutNotice(s.companies[0].ops, p === 'HBM' ? 'stack' : p === 'DRAM' ? 'yield' : 'nand');
+    const access = lag > 0 ? `선두보다 ${lag}세대 늦어 가격 경쟁력이 낮습니다. ${p === 'HBM' ? '최신 적층 인증 주문은 받을 수 없습니다.' : ''}` : p === 'HBM' ? '최신 적층 인증 주문에 참여합니다.' : '선두 세대 제품입니다.';
+    const all = advice ? [
+        'revenue',
+        'grossProfit'
+    ].map((key)=>`<button type="button" class="outline" data-recommend="all" data-objective="${key}" ${PRODUCTS.every((k)=>d.policy.sales[k] === advice[key].prices[k]) ? 'disabled' : ''}>세 제품 ${objectiveNames[key]} 가격 적용</button>`).join('') : '';
     return `<section class="panel desk-controls desk-single" aria-label="판매가격 결정"><div class="desk-title"><div class="icon-heading">${icon('settings', 18)}<h2>${p} 판매가격 결정</h2></div><span>이번 분기</span></div>
     <p class="desk-reference">시장 기준가 <b>${num(row.quote, 2)}억</b> · 직전 시장 ASP <b>${historical}</b> <small>/ 천 단위</small></p>
     <div class="desk-decision" style="--desk-product:${colors[p]}">${range(`sales.${p}`, `${p} 가격 조정`, d.policy.sales[p], -PRICE_ADJUSTMENT_LIMIT, PRICE_ADJUSTMENT_LIMIT, s.status !== 'playing')}</div>
     ${recommendation}${loss}
-    <div class="camp-orders"><b>예상 주문 구성</b><span>기존 공급선 재주문 <strong>${num(row.retained, 1)}</strong>천 · 경쟁 수주 <strong>${num(row.contested, 1)}</strong>천</span>
+    <div class="camp-orders"><b>예상 주문 구성 · 물량 점유율 ${num(100 * row.share, 1)}%</b><span>기존 공급선 재주문 <strong>${num(row.retained, 1)}</strong>천 · 경쟁 수주 <strong>${num(row.contested, 1)}</strong>천</span>
     <i aria-hidden="true"><em style="width:${row.quantity > 0 ? 100 * row.retained / row.quantity : 0}%"></em></i></div>
+    <p class="price-assumption"><b>${p} 인증 ${qualification.generation}세대 · 입찰 가능 수요 ${num(100 * qualification.eligibleDemand)}%</b> ${access}</p>
+    ${pending ? `<p class="price-note">${pending}</p>` : ''}
+    ${advice ? strategyButtons(s, d, now, p) : ''}
     <details class="desk-detail"><summary>직전 정책 대비 손익·현금 회수</summary><dl class="desk-figures">${figures}</dl><p>현재 재고 ${num(row.available, 1)}천 단위 · 평균 장부원가 ${unitCost === null ? '—' : num(unitCost, 2) + '억/천 단위'}. 판매대금은 당기에 회수합니다. 매출총이익은 예상 매출에서 판매될 재고의 장부원가를 차감한 금액입니다. 기존 대비는 같은 시장에서 직전 정책을 유지할 때와의 차이입니다.</p>
-    <p>전 제품 예상 매출 ${num(PRODUCTS.reduce((sum, k)=>sum + now[k].revenue, 0), 1)}억 원.</p>${advice ? `<button type="button" class="outline" data-recommend="all" data-objective="revenue" ${PRODUCTS.every((k)=>d.policy.sales[k] === advice.revenue.prices[k]) ? 'disabled' : ''}>세 제품 매출 최대 가격 적용</button>` : ''}</details>
+    <p>전 제품 예상 매출 ${num(PRODUCTS.reduce((sum, k)=>sum + now[k].revenue, 0), 1)}억 원.</p><div class="price-bulk">${all}</div></details>
     </section>`;
 }
 export function productionEstimate(s, d, offers = projectSales(s, d.policy.sales)) {
     const c = directivePreview(s, d).company;
     const revenue = PRODUCTS.reduce((sum, p)=>sum + offers[p].revenue, 0);
     const capacityFactor = workforceFactors(c).capacityFactor;
-    const cashAvailable = Math.max(0, c.cash + revenue - payroll(c));
+    const cashAvailable = Math.max(0, c.cash + revenue - payroll(c) - debtInterest(c));
     const requested = planProduction(c, d.policy, capacityFactor);
     const funded = fundedProduction(c, d.policy, capacityFactor, cashAvailable);
     const shortfall = Math.max(0, requested.feVariable + requested.fixedCash + c.ops.opening.packageVariable - cashAvailable);
@@ -160,6 +201,12 @@ export function supplyControls(s, d, p, estimate = productionEstimate(s, d)) {
     const q = s.quarterIndex, stop = s.status !== 'playing';
     const { requested, funded, prior, shortfall, cashAvailable } = estimate;
     const shared = p !== 'NAND';
+    const ops = s.companies[0].ops;
+    const notices = [
+        rolloutNotice(ops, shared ? 'yield' : 'nand'),
+        p === 'HBM' ? rolloutNotice(ops, 'stack') : ''
+    ];
+    const ramp = notices.map((message, i)=>message ? `<p class="price-note">${i ? 'HBM 적층' : shared ? 'DRAM 전공정' : 'NAND 전공정'} · ${message}</p>` : '').join('');
     const util = shared ? range('dramUtil', 'DRAM 계열 가동률', d.policy.dramUtil, 0, 100, stop) : range('nandUtil', 'NAND 가동률', d.policy.nandUtil, 0, 100, stop);
     const mix = shared ? range('hbmMix', '공유 웨이퍼 중 HBM 비중', d.policy.hbmMix, 0, 100, stop) : '';
     const cash = (v)=>`${num(v, 1)} <small>억 원</small>`;
@@ -170,10 +217,11 @@ export function supplyControls(s, d, p, estimate = productionEstimate(s, d)) {
     return `<section class="panel desk-controls desk-single" aria-label="생산 투입 결정">
     <div class="desk-title"><div class="icon-heading">${icon('factory', 18)}<h2>${p} 생산 투입 결정</h2></div><span>이번 분기</span></div>
     <p class="desk-reference">${timing} 기존 WIP는 감산 후에도 완성됩니다.</p>
+    ${ramp}
     <div class="desk-decision desk-production-knobs" style="--desk-product:${colors[p]}">${util}${mix}</div>
     ${shortfall > .05 ? `<p class="desk-alert" role="status">생산 자금 ${num(shortfall, 1)}억 원 부족 예상 · ${requested.feVariable > 0 ? `전 제품 희망 투입의 ${num(100 * funded.fundingFraction, 1)}%를 집행할 수 있습니다.` : '기존 설비·패키징 비용을 충당할 현금이 부족합니다.'}</p>` : ''}
     ${factoryForecastTable(s, d, p, funded.starts, estimate.offers)}
     ${p === 'HBM' ? packagingSummary(s) : ''}
-    <dl class="desk-figures">${cost}</dl><details class="desk-detail"><summary>전 제품 자금 산정</summary><p>그룹 이전, 예상 판매대금과 급여를 반영한 생산용 현금 ${num(cashAvailable, 1)}억 원. 고정비, 재고 보유비, 기존 패키징비를 먼저 반영합니다. 신규 변동비와 단위당 고정비는 전 제품 기준입니다. 기존 대비는 같은 자금으로 직전 가동률을 유지할 때와의 차이입니다.</p></details>
+    <dl class="desk-figures">${cost}</dl><details class="desk-detail"><summary>전 제품 자금 산정</summary><p>그룹 이전과 예상 판매대금을 반영하고 급여와 이자를 뺀 생산용 현금 ${num(cashAvailable, 1)}억 원. 고정비, 재고 보유비, 기존 패키징비를 먼저 반영합니다. 신규 변동비와 단위당 고정비는 전 제품 기준입니다. 기존 대비는 같은 자금으로 직전 가동률을 유지할 때와의 차이입니다.</p></details>
     </section>`;
 }

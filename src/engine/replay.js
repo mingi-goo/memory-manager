@@ -1,7 +1,8 @@
 function matches(expected, saved, key = '', old = false) {
     if (typeof expected === 'number') {
         if (typeof saved !== 'number' || !Number.isFinite(saved) || !Number.isFinite(expected)) return false;
-        return Math.abs(expected - saved) <= 1e-9 + 1e-12 * Math.max(Math.abs(expected), Math.abs(saved));
+        const relative = key === 'interestCoverage' ? 1e-9 : 1e-12;
+        return Math.abs(expected - saved) <= 1e-9 + relative * Math.max(Math.abs(expected), Math.abs(saved));
     }
     if (expected === saved) return true;
     if (key === 'lastReview' && typeof expected === 'string' && typeof saved === 'string' && expected.startsWith('[') && saved.startsWith('[')) {

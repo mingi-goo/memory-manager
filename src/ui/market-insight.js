@@ -1,6 +1,6 @@
-import { PRODUCTS, quarterLabel } from '../engine/types.js?v=0.6.1';
-import { availableOffers, baselineDemand, effectiveOffers } from '../engine/market.js?v=0.6.1';
-import { icon } from './icons.js?v=0.6.1';
+import { PRODUCTS, quarterLabel } from '../engine/types.js?v=0.9.1';
+import { availableOffers, baselineDemand, demandGrowth, effectiveOffers } from '../engine/market.js?v=0.9.1';
+import { icon } from './icons.js?v=0.9.1';
 const nf = new Intl.NumberFormat('ko-KR', {
     minimumFractionDigits: 1,
     maximumFractionDigits: 1
@@ -82,7 +82,7 @@ export function marketBalance(s, p, sales) {
     <article style="--market-product:${colors[p]}"><header><h3>산업 수요와 공급</h3><span class="mi-gap ${physical.tone}">실물 ${physical.text}</span></header>
     ${bar('기준 수요', snap.basic[p], 'baseline')}${bar('실제 수요', demand, 'demand')}${bar('신규 완성', incoming, 'production')}${bar('판매 가능 총량', available, 'supply')}${effective === undefined ? '' : bar('유효 공급 추정', effective, 'effective')}
     <div class="mi-stock"><span>${snap.stockLabel} <b>${nf.format(snap.inventory(p))}</b></span><span>${snap.unmetPeriod} <b>${unmet === null ? '미결산' : nf.format(unmet)}</b></span></div></article>
-    <p>${conclusion}</p><details class="desk-detail"><summary>수급 집계 기준</summary><p>판매 가능 총량은 판매 자격을 갖춘 기업의 기초 재고와 신규 입고입니다. 유효 공급은 제시가격에서 실제로 주문받을 가능성을 반영한 물량입니다. 기준 수요는 성장 추세, 실제 수요는 경기·사건·가격을 반영합니다.${stock === undefined ? '' : ` 직전 결산에서 즉시 판매가 어려운 재고는 ${nf.format(stock)}천 단위였습니다.`}</p></details>${customerOrders(s, p)}</section>`;
+    <p>${conclusion}</p><details class="desk-detail"><summary>기준 수요 성장률 · 분기당 +${price.format(demandGrowth(s.world, p) * 100)}% · 수급 집계 기준</summary><p>판매 가능 총량은 판매 자격을 갖춘 기업의 기초 재고와 신규 입고입니다. 유효 공급은 제시가격에서 실제로 주문받을 가능성을 반영한 물량입니다. 제품별 성장률은 캠페인 내내 유지됩니다. 실제 수요에는 경기·사건·가격도 반영됩니다.${stock === undefined ? '' : ` 직전 결산에서 즉시 판매가 어려운 재고는 ${nf.format(stock)}천 단위였습니다.`}</p></details>${customerOrders(s, p)}</section>`;
 }
 export function rivalPrices(s, compact = false) {
     const last = lastRow(s);

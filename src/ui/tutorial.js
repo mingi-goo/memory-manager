@@ -1,5 +1,5 @@
-import { names } from './campus.js?v=0.6.1';
-import { icon } from './icons.js?v=0.6.1';
+import { names } from './campus.js?v=0.9.1';
+import { icon } from './icons.js?v=0.9.1';
 const destinations = {
     warehouse: 'stock',
     market: 'demand',
@@ -160,7 +160,8 @@ export function createTutorial(app, move) {
         body.textContent = current?.body ?? '창고에 NAND가 쌓여 있습니다. 가격을 낮춰 더 팔까요, 공장 가동률을 줄일까요? 캠퍼스를 돌며 직접 결정해 보세요.';
         hint.textContent = current?.hint ?? '조정한 값은 이번 경영안에 남습니다. ‘분기 확정’을 누르기 전까지 다시 바꿀 수 있어요.';
         footer.innerHTML = current ? `<button data-tour-action="back">이전</button>${practiceAction(current)}
-         <button class="tour-primary" data-tour-action="${last ? 'finish' : 'next'}">${last ? '안내 마치기' : '다음'}${icon(last ? 'check' : 'chevron', 16)}</button>` : `<button class="tour-primary" data-tour-action="next">튜토리얼 시작 ${icon('chevron', 17)}</button>`;
+         <button class="tour-primary" data-tour-action="${last ? 'finish' : 'next'}">${last ? '안내 마치기' : '다음'}${icon(last ? 'check' : 'chevron', 16)}</button>` : `<button type="button" data-action="intro-setup" aria-haspopup="dialog">시드·난이도</button>
+         <button class="tour-primary" data-tour-action="next">튜토리얼 시작 ${icon('chevron', 17)}</button>`;
         card.style.cssText = '';
         root.querySelector('.tour-copy').scrollTop = 0;
         isolate();

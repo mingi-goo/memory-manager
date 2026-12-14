@@ -1,11 +1,30 @@
-import { PRODUCTS, draw, goods, total, investmentsOf, researchesOf } from './types.js?v=0.6.1';
-import { workforceFactors } from './organization.js?v=0.6.1';
-import { DIES_PER_STACK, DIES_PER_WAFER, FAB_COST, FAB_INSTALLMENTS, FAB_RAMP, FAB_UNITS, FACTORY, FRONT_COST, INITIAL_LINES, MAX_TECH, PACKAGE_COST, PACKAGE_INSTALLMENTS, PACKAGE_UNITS, RESEARCH_SPECS, START_YIELDS, TECH_EFFECT } from './ops-config.js?v=0.6.1';
+import { PRODUCTS, draw, goods, total, investmentsOf, researchesOf } from './types.js?v=0.9.1';
+import { workforceFactors } from './organization.js?v=0.9.1';
+import { DIES_PER_STACK, DIES_PER_WAFER, FAB_COST, FAB_INSTALLMENTS, FAB_RAMP, FAB_UNITS, FACTORY, FRONT_COST, INITIAL_LINES, MAX_TECH, PACKAGE_COST, PACKAGE_INSTALLMENTS, PACKAGE_UNITS, RESEARCH_RISK, RESEARCH_SPECS, START_YIELDS, TECH_EFFECT } from './ops-config.js?v=0.9.1';
 export function activeResearch(o) {
     return o.research ? [
         o.research,
         ...o.parallelResearch ?? []
     ] : [];
+}
+export function researchTerms(o, kind) {
+    const base = RESEARCH_SPECS[kind], level = o.tech[kind], risk = RESEARCH_RISK;
+    return {
+        title: base.title,
+        cost: Math.round(base.cost * (1 + risk.linearCost * level + risk.quadraticCost * level * level)),
+        minQuarters: base.minQuarters + Math.floor((level + 1) / 2),
+        delayRisk: risk.delayBase + risk.delayPerLevel * level,
+        initialLoss: risk.initialLoss[kind] + risk.lossPerLevel * level,
+        qualificationQuarters: risk.qualification[kind] + Number(level >= 3)
+    };
+}
+export function certifiedLevel(o, kind, q = o.opening.q) {
+    const rollout = o.rollouts?.[kind];
+    return rollout && q < rollout.qualifies ? rollout.level - 1 : o.tech[kind];
+}
+export function rampLoss(o, kind, q = o.opening.q) {
+    const rollout = o.rollouts?.[kind];
+    return rollout ? rollout.initialLoss * (RESEARCH_RISK.ramp[q - rollout.completed - 1] ?? 0) : 0;
 }
 const bound = (n, lo, hi)=>Math.max(lo, Math.min(n, hi));
 const schedule = (kind)=>kind === 'fab' ? FAB_INSTALLMENTS : PACKAGE_INSTALLMENTS;
@@ -57,11 +76,16 @@ function makeProject(companyId, kind, q) {
         delay: 0
     };
 }
+export function bitFactor(ops, product) {
+    const level = product === 'NAND' ? ops.tech.nand : ops.tech.yield;
+    return 1 + level * TECH_EFFECT.bitsPerLevel[product];
+}
 function addFrontLots(companyId, ops, q, starts, fixedRate) {
     for (const product of PRODUCTS){
         const wafers = starts[product];
         if (wafers <= 0) continue;
         const yieldAtStart = ops.yields[product];
+        const density = bitFactor(ops, product);
         ops.wip.push({
             id: [
                 companyId,
@@ -74,7 +98,8 @@ function addFrontLots(companyId, ops, q, starts, fixedRate) {
             start: q,
             due: q + FACTORY.frontEndLead,
             wafers,
-            quantity: wafers * DIES_PER_WAFER[product] * yieldAtStart,
+            bitFactor: density,
+            quantity: wafers * DIES_PER_WAFER[product] * yieldAtStart * density,
             yieldAtStart,
             generation: 1 + (product === 'NAND' ? ops.tech.nand : ops.tech.yield),
             waferStarts: [
@@ -84,8 +109,8 @@ function addFrontLots(companyId, ops, q, starts, fixedRate) {
         });
     }
 }
-function packagingYield(ops) {
-    return Math.min(TECH_EFFECT.maximumStackYield, FACTORY.packageYield + TECH_EFFECT.stackYieldPerLevel * ops.tech.stack);
+export function packagingYield(ops, q = ops.opening.q) {
+    return Math.min(TECH_EFFECT.maximumStackYield, FACTORY.packageYield + TECH_EFFECT.stackYieldPerLevel * ops.tech.stack) - rampLoss(ops, 'stack', q);
 }
 export function initOps(id) {
     const openingLine = INITIAL_LINES[id];
@@ -181,7 +206,7 @@ export function assetDepreciation(ops, q) {
         packaging
     };
 }
-function learnYield(c) {
+function learnYield(c, q) {
     const o = c.ops;
     const initial = entry(c.id) ? goods(0.55, 0.45, 0.55) : START_YIELDS;
     const workforceYield = workforceFactors(c).yieldFactor;
@@ -189,7 +214,8 @@ function learnYield(c) {
         const level = p === 'NAND' ? o.tech.nand : o.tech.yield;
         const learning = (1 - Math.exp(-o.processed[p] / FACTORY.learningScale)) * FACTORY.yieldLearningHeadroom;
         const researchGain = entry(c.id) ? TECH_EFFECT.entrantYieldPerLevel : TECH_EFFECT.incumbentYieldPerLevel;
-        o.yields[p] = bound((initial[p] + level * researchGain + learning) * workforceYield, FACTORY.minProcessYield, FACTORY.maxProcessYield);
+        const stable = bound((initial[p] + level * researchGain + learning) * workforceYield, FACTORY.minProcessYield, FACTORY.maxProcessYield);
+        o.yields[p] = Math.max(FACTORY.minProcessYield, stable - rampLoss(o, p === 'NAND' ? 'nand' : 'yield', q));
     }
 }
 export function openOps(c, q, packageFactor = 1) {
@@ -233,7 +259,7 @@ export function openOps(c, q, packageFactor = 1) {
         }
     }
     o.wip = pending;
-    learnYield(c);
+    learnYield(c, q);
     const attempts = Math.min(o.dieBank / DIES_PER_STACK, o.capacity.packaging * bound(packageFactor, 0, 1));
     const used = attempts * DIES_PER_STACK;
     const fixedPool = o.capacity.packaging * FACTORY.packageFixedCash + assetDepreciation(o, q).packaging;
@@ -256,7 +282,7 @@ export function openOps(c, q, packageFactor = 1) {
         o.dieSources = o.dieSources.filter((source)=>source.quantity > 1e-12);
         o.dieBank = Math.max(0, o.dieBank - used);
         o.dieValue = Math.max(0, o.dieValue - dieCost);
-        const yieldAtStart = packagingYield(o);
+        const yieldAtStart = packagingYield(o, q);
         opening.usedDies = used;
         opening.packageAttempts = attempts;
         opening.packagedGood = attempts * yieldAtStart;
@@ -281,7 +307,7 @@ export function openOps(c, q, packageFactor = 1) {
     return opening;
 }
 function expectedGoods(o, starts) {
-    return goods(starts.DRAM * o.yields.DRAM, starts.HBM * o.yields.HBM * packagingYield(o), starts.NAND * o.yields.NAND);
+    return goods(starts.DRAM * o.yields.DRAM * bitFactor(o, 'DRAM'), starts.HBM * o.yields.HBM * bitFactor(o, 'HBM') * packagingYield(o, o.opening.q + FACTORY.frontEndLead), starts.NAND * o.yields.NAND * bitFactor(o, 'NAND'));
 }
 function amounts(o, starts) {
     const installed = o.capacity.dram + o.capacity.nand;
@@ -370,7 +396,7 @@ function advanceResearch(c, q, orders, available, ctx, notes) {
     let reserved = tracks.reduce((sum, r)=>sum + Math.min(r.total - r.paid, r.total / r.minQuarters), 0);
     for (const kind of new Set(orders)){
         if (tracks.some((r)=>r.kind === kind) || o.tech[kind] >= MAX_TECH) continue;
-        const spec = RESEARCH_SPECS[kind], first = spec.cost / spec.minQuarters;
+        const spec = researchTerms(o, kind), first = spec.cost / spec.minQuarters;
         if (available - reserved < first) {
             notes.push(spec.title + ' 착수 예산이 부족합니다.');
             continue;
@@ -383,17 +409,30 @@ function advanceResearch(c, q, orders, available, ctx, notes) {
             target: 100,
             total: spec.cost,
             paid: 0,
-            minQuarters: spec.minQuarters
+            minQuarters: spec.minQuarters,
+            reviewed: false
         });
     }
     const effort = bound(ctx.researchFactor ?? 1, 0, 1.2) / Math.max(1, tracks.length);
     const remaining = [], spending = [];
     let totalCash = 0;
     for (const r of tracks){
+        const terms = researchTerms(o, r.kind);
         const variation = 0.92 + 0.12 * draw(ctx.seed ?? 0, q, 'research', c.id + '/' + r.kind + '/' + r.started);
         const maxStep = r.target / r.minQuarters;
-        const budget = Math.max(0, available - totalCash);
-        const step = Math.max(0, Math.min(r.target - r.progress, maxStep, maxStep * effort * variation, budget / r.total * r.target));
+        const balance = available - totalCash;
+        const budget = balance > (ctx.legacyResearch ? 0 : 1e-8) ? balance : 0;
+        let step = Math.max(0, Math.min(r.target - r.progress, maxStep, maxStep * effort * variation, budget / r.total * r.target));
+        let delayed = false;
+        if (r.reviewed === false && step > 0 && r.progress >= r.target / 2) {
+            r.reviewed = true;
+            if (draw(ctx.seed ?? 0, r.started, 'pilot-review', c.id + '/' + r.kind + '/' + o.tech[r.kind]) < terms.delayRisk) {
+                r.delay = 1;
+                delayed = true;
+                step = 0;
+                notes.push(terms.title + ' 시제품 재검증으로 연구가 1분기 지연됐습니다. 이번 분기 연구비는 이월합니다.');
+            }
+        }
         const cash = step / r.target * r.total;
         r.paid += cash;
         r.progress += step;
@@ -405,11 +444,21 @@ function advanceResearch(c, q, orders, available, ctx, notes) {
             started: r.started === q,
             completed,
             progress: r.progress,
-            target: r.target
+            target: r.target,
+            ...delayed ? {
+                delayed
+            } : {}
         });
         if (completed) {
-            o.tech[r.kind]++;
-            notes.push(RESEARCH_SPECS[r.kind].title + ' 연구를 완료했습니다. 다음 신규 투입부터 적용합니다.');
+            const level = ++o.tech[r.kind];
+            const qualifies = q + 1 + terms.qualificationQuarters;
+            (o.rollouts ??= {})[r.kind] = {
+                level,
+                completed: q,
+                qualifies,
+                initialLoss: terms.initialLoss
+            };
+            notes.push(terms.title + ' 연구를 완료했습니다. 다음 분기 신규 투입부터 수율 안정화가 시작되고 고객 인증에 ' + terms.qualificationQuarters + '분기가 걸립니다.');
         } else remaining.push(r);
     }
     o.research = remaining[0] ?? null;
@@ -424,6 +473,14 @@ export function runOps(c, q, d, ctx = {}) {
     const o = c.ops;
     if (o.opening.q !== q || q <= o.lastClosed) throw Error('생산 분기 순서가 맞지 않습니다.');
     const notes = [];
+    for (const kind of [
+        'yield',
+        'stack',
+        'nand'
+    ]){
+        const rollout = o.rollouts?.[kind];
+        if (rollout?.qualifies === q) notes.push(RESEARCH_SPECS[kind].title + ' ' + (1 + rollout.level) + '세대 고객 인증을 완료했습니다.');
+    }
     const cash = Math.max(0, ctx.cashAvailable ?? c.cash);
     const plan = fundedProduction(c, d.policy, ctx.capacityFactor ?? 1, cash);
     if (plan.fundingFraction < 1) notes.push('가용 현금에 맞춰 신규 웨이퍼 투입을 줄였습니다.');

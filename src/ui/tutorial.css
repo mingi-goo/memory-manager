@@ -102,7 +102,8 @@
 }
 .tour-footer .tour-primary:hover { background: #a4d9b6; }
 .tour-footer .tour-try { color: #4c4074; background: #efebf7; border-color: #c8bad9; }
-.tour-intro .tour-footer .tour-primary { width: 100%; }
+.tour-intro .tour-footer .tour-primary { flex:1; }
+.tour-intro .tour-footer button { white-space:nowrap; }
 .tour-intro .tour-copy { padding-top: 18px; }
 .tour-intro .tour-copy h2 { font-size: 1.31rem; }
 .tour-card button:focus-visible { outline: 3px solid #6586d6; outline-offset: 2px; }
